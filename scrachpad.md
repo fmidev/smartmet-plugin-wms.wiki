@@ -1,6 +1,6 @@
 |Product configuration file |Produced image |
 |---------------------------|---------------|
-|{ // *** Product 
+|<pre><code>{ // *** Product 
 	"title": "MyRedMap",
 	"projection":
 	 {
@@ -41,6 +41,6 @@
             		]
  		}
   	]
-} | [[images/scandinaviamosaic.png]]|
+} </code></code>| [[images/scandinaviamosaic.png]]|
 
 
