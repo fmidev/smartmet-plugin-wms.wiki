@@ -3,7 +3,7 @@
 <th>Product configuration file </th>
 <th> Produced image </th>
 <tr><td rowspan="40">
-<pre><code><small><small><small>
+<pre><code><font size="4">
 { // *** Product 
     "title": "MyRedMap",
        "projection":
@@ -45,7 +45,7 @@
             		]
  		}
   	]
-}</small></small></small></code></pre></td><td>[[images/scandinaviamosaic.png]]</td></tr>
+}</font></code></pre></td><td>[[images/scandinaviamosaic.png]]</td></tr>
 </table>
 
 
