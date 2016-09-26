@@ -40,10 +40,10 @@
 		"stroke": "black",
 		"stroke-width": "0.5",
 		"fill": "rgb(255,0,0)" 
-	       }
 	      }
-           ]
-       }
+	    }
+         ]
+     }
   ]
 }</font></code></pre></td><td>[[images/scandinaviamosaic.png]]</td></tr>
 </table>
