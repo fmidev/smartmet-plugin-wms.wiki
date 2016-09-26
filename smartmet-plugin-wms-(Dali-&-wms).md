@@ -1,3 +1,4 @@
+
 ## Smartmet plugin WMS (Dali & WMS)
  
 
@@ -61,7 +62,7 @@ A product can contain several views that are merged together into a single image
 
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
 
-###Producr Definition
+###Producer Definition
 #### Product Configuration
 
 There can be thousands of different products defined for the Dali plugin. Each product has its own configuration file, which is used in order to define values for the attributes needed when constructing the final image. 
@@ -117,4 +118,99 @@ The table below shows an example of a product configuration file and the image t
 </table>
 
 
+The product configuration files are written in Java Script Object Notation (JSON). In order to create your own product configuration files you just need to know what attributes are used on different configuration levels, i.e.,  what attributes can be given on the product level, on the view level and on the layer level. These attributes are described later in this chapter. 
 
+
+The attribute description for each attribute  consists of the attribute name, the attribute type, the default value and a short description of the attribute usage. In the attribute description the attribute type can be defined in the following ways:
+
+|Type|Description|
+|----|-----------|
+|(string)|A string with no default value. Not giving a value to the string may be considered as an error if the  title for the SVG is not defined, or may be an error for  if no default symbol name is given for a legend.|
+|string|A string. Usually this variable needs to be defined, for example qid to give an ID to isobands. The string may also have a default value, for example the default separator for a LegendLabels is an "en dash" (Unicode 2013).|
+|_Structure_|When the type is a structure name then the attribute value is defined as a structure, or the value is a reference to a such structure. For example "projection" -attribute is defined to be the type of  Projection structure, which means that it contains a list of attributes defined for the Projection structure. |
+|[_Structure_]|An array of structures. The type of the structure is defined inside the brackets. For example an attribute which type is [Layer] contains an array of Layer structures.|
+|{string:string}|A map from names to values.|
+|{string:string:string}|A map from principal names to a map of name-value pairs.|
+
+
+<b>3.1.1 Shared attributes </b>
+
+There are some upper level attributes that can be used also on the lower level in the hierarchy. For example, some attributes defined on the product level are visible also on the view and layer levels. These levels can directly use these upper level attribute values or override the values with their own values. These attributes can be overridden also by the request parameters. For example, the "language" attribute can be overridden by using the "language" parameter in the request.
+
+The table below contains a list of attributes that are shared from the top level to the lower levels. 
+
+
+|Name|Type|Default value|Description|
+|----|----|-------------|-----------|
+|language|(string)|config:language|Language code. The code does not need to follow ISO 639-1 or other similar standards, it is merely a code name.|
+|customer|(string)|config:customer|The customer name. The customer setting defines the subdirectory in the Dali configuration directory from which the JSON, CSS and SVG includes are taken, unless an absolute path is given for a JSON include.|
+|producer|(string)|config:model|The producer name to be used when querying data from QEngine.|
+|time|(string)| |The time in any string format recognized by the MacGyver time parser (ISO-format, SQL, timestamps, epoch times, offsets from current time).|
+|time_offset|(int)| |The time offset in minutes to be added to the time. The principal time is usually set at the top most level (Product), and a time_offset is then used to modify it for different views of data.|
+|projection|_Projection_| |The Projection structure.|
+
+
+<b>3.1.2 Product level attributes</b>
+
+The product level is the highest structural level used in the product configuration file. The product attributes are used in order to define product level properties for the current product. On the other hand, the product attributes define the substructures related to the current product. 
+
+The table below contains a list of attributes that can be defined for the product. 
+
+|Name|Type|Default value|Description|
+|----|----|-------------|-----------|
+|svg_tmpl|(string)|config:template|The CTPP2 template to be used for generating the SVG image.|
+|qid|(string)|-|An identifier for the product. Usually this can be left empty.|
+|width|(int)|projection.xsize|The width of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection xsize variable.|
+|height|(int)|projection.ysize|The height of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection ysize variable.|
+|title|(string)|-|The title of the generated SVG image.|
+|attributes|_Attributes_|-|The SVG image attributes for the product level <g>...</g> group.|
+|defs|_Defs_|-|The SVG image header definitions (styles, symbols, paths not to be drawn directly etc). This information is defined as the Defs structure, which is described in the next chapter.|
+|views|_[View]_|-|An array of the View structures used in the SVG image. Usually a product has only one View structure which shares the projection defined on the product level. |
+
+
+<b>3.1.3 Views </b>
+
+A product can contain several views that are merged together into single image / product. The product level attribute "views" are used in order to define an array of the _View_ structures for the product. Each view must have its own _View_ structure in this array. The _View_ structure is used in order to define the view level attributes and the lower level structures (i.e. layers).
+
+The table below contains a list of the attributes that can be defined in the _View_ structure. 
+
+|Name|Type|Default value|Description	|
+|qid|(string)|-|An identifier for the view. Normally something simple such as "view1" or "v1".|
+|attributes|_Attributes_|-|The SVG attributes for the View level <g>...</g> group.|
+|layers|_[Layer]_|-|An array of the _Layer_ structures needed in order to construct the view.|
+
+
+<b>3.1.4 Layers </b>
+A view can contain several layers that are merged together into single view. The view level attribute "layers" are used in order to define an array of the Layer structures for the view. Each layer must have its own Layer structure in this array. 
+The Layer structure is used in order to define layer level properties. The most important attribute on the layer level is the "layer_type" attribute, which defines the type of the current layer. At the same time it defines indirectly which layer module the Dali plugin should use in order to create an image for the current layer. 
+On the other hand, the layer type tells us which other attributes we should define for the current layer. In other words, if the layer type is for example "isoband" then we should define on this level also all isoband layer related attributes.
+All the layers share some common attributes. In addition, each layer type has its own attributes. The table below contains a list of attributes that are common in all layers.  
+
+<table>
+<tr>
+<th>Name </th>
+<th>Type </th>
+<th>Default Value </th>
+<th colspan="2"> Description </th></tr>
+<tr><td>qid</td><td>(string)</td><td>-</td><td colspan="2">An identified for the layer. Normally something simple such as "layer1" or "t2mlayer" or just "l1".</td></tr>
+<tr><td>css</td><td>(string)</td><td>-</td><td colspan="2">An external CSS file to be included into the style section. For example: "isobands/temperature.css".</td></tr>
+<tr><td>attributes</td><td>_Attributes_</td><td>-</td><td colspan="2">The SVG attributes for the Layer level top SVG tag. Often the tag is &lt;g&gt;, but may be any other tag too for example when layer_type=tag is used.</td></tr>
+<tr><td rowspan="17">layer_type</td><td rowspan="17">(string)</td><td rowspan="17">"tag"</td><td colspan="2">The type of the layer.</td></tr>
+<tr><td><b>Value</b></td><td><b>Layer</b></td></tr>
+<tr><td>background</td><td>BackgroundLayer</td></tr>
+<tr><td>map</td><td>MapLayer</td></tr>
+<tr><td>location</td><td>LocationLayer</td></tr>
+<tr><td>isoband</td><td>IsobandLayer</td></tr>
+<tr><td>isoline</td><td>IsolineLayer</td></tr>
+<tr><td>symbol</td><td>SymbolLayer</td></tr>
+<tr><td>arrow</td><td>ArrowLayer</td></tr>
+<tr><td>number</td><td>NumberLayer</td></tr>
+<tr><td>legend</td><td>LegendLayer</td></tr>
+<tr><td>time</td><td>TileLayer</td></tr>
+<tr><td>tag</td><td>TagLayer</td></tr>
+<tr><td>transition</td><td>TransitionLayer</td></tr>
+<tr><td>windrose</td><td>WindRoseLayer</td></tr>
+<tr><td>postgis</td><td>PostGISLayer</td></tr>
+<tr><td>icemap</td><td>IceMApLayer</td></tr>
+<tr><td>minresolution</td><td>(double)</td><td>-</td><td colspan="2">Minimum resolution of the projection for the layer to be generated at all.</td></tr>
+</table>
