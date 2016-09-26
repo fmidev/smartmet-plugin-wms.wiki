@@ -1,1 +1,3 @@
-Welcome to the smartmet-plugin-wms wiki!
+## Smartmet plugin WMS (Dali & WMS)
+ 
+The WMS/Dali  plugin offers a convenient way to fetch the meteorological, climatological and geographical images over the Web using the HTTP protocol. These images can be delivered in several formats such as  SVG, PNG, etc. In order to create these images the WMS/Dali  plugin needs a lot of data. If fetches this data from the Smartmet Server engines like QEngine, ObsEngine, GeoEngine, etc. 
