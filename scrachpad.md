@@ -4,7 +4,6 @@
 <th>Type </th>
 <th>Default Value </th>
 <th colspan="2"> Description </th></tr>
-<tr><td>Name</td><td>Type</td><td>Default value</td><td colspan="2">Description</td></tr>
 <tr><td>qid</td><td>(string)</td><td>-</td><td colspan="2">An identified for the layer. Normally something simple such as "layer1" or "t2mlayer" or just "l1".</td></tr>
 <tr><td>css</td><td>(string)</td><td>-</td><td colspan="2">An external CSS file to be included into the style section. For example: "isobands/temperature.css".</td></tr>
 <tr><td>attributes</td><td>_Attributes_</td><td>-</td><td colspan="2">The SVG attributes for the Layer level top SVG tag. Often the tag is &lt;g&gt;, but may be any other tag too for example when layer_type=tag is used.</td></tr>
