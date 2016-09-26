@@ -57,6 +57,6 @@ A product  consists of one or multiple views which are merged into single image.
 
 A product can contain several views that are merged together into a single image / product. A view can contain several graphical layers that are merged together into a single view. The figure below shows how four different layers are merged into a  single view. 
 
-[[images/product_image_ex1.png]]
+[[images/four_to_one.png]]
 
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
