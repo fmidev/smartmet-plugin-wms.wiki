@@ -1,3 +1,11 @@
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image </th>
+<th colspan="2"> Description </th> 
+
+
+
 |Product configuration file |Produced image |
 |---------------------------|---------------|
 |<pre><code>{ // *** Product 
