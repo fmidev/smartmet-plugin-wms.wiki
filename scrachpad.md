@@ -2,13 +2,7 @@
 <tr>
 <th>Product configuration file </th>
 <th> Produced image </th>
-<th colspan="2"> Description </th> 
-
-
-
-|Product configuration file |Produced image |
-|---------------------------|---------------|
-|<pre><code>{ // *** Product 
+<td rowspan="40">{ // *** Product 
 	"title": "MyRedMap",
 	"projection":
 	 {
@@ -49,6 +43,8 @@
             		]
  		}
   	]
-} </code></code>| [[images/scandinaviamosaic.png]]|
+}</td><td>[[images/scandinaviamosaic.png]]</td>
+</table>
+
 
 
