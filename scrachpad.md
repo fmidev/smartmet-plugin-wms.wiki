@@ -1,52 +1,12 @@
-<table>
-<tr>
-<th>Product configuration file </th>
-<th> Produced image </th>
-<tr><td rowspan="40">
-<font size="1"><pre><code>
-{ // *** Product 
- "title": "MyRedMap",
-   "projection":
-    {
-      "xsize": 300,
-      "ysize": 550,
-       "crs": "EPSG:2393", 
-       "bboxcrs": "EPSG:4326", 
-       "cy": 64.8,
-       "cx": 25.4,
-       "resolution": 2.5
-    },
-   "views": [
-    {  // *** View 1 
-     "layers": [
-      {//** Layer1: Light blue background
-        "layer_type": "background",
-         "attributes":
-          {
-	    "stroke": "none",
-	     "fill": "rgb(190,230,255)" 
-	   }
-				},
-        {//** Layer2: Red map with black borders
-	  "layer_type": "map",
-	    "map":  
-	      {
-		"schema": "esri",
-		"table": "europe_country_wgs84"
-	      },
-	     "attributes":
-	      {
-		"class": "Europe",
-		"stroke": "black",
-		"stroke-width": "0.5",
-		"fill": "rgb(255,0,0)" 
-	      }
-	    }
-         ]
-     }
-  ]
-}</font></code></pre></td><td>[[product_image/ex1.png]]</td></tr>
-</table>
-
-
+|Product| | | |
+|Name|Type|Default value|Description|
+|----|----|-------------|-----------|
+|svg_tmpl|(string)|config:template|The CTPP2 template to be used for generating the SVG image.|
+|qid|(string)|-|An identifier for the product. Usually this can be left empty.|
+|width|(int)|projection.xsize|The width of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection xsize variable.|
+|height|(int)|projection.ysize|The height of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection ysize variable.|
+|title|(string)|-|The title of the generated SVG image.|
+|attributes|_Attributes_|-|The SVG image attributes for the product level <g>...</g> group.|
+|defs|_Defs_|-|The SVG image header definitions (styles, symbols, paths not to be drawn directly etc). This information is defined as the Defs structure, which is described in the next chapter.|
+|views|_[View]_|-|An array of the View structures used in the SVG image. Usually a product has only one View structure which shares the projection defined on the product level. |
 
