@@ -45,7 +45,7 @@
          ]
      }
   ]
-}</font></code></pre></td><td>[[images/product_image/ex1.png]]</td></tr>
+}</font></code></pre></td><td>[[product_image/ex1.png]]</td></tr>
 </table>
 
 
