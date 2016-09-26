@@ -3,7 +3,7 @@
 <th>Name </th>
 <th>Type </th>
 <th>Default Value </th>
-<th ciolspan="2"> Description </th></tr>
+<th colspan="2"> Description </th></tr>
 <tr><td>Name</td><td>Type</td><td>Default value</td><td colspan="2">Description</td></tr>
 <tr><td>qid</td><td>(string)</td><td>-</td><td colspan="2">An identified for the layer. Normally something simple such as "layer1" or "t2mlayer" or just "l1".</td></tr>
 <tr><td>css</td><td>(string)</td><td>-</td><td colspan="2">An external CSS file to be included into the style section. For example: "isobands/temperature.css".</td></tr>
