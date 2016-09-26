@@ -42,5 +42,5 @@
  		}
   	]
 } | [[images/scandinaviamosaic.png]]|
-|
+
 
