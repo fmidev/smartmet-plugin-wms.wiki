@@ -18,32 +18,32 @@
     },
    "views": [
     {  // *** View 1 
-      "layers": [
-       {//** Layer 1: Light blue background
-         "layer_type": "background",
-           "attributes":
-             {
-	       "stroke": "none",
-	       "fill": "rgb(190,230,255)" 
-	      }
+     "layers": [
+      {//** Layer1: Light blue background
+        "layer_type": "background",
+         "attributes":
+          {
+	    "stroke": "none",
+	     "fill": "rgb(190,230,255)" 
+	   }
 				},
-        {//** Layer 2:Red map with black borders
+        {//** Layer2: Red map with black borders
 	  "layer_type": "map",
-	     "map":  
-	       {
-		 "schema": "esri",
-		    "table": "europe_country_wgs84"
-		},
-	      "attributes":
-		{
-		  "class": "Europe",
-		  "stroke": "black",
-		  "stroke-width": "0.5",
-		  "fill": "rgb(255,0,0)" 
-	        }
+	    "map":  
+	      {
+		"schema": "esri",
+		"table": "europe_country_wgs84"
+	      },
+	     "attributes":
+	      {
+		"class": "Europe",
+		"stroke": "black",
+		"stroke-width": "0.5",
+		"fill": "rgb(255,0,0)" 
 	       }
-            ]
- 	}
+	      }
+           ]
+       }
   ]
 }</font></code></pre></td><td>[[images/scandinaviamosaic.png]]</td></tr>
 </table>
