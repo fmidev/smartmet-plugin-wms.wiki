@@ -19,7 +19,7 @@
    "views": [
     {  // *** View 1 
       "layers": [
-       { // **** Layer 1 : Light blue background
+       {//** Layer 1: Light blue background
          "layer_type": "background",
            "attributes":
              {
@@ -27,7 +27,7 @@
 	       "fill": "rgb(190,230,255)" 
 	      }
 				},
-        { // ***  Layer 2 : Red map with black borders
+        {//** Layer 2:Red map with black borders
 	  "layer_type": "map",
 	     "map":  
 	       {
