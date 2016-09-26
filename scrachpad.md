@@ -19,3 +19,23 @@ interface. The usage of the WMS interfaces is described in the <a
 href="http://www.opengeospatial.org/standards/wms"> Web Map Server
 specification</a>.  In this document we concentrate to describe the
 usage of the native interface.
+
+### Dali Request
+A typical Dali request contains the following parameters:
+
+1.  Customer and product
+2.  Data time 
+3.  Response type (svg, png etc.) and response formatting parameters.
+
+These parameters are delivered to the Dali plugin in the URL of the
+HTTP request. For example, the following request fetches
+forecasted temperature for northern Europe:
+<pre><code>
+http://data.fmi.fi/dali?customer=customerX&product=temperature&time=201605020900&type=png
+</code></pre>
+![](file:///home/daniel/Desktop/xx.png)
+The request query starts with a “service location?” (here
+http://data.fmi.fi/dali), and is followed by one or more parameters
+given as name-value pairs separated by the ampersand (&)
+character. The format of the parameters is similar to that of HTTP GET
+request.
