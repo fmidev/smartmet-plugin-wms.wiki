@@ -113,7 +113,7 @@ The table below shows an example of a product configuration file and the image t
          ]
      }
   ]
-}</font></code></pre></td><td>[[images/product_img_ex1.png]]</td></tr>
+}</font></code></pre></td><td>[[images/product_image_ex1.png]]</td></tr>
 </table>
 
 
