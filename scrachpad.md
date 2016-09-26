@@ -1,5 +1,4 @@
-|Product| | | |
-|-------||||
+
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
 |svg_tmpl|(string)|config:template|The CTPP2 template to be used for generating the SVG image.|
