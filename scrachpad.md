@@ -33,7 +33,7 @@ forecasted temperature for northern Europe:
 <pre><code>
 http://data.fmi.fi/dali?customer=customerX&product=temperature&time=201605020900&type=png
 </code></pre>
-l![](images/lampotila.png)
+[[images/lampotila.png]]
 
 The request query starts with a “service location?” (here
 http://data.fmi.fi/dali), and is followed by one or more parameters
