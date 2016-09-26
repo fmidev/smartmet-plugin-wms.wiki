@@ -3,7 +3,7 @@
 <th>Product configuration file </th>
 <th> Produced image </th>
 <tr><td rowspan="40">
-<pre><code><font size="4">
+<font size="1"><pre><code>
 { // *** Product 
  "title": "MyRedMap",
    "projection":
