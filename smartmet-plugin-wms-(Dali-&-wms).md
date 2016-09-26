@@ -60,3 +60,61 @@ A product can contain several views that are merged together into a single image
 [[images/four_to_one.png]]
 
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
+
+###Producr Definition
+#### Product Configuration
+
+There can be thousands of different products defined for the Dali plugin. Each product has its own configuration file, which is used in order to define values for the attributes needed when constructing the final image. 
+The table below shows an example of a product configuration file and the image that is returned when this product is requested. 
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image </th>
+<tr><td rowspan="40">
+<font size="1"><pre><code>
+{ // *** Product 
+ "title": "MyRedMap",
+   "projection":
+    {
+      "xsize": 300,
+      "ysize": 550,
+       "crs": "EPSG:2393", 
+       "bboxcrs": "EPSG:4326", 
+       "cy": 64.8,
+       "cx": 25.4,
+       "resolution": 2.5
+    },
+   "views": [
+    {  // *** View 1 
+     "layers": [
+      {//** Layer1: Light blue background
+        "layer_type": "background",
+         "attributes":
+          {
+	    "stroke": "none",
+	     "fill": "rgb(190,230,255)" 
+	   }
+				},
+        {//** Layer2: Red map with black borders
+	  "layer_type": "map",
+	    "map":  
+	      {
+		"schema": "esri",
+		"table": "europe_country_wgs84"
+	      },
+	     "attributes":
+	      {
+		"class": "Europe",
+		"stroke": "black",
+		"stroke-width": "0.5",
+		"fill": "rgb(255,0,0)" 
+	      }
+	    }
+         ]
+     }
+  ]
+}</font></code></pre></td><td>[[images/product_img_ex1.png]]</td></tr>
+</table>
+
+
+
