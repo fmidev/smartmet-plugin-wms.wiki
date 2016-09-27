@@ -9,7 +9,7 @@ The table below shows a simple example  on implementing  the tag layer.
 <tr>
 <th>Product configuration file </th>
 <th> Produced image layer</th>
-<tr><td rowspan="40">
+<tr><td rowspan="60">
 <pre><code><sub>
 { // *** Product
    "title": "MyTagDemo",
@@ -50,7 +50,6 @@ The table below shows a simple example  on implementing  the tag layer.
     } ]
 }</sub></code></pre></td><td>[[images/tag_ex.png]]</td></tr>
 <tr><td><b>Produced SVG file</b></td></tr>
-
 ````
 <svg width="500" height="500" xmlns="http://www.w3.org/2000/svg"
   xmlns:xlink="http://www.w3.org/1999/xlink">
