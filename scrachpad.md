@@ -1,3 +1,43 @@
+<b>3.1.4.1 BackgroundLayer </b>
+The background layer is used in order to create a background for the current view. So it  is usually the lowest layer in the view. 
+
+The table below shows  a simple example on implementing the background layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer </th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // ** Product 
+ "title": "MyLightBlueBackground",
+    "projection": 
+      {
+        "xsize": 300,
+         "ysize": 550,
+         "crs": "EPSG:2393", 
+          "bboxcrs": "EPSG:4326", 
+          "cy": 64.8,
+          "cx": 25.4,
+          "resolution": 2.5
+      },
+      "views": [
+   	{  // *** View 1 
+           "layers": [
+	    {//** Layer1: Light blue background
+	      "layer_type": "background",
+		 "attributes":
+		    {
+		      "stroke": "none",
+		      "fill": "rgb(190,230,255)" 
+		    }
+		}
+            ]
+ 	}
+  ]
+}
+}</sub></code></pre></td><td>[[images/light_blue_background.png]]</td></tr>
+</table>
 <table>
 <tr>
 <th>Name </th>
