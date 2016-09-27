@@ -51,28 +51,23 @@ The table below shows a simple example  on implementing  the tag layer.
 }</sub></code></pre></td><td>[[images/tag_ex.png]]</td></tr>
 <tr><td><b>Produced SVG file</b></td></tr>
 <tr><td rowspan="40">
-<pre><code><sub>
+<sub>
+````
 <svg width="500" height="500" xmlns="http://www.w3.org/2000/svg"
   xmlns:xlink="http://www.w3.org/1999/xlink">
-
 <title>MyTagDemo</title>
-
 <defs>
    <style type="text/css"><![CDATA[ ]]></style>
  </defs>
-
  <g>
-
 <g id="view1">
-
 <rect fill="yellow" height="200" style="stroke:black" width="200" x="150" y="150"/>
  <text font-size="18" style="text-anchor:middle" x="250" y="250">Hello world</text>
-
  </g>
-
 </g>
 
 </svg>
-</sub></code></pre></td></tr>
+````
+</sub></td></tr>
 </table>
 
