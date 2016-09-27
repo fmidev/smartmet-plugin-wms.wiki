@@ -67,8 +67,9 @@ The table below shows a simple example  on implementing  the tag layer.
 
 </svg>
 
-````
-</font>
+
+
 </td></tr>
+</font>
 </table>
 
