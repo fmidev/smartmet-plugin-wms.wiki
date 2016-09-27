@@ -441,7 +441,7 @@ The table below contains a list of attributes that can be defined for the isoban
 <th colspan="2"> Description </th></tr>
 <tr><td>parameter</td><td>(string)</td><td>-</td><td colspan="2">The parameter name for the isobands.</td></tr>
 <tr><td>level</td><td>double</td><td>linear</td><td colspan="2">The querydata level value. By default the first level is used.</td></tr>
-<tr><td rowspan="6">interpolation</td><td rowspan="17">(string)</td><td rowspan="17">"linear"</td><td colspan="2">The interpolation method.</td></tr>
+<tr><td rowspan="6">interpolation</td><td rowspan="6">(string)</td><td rowspan="6">"linear"</td><td colspan="2">The interpolation method.</td></tr>
 <tr><td><b>Value</b></td><td><b>Description</b></td></tr>
 <tr><td>linear</td><td>Values are interpolated linearly.</td></tr>
 <tr><td>nearest</td><td>Nearest point value is used.</td></tr>
@@ -971,8 +971,9 @@ The table below shows a simple example  on implementing  the legend layer.
 
 The table below contains a list of attributes that can be defined for the legend layer in addition to the common layer attributes.
 
+
 |Name|Type|Default value|Description|
-|-----|-----|-----------|----------- |
+|-----|-----|-----------|-----------|
 |x|int|10|X-coordinate of the first legend symbol.|
 |y|int|10|Y-coordinate of the first legend symbol.|
 |dx|int|0|X-coordinate offset to the next legend symbol.|
