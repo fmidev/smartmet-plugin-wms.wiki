@@ -51,7 +51,7 @@ The table below shows a simple example  on implementing  the tag layer.
 }</sub></code></pre></td><td>[[images/tag_ex.png]]</td></tr>
 <tr><td><b>Produced SVG file</b></td></tr>
 <tr><td rowspan="40">
-<pre><code><sub><sub>
+<pre><code><sub>
 &lt;svg width="500" height="500" xmlns="http://www.w3.org/2000/svg"
 &nbsp;&nbsp;&nbsp; xmlns:xlink="http://www.w3.org/1999/xlink"&gt;
 
@@ -74,7 +74,7 @@ The table below shows a simple example  on implementing  the tag layer.
 
 &lt;/svg&gt;
 
-</sub></sub></code></pre>
+</sub></code></pre>
 </td></tr>
 </table>
 
