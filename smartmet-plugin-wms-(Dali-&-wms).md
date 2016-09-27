@@ -72,48 +72,48 @@ The table below shows an example of a product configuration file and the image t
 <th>Product configuration file </th>
 <th> Produced image </th>
 <tr><td rowspan="40">
-<pre><code><font size="1">
-{ // *** Product 
- "title": "MyRedMap",
-   "projection":
-    {
-      "xsize": 300,
+<pre><code><sub>
+{ // *** Product
+  "title": "MyRedMap",
+  "projection":
+   {
+     "xsize": 300,
       "ysize": 550,
-       "crs": "EPSG:2393", 
-       "bboxcrs": "EPSG:4326", 
-       "cy": 64.8,
-       "cx": 25.4,
-       "resolution": 2.5
-    },
+      "crs": "EPSG:2393",
+      "bboxcrs": "EPSG:4326",
+      "cy": 64.8,
+      "cx": 25.4,
+      "resolution": 2.5
+   },
    "views": [
-    {  // *** View 1 
-     "layers": [
-      {//** Layer1: Light blue background
-        "layer_type": "background",
-         "attributes":
+       {  // *** View 1
+       "layers": [
+        { // **** Layer 1 : Light blue background
+           "layer_type": "background",
+           "attributes":
+           {
+               "stroke": "none",
+               "fill": "rgb(190,230,255)"
+           }
+        },
+        { // ***  Layer 2 : Red map with black borders
+           "layer_type": "map",
+           "map":
           {
-	    "stroke": "none",
-	     "fill": "rgb(190,230,255)" 
-	   }
-				},
-        {//** Layer2: Red map with black borders
-	  "layer_type": "map",
-	    "map":  
-	      {
-		"schema": "esri",
-		"table": "europe_country_wgs84"
-	      },
-	     "attributes":
-	      {
-		"class": "Europe",
-		"stroke": "black",
-		"stroke-width": "0.5",
-		"fill": "rgb(255,0,0)" 
-	      }
-	    }
-         ]
+            "schema": "esri",
+            "table": "europe_country_wgs84"
+           },
+           "attributes":
+           {
+            "class": "Europe",
+            "stroke": "black",
+            "stroke-width": "0.5",
+            "fill": "rgb(255,0,0)"
+           }
+        }
+       ]
      }
-  ]
+    ]
 }</font></code></pre></td><td>[[images/product_image_ex1.png]]</td></tr>
 </table>
 
@@ -305,14 +305,16 @@ The table below shows  a simple example on implementing the  the map layer.
 
 The table below contains a list of attributes that can be defined for the map layer in addition to the common layer attributes.
 
-<b>MapLayer</b>
 
 |Name | Type |Default value| Description|
 |-----|------|-------------|------------|
 |map  |Map   | -           |The Map structure|
 
 
-<b>3.1.4.2 LocationLayer</b>
+<b>3.1.4.3 LocationLayer</b>
+
+The location layer can be used  to point specific locations in the image. For example, we can create an image layer that shows all important cities by using predefined symbols. It is also possible to use different symbolsbased on some information. For example, we can use a red square symbol for  cities with  population  over a million and a red circle symbol for  cities with  population  less than a million, but more than fifty thousand. 
+
 
 The table below shows  a simple example on implementing the  the map layer.
 
@@ -371,3 +373,755 @@ The table below shows  a simple example on implementing the  the map layer.
   } ]
 }</sub></code></pre></td><td>[[images/location_layer_ex.png]]</td></tr>
 </table>
+
+The table below contains a list of attributes that can be defined for the location layer in addition to the common layer attributes.
+
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|keyword|string|-|The geonames keyword.|
+|mindistance|double|30|Minimum distance between location symbols.|
+|countries|(string) or string|-|Allowed country isocodes.|
+|symbol|(string)|-|Default symbol.|
+|symbols|[AttributeSelection] or {string:[AttributeSelection]}|-|Symbol selection based on population, or a map from feature codes to symbol selection.|
+
+<b>3.1.4.4 IsobandLayer</b>
+
+The isoband layer can be used  to add filled contours (= isobands) to the view. Isobands can be used for presenting several kinds of data such as  temperatures, rain amounts, cloudiness, ice cover, etc.
+
+
+The table below shows a simple example  on implementing  the isoband layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+  "title": "MyCloudiness",
+  "projection":
+   {
+     "xsize": 300,
+      "ysize": 550,
+      "crs": "EPSG:2393",
+      "bboxcrs": "EPSG:4326",
+      "cy": 64.8,
+      "cx": 25.4,
+      "resolution": 2.5
+   },
+   "views": [
+       {  // *** View 1
+       "layers": [
+        { // ***  Layer 1 : Cloudiness
+           "layer_type": "isoband",
+           "isobands": "json:isobands/cloudiness.json",
+           "css": "isobands/cloudiness.css",
+           "parameter": "TotalCloudCover",
+           "multiplier": 0.0898,
+           "offset" : -0.49,
+           "attributes":
+           {
+            "shape-rendering": "crispEdges"
+           }
+        }
+       ]
+     }
+    ]
+}</sub></code></pre></td><td>[[images/isoband_ex.png]]</td></tr>
+</table>
+
+
+The table below contains a list of attributes that can be defined for the isoband layer in addition to the common layer attributes.
+
+<table>
+<tr>
+<th>Name </th>
+<th>Type </th>
+<th>Default Value </th>
+<th colspan="2"> Description </th></tr>
+<tr><td>parameter</td><td>(string)</td><td>-</td><td colspan="2">The parameter name for the isobands.</td></tr>
+<tr><td>level</td><td>double</td><td>linear</td><td colspan="2">The querydata level value. By default the first level is used.</td></tr>
+<tr><td rowspan="6">interpolation</td><td rowspan="17">(string)</td><td rowspan="17">"linear"</td><td colspan="2">The interpolation method.</td></tr>
+<tr><td><b>Value</b></td><td><b>Description</b></td></tr>
+<tr><td>linear</td><td>Values are interpolated linearly.</td></tr>
+<tr><td>nearest</td><td>Nearest point value is used.</td></tr>
+<tr><td>discrete</td><td>Nearest point value is used, but corners are made smoother for more visual appeal.</td></tr>
+<tr><td>loglinear</td><td>Logarithmic interpolation. Useful mostly for logarithmic parameters such as precipitation rate, which may have sharp peaks near strong showers.</td></tr>
+<tr><td>isobands</td><td>_[Isoband]_</td><td>-</td><td colspan="2">A multiplier for valid data values for unit conversion purposes./td></tr>
+<tr><td>offset</td><td>(double)</td><td>0.0</td><td colspan="2">An offset for valid data values for unit conversion purposes.</td></tr>
+<tr><td>smoother</td><td>_Smoother_</td><td>-</td><td colspan="2">Smoother settings for the 2D grid data.</tr>
+<tr><td>inside</td><td>_Map_</td><td>-</td><td colspan="2">Intersect isoband with the map</tr>
+<tr><td>outsider</td><td>_Map_</td><td>-</td><td colspan="2">Substract map from isoband.</tr>
+<tr><td>intersect</td><td>_[Intersection]_ or _Intersection_</td><td>-</td><td colspan="2">Alternate isoband(s) with which to intersect.</tr>
+</table>
+
+
+<b>3.1.4.5 IsolineLayer</b>
+
+The isoline layer can be used  to add isolines to the view. Isolines can be used  to present several  kinds of data like pressure variations, altitude variations, etc.
+
+The table below shows a simple example  on implementing  the isoline layer.
+
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+  "title": "MyPressure",
+  "projection":
+   {
+     "xsize": 300,
+      "ysize": 550,
+      "crs": "EPSG:2393",
+      "bboxcrs": "EPSG:4326",
+      "cy": 64.8,
+      "cx": 25.4,
+      "resolution": 2.5
+   },
+   "views": [
+       {  // *** View 1
+       "layers": [
+      { // *** Layer 1 : Map
+         "layer_type": "map",
+         "map":
+         {
+          "schema": "esri",
+          "table": "europe_country_wgs84"
+         },
+         "attributes":
+         {
+          "class": "Europe"
+         }
+      },
+      { // *** Layer 2 : Isoline
+           "layer_type": "isoline",
+           "isolines": "json:isolines/pressure.json",
+           "css": "isolines/pressure.css",
+           "parameter": "Pressure",
+           "attributes" :
+           {
+            "class" : "Pressure"
+           }
+        }
+       ]
+     }
+    ]
+}
+}</sub></code></pre></td><td>[[images/isoline_ex.png]]</td></tr>
+</table>
+
+
+The table below contains a list of attributes that can be defined for the isoline layer in addition to the common layer attributes.
+
+Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|parameter|(string)|-|The parameter name for the isolines.|
+|level|(double)|-|The querydata level value. By default the first level is used.|
+|isolines|[Isoline]|-|An array of Isoline structures.|
+|multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
+|offset|(double)|0.0|An offset for valid data values for unit conversion purposes.|
+|smoother|_Smoother_|-|Smoother settings for the 2D grid data.|
+|inside|_Map_|-|Intersect isoband with a map|
+|outside|_Map_|-|Substract map from isoband|
+|intersect|_[Intersect]_ or _Intersect_|-|Alternate isoband(s) with which to intersect.|
+
+<b>3.1.4.6 SymbolLayer</b>
+
+The symbol layer can be used to add different kinds of symbols to the view. The symbols are added at  the given locations and the type of the symbol depends on the value of the field defined by the "parameter" attribute. The actual symbol figures are stored in the file systems as SVG images.
+
+The table below shows a simple example  on implementing  the symbol layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{
+    "title": "MyWeatherSymbols",
+    "refs":
+  {
+      "myprojection": "json:maps/finlandprojection.json",
+      "finland":  {
+       "schema": "esri",
+       "table": "finland_country_wgs84",
+       "minarea": 100,
+       "mindistance": 1
+      }
+    },
+    "projection": "ref:refs.myprojection",
+    "views": [
+   {
+    "attributes":  { "id": "view1" },
+       "layers": [
+    {
+         "layer_type": "map",
+         "map": {
+          "schema": "esri",
+           "table": "finland_country_wgs84",
+          "minarea": 80,
+           "mindistance": 5
+         },
+         "attributes": {
+           "id": "europe_country_lines",
+           "fill": "none",
+           "stroke": "#666",
+           "stroke-width": "0.5pt"
+         }
+       },
+      {
+        "layer_type": "symbol",
+        "css": "symbols/weather.css",
+        "symbols": "json:symbols/weather.json",
+        "parameter": "weathersymbol",
+        "scale": 1.25,
+        "positions": {
+         "layout": "latlon",
+         "locations": [
+             { "longitude": 24.93417, "latitude": 60.17556 },
+             { "longitude": 28.27838, "latitude": 61.02292 },
+             { "longitude": 21.85943, "latitude": 61.57477 },
+             { "longitude": 25.60742, "latitude": 62.20806 },
+             { "longitude": 27.89568, "latitude": 62.94718 },
+             { "longitude": 23.13066, "latitude": 63.83847 },
+             { "longitude": 27.40756, "latitude": 64.13355 },
+             { "longitude": 24.56371, "latitude": 65.73641 },
+             { "longitude": 28.15806, "latitude": 67.29250 },
+             { "longitude": 24.15138, "latitude": 67.60517 },
+             { "longitude": 27.02881, "latitude": 68.90596 }
+         ],{ // *** Product
+
+
+
+{
+
+ "title": "MyWeatherSymbols",
+
+ "refs":
+
+  {
+
+   "myprojection": "json:maps/finlandprojection.json",
+
+   "finland":  {
+
+    "schema": "esri",
+
+    "table": "finland_country_wgs84",
+
+    "minarea": 100,
+
+    "mindistance": 1
+
+   }
+
+ },
+
+ "projection": "ref:refs.myprojection",
+
+ "views": [
+
+   {
+
+ "attributes":  { "id": "view1" },
+
+    "layers": [
+
+ {
+
+   "layer_type": "map",
+
+   "map": {
+
+    "schema": "esri",
+
+     "table": "finland_country_wgs84",
+
+    "minarea": 80,
+
+     "mindistance": 5
+
+   },
+
+   "attributes": {
+
+     "id": "europe_country_lines",
+
+     "fill": "none",
+
+     "stroke": "#666",
+
+     "stroke-width": "0.5pt"
+
+   }
+
+    },
+
+   {
+
+  "layer_type": "symbol",
+
+  "css": "symbols/weather.css",
+
+  "symbols": "json:symbols/weather.json",
+
+  "parameter": "weathersymbol",
+
+  "scale": 1.25,
+
+  "positions": {
+
+   "layout": "latlon",
+
+   "locations": [
+
+    { "longitude": 24.93417, "latitude": 60.17556 },
+
+    { "longitude": 28.27838, "latitude": 61.02292 },
+
+    { "longitude": 21.85943, "latitude": 61.57477 },
+
+    { "longitude": 25.60742, "latitude": 62.20806 },
+
+    { "longitude": 27.89568, "latitude": 62.94718 },
+
+    { "longitude": 23.13066, "latitude": 63.83847 },
+
+    { "longitude": 27.40756, "latitude": 64.13355 },
+
+    { "longitude": 24.56371, "latitude": 65.73641 },
+
+    { "longitude": 28.15806, "latitude": 67.29250 },
+
+    { "longitude": 24.15138, "latitude": 67.60517 },
+
+    { "longitude": 27.02881, "latitude": 68.90596 }
+
+   ],
+
+   "dx": -20,
+
+   "dy": -20
+
+  }
+
+   } ]
+
+  } ]
+
+         "dx": -20,
+         "dy": -20
+        }
+      } ]
+  } ]
+
+}</sub></code></pre></td><td>[[images/symbols_ex.png]]</td></tr>
+</table>
+
+The table below contains a list of attributes that can be defined for the symbol layer in addition to the common layer attributes.
+
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|parameter|(string)|-|The parameter for the symbols.|
+|level|(double)|-|The querydata level value. By default the first level is used.|
+|positions|_Positions_|-|The positions for the symbols.|
+|scale|(double)|-|Scale factor for the symbols.|
+|symbol|(string)|-|The default symbol. This is mostly useful for marking all the positions with a single symbol.|
+|symbols|_[AttributeSelection]_|-|The symbols for different data values.|
+
+Note that assigning a proper scale for symbols with CSS or SVG attributes alone  is difficult. Using the scale-attribute eases the  scaling of the symbols.
+
+<b>3.1.4.7 ArrowLayer</b>
+
+The arrow layer is usually used for showing wind directions on the map. Technically it can be used for showing all kinds of directions. 
+
+The table below shows a simple example  on implementing  the arrow layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+  "title": "MyWindDirections",
+  "projection":
+   {
+     "xsize": 300,
+      "ysize": 550,
+      "crs": "EPSG:2393",
+      "bboxcrs": "EPSG:4326",
+      "cy": 64.8,
+      "cx": 25.4,
+      "resolution": 2.5
+   },
+   "views": [
+  {  // *** View 1
+      "layers": [
+    { // *** Layer 1 : Map
+      "layer_type": "map",
+      "map":
+      {
+        "schema": "esri",
+        "table": "europe_country_wgs84"
+       },
+       "attributes":
+       {
+        "class": "Europe"
+       }
+    },
+
+    { // *** Layer 2 :Wind arrows
+      "layer_type": "arrow",
+      "css": "arrows/windarrow.css",
+      "direction": "WindDirection",
+      "speed": "WindSpeedMS",
+      "attributes":
+      {
+        "id": "wind_arrows",
+        "class": "WindArrow",
+        "mask": "url(#windlegendmask)"
+       },
+       "arrows": "json:arrows/windarrow.json",
+       "positions":
+       {
+        "x": 5,
+        "y": 5,
+        "dx": 30,
+        "dy": 30,
+        "ddx": 15
+       }
+    } ]
+   } ]
+}</sub></code></pre></td><td>[[images/arrow_ex.png]]</td></tr>
+</table>
+
+
+The table below contains a list of attributes that can be defined for the arrow layer in addition to the common layer attributes. 
+
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|direction|(string)|-|The parameter name for the arrow direction.|
+|speed|(string)|-|The parameter name for speed, if one is needed.|
+|u|(string)|-|The parameter name for the U-component of the speed vector.|
+|v|(string)|-|The parameter name for the V-component of the speed vector.|
+|level|(double)|-|The querydata level value. By default the first level is used.|
+|symbol|(string)|-|The default symbol for the arrows. May be overridden in the arrows-definitions. The special value "windbarb" has not yet been implemented.|
+|multiplier|(double)|-|Multiplier for the speed parameter|
+|offset|(double)|-|Offset for the speed parameter|
+|southflop|bool|false|Set to true if the arrow symbol should be flipped horizontally in the southern hemisphere (used for wind barbs).|
+|positions|_Positions_|-|Arrow position generation definitions.|
+|arrows|_[AttributeSelection]_|-|SVG attribute selection for speed dependent arrows.|
+
+
+Note: A direction parameter is sufficient to draw arrows. An additional speed component may be defined to style the arrows depending on the speed. Both U- and V-components must be specified if used, but these cannot be used simultaneously with the direction and speed parameters.
+
+
+<b>3.1.4.8 NumberLayer</b>
+
+The number layers is used  to add numerical values for  temperatures, pressures, rain amounts, etc. in  the view. 
+
+
+The table below shows a simple example  on implementing  the arrow layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{
+   "title": "Temperature Overlay",
+   "refs":
+  {
+    "myprojection": "json:maps/finlandprojection.json"
+   },
+   "projection": "ref:refs.myprojection",
+   "views": [
+     {  // *** View 1
+     "layers": [
+    { // *** Layer 1 : Map
+      "layer_type": "map",
+      "map":
+      {
+        "schema": "esri",
+        "table": "europe_country_wgs84"
+       },
+       "attributes":
+       {
+        "class": "Europe"
+       }
+    },
+      { // *** Layer 2 : Numbers
+       "layer_type": "number",
+       "css": "numbers/numbers.css",
+       "parameter": "Temperature",
+       "attributes":
+      {
+         "class": "Number",
+        "mask" : "url(#legendmask)"
+        },
+        "label": "json:numbers/integers.json",
+        "positions":
+      {
+        "x": 20,
+        "y": 18,
+        "dx": 30,
+        "dy": 30,
+        "ddx": 15
+       }
+        } ]
+  } ]
+}</sub></code></pre></td><td>[[images/numbers_ex.png]]</td></tr>
+</table>
+
+
+The table below contains a list of attributes that can be defined for the number layer in addition to the common layer attributes.
+
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|parameter|(string)|-|The parameter name for the numbers.|
+|level|(double)|-|The querydata level value. By default the first level is used.|
+|positions|_Positions_|-|The positions for the numbers.|
+|label|_Label_|-|Label definitions.|
+|numbers|_[AttributeSelection]_|-|SVG attribute selection based on the value of the label.|
+|multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
+|offset|(double)|0.0|An offset for valid data for unit conversion purposes.|
+
+
+<b>3.1.4.9 LegendLayer</b>
+
+
+The legend layer can be used  to define legends for the colors or symbols used in the product. 
+
+The table below shows a simple example  on implementing  the legend layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+   "title": "MyLegendLayer",
+   "refs": {
+       "myprojection": {
+        "xsize": 300, "ysize": 550, "crs": "EPSG:2393",
+      "bboxcrs": "EPSG:4326",  "cy": 64.8, "cx": 25.4,
+      "resolution": 2.5
+       }
+   },
+      "defs": {
+    "styles": {
+       ".Label": { "font": "Arial", "font-size": 9 },
+       ".Units": { "font": "Arial", "font-size": 11 }
+    },
+    "layers": [  {
+      "tag": "symbol",
+      "attributes": { "id": "rect" },
+      "layers": [ {
+        "tag": "rect",
+        "attributes": { "width": "14", "height": "12"}
+       } ]
+     },
+     {
+        "tag": "symbol",
+        "attributes": { "id": "uptriangle" },
+        "layers": [ {
+        "tag": "path",
+        "attributes": {"d": "M0 12,7 0,14 12Z"}
+       } ]
+     } ]
+   },
+   "projection": "ref:refs.myprojection",
+   "views": [ { // *** View 1
+     "layers": [ {  // *** Layer 1 : Wind speed labels
+       "layer_type": "legend",
+       "x": 10, "y": 10, "dx": 0, "dy": 12,
+       "isobands": "json:isobands/wind.json",
+          "symbols": {
+        "css": "isobands/wind.css",
+        "symbol": "rect",
+        "start": "uptriangle",
+        "attributes": {"stroke": "black", "stroke-width": "0.5"}
+       },
+       "labels":  {
+        "type": "lolimit",
+        "dx": 18,
+        "dy": 14,
+        "conversions": { "32": "&#62; 32" }
+       },
+       "attributes": {
+         "transform": "translate(-7 0)",
+        "id": "windlegend",
+         "class": "Label"
+       },
+       "layers": [ {
+         "tag": "text",
+            "cdata": "m/s",
+         "attributes": { "x": 28, "y": 12, "class": "Units" }
+      } ]
+    } ]
+     } ]
+}</sub></code></pre></td><td>[[images/legend_ex.png]]</td></tr>
+
+
+The table below contains a list of attributes that can be defined for the legend layer in addition to the common layer attributes.
+
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|x|int|10|X-coordinate of the first legend symbol.|
+|y|int|10|Y-coordinate of the first legend symbol.|
+|dx|int|0|X-coordinate offset to the next legend symbol.|
+|dy|int|20|Y-coordinate offset to the next legend symbol.|
+|symbols|_LegendSymbols_|-|Symbols to be used in the legend.|
+|labels|_LegendLabels_|-|Label definitions for the legend.|
+|isobands|_[Isoband]_|-|An array if _Isobands_ structures from which to generate the legend|
+
+
+<b>3.1.4.10 TimeLayer</b>
+
+
+The time layer can be used in order to add the date and time information into the view. The table below contains a simple example about the usage of the time layer.
+
+The table below shows a simple example  on implementing  the time layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+   "title": "MyTimeLayer",
+   "projection" :
+  {
+    "crs": "EPSG:3067",
+    "bboxcrs": "WGS84",
+    "xsize": 320,
+    "ysize": 384,
+    "x1": 11.2,
+    "x2": 31.5,
+    "y1": 53.2,
+    "y2": 66.5
+   },
+  "views": [
+  { // *** View 1
+       "layers": [
+    { // *** Layer 1
+       "layer_type" : "time",
+         "timestamp" : "origintime",
+       "timezone" : "UTC",
+       "format" : "%d.%m.%Y/%H:%M:%S",
+        "x" : 140,
+         "y" : 120,
+       "attributes": {
+         "text-anchor": "middle",
+          "font-size": 18
+       }
+     } ]
+   } ]
+}</sub></code></pre></td><td>[[images/time_ex.png]]</td></tr>
+</table>
+
+The table below contains a list of attributes that can be defined for the time layer in addition to the common layer attributes.
+
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|timezone|(string)|UTC|The time zone for the timestamp.|
+|timestamp|(string)| |Type of the timestamp. Valid values are "validtime", "origintime" and "wallclock". "now" is an alias for "wallclock".|
+|format|(string)|"%Y-%m-%d %H:%M"|Format of the timestamp. See Boost time formatting flags.|
+|x|(int)|-|X-position of the timestamp. If the value is negative then the position is counted from the right edge.|
+|y|(int)|-|Y-position of the timestamp. If the value is negative then the position is counted from the bottom edge.|
+
+
+<b>3.1.4.11 TagLayer</b>
+
+The tag layer can be used in order to add different kinds of SVG elements such as lines, rectangles, circles, text, etc. in  the view. The table below contains a simple example about the usage of the tag layer.
+
+
+The table below shows a simple example  on implementing  the tag layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+   "title": "MyTagDemo",
+   "width": 500,
+   "height": 500,
+   "views": [
+    { // *** View 1
+     "attributes":
+     {
+      "id": "view1"
+     },
+     "layers": [
+     { // *** Layer 1: Yellow box with black borders
+         "layer_type" : "tag",
+         "tag" : "rect",
+         "attributes" :
+         {
+        "x" : 150,
+        "y" : 150,
+        "width" : 200,
+        "height" : 200,
+        "fill" :  "yellow",
+        "stroke" : "black"
+         }
+     },
+     { // *** Layer 2 : Hello world text
+         "layer_type" : "tag",
+         "tag" : "text",
+         "cdata" : "Hello world",
+         "attributes" :
+         {
+        "x" : 250,
+        "y" : 250,
+        "font-size" :  18,
+        "text-anchor" : "middle"
+         }
+     } ]
+    } ]
+}</sub></code></pre></td><td>[[images/tag_ex.png]]</td></tr>
+<tr><td><b>Produced SVG file</b></td></tr>
+<tr><td rowspan="10">
+<pre><code><sub>
+&lt;svg width="500" height="500" xmlns="http://www.w3.org/2000/svg"
+&nbsp;&nbsp;&nbsp; xmlns:xlink="http://www.w3.org/1999/xlink"&gt;
+
+&lt;title&gt;MyTagDemo&lt;/title&gt;
+
+&lt;defs&gt;
+&nbsp;&nbsp;&nbsp;&lt;style type="text/css"&lt;&gt;![CDATA[ ]]&gt;&lt;/style&gt;
+&lt;/defs&gt;
+
+&lt;g&gt;
+&lt;g id="view1"&gt;
+
+&lt;rect fill="yellow" height="200" style="stroke:black" width="200" x="150" y="150"/&gt;
+&lt;text font-size="18" style="text-anchor:middle" x="250" y="250"&gt;Hello world&lt;/text&gt;
+
+&lt;/g&gt;
+
+&lt;/g&gt;
+
+
+&lt;/svg&gt;
+</sub></code></pre>
+</td></tr>
+</table>
+
+The table below contains a list of attributes that can be defined for the tag layer in addition to the common layer attributes.
+
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|tag|(string)|-|The SVG tag to generate, for example "text" or "g".|
+|cdata|(string)|-|The CDATA section for the tag. This should not be used if the tag is stand-alone.|
+
+
