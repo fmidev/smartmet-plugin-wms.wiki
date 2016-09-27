@@ -72,7 +72,7 @@ The table below shows an example of a product configuration file and the image t
 <th>Product configuration file </th>
 <th> Produced image </th>
 <tr><td rowspan="40">
-<font size="1"><pre><code>
+<pre><code><font size="1">
 { // *** Product 
  "title": "MyRedMap",
    "projection":
@@ -181,6 +181,7 @@ The table below contains a list of the attributes that can be defined in the _Vi
 
 
 <b>3.1.4 Layers </b>
+
 A view can contain several layers that are merged together into single view. The view level attribute "layers" are used in order to define an array of the Layer structures for the view. Each layer must have its own Layer structure in this array. 
 The Layer structure is used in order to define layer level properties. The most important attribute on the layer level is the "layer_type" attribute, which defines the type of the current layer. At the same time it defines indirectly which layer module the Dali plugin should use in order to create an image for the current layer. 
 On the other hand, the layer type tells us which other attributes we should define for the current layer. In other words, if the layer type is for example "isoband" then we should define on this level also all isoband layer related attributes.
@@ -213,4 +214,160 @@ All the layers share some common attributes. In addition, each layer type has it
 <tr><td>postgis</td><td>PostGISLayer</td></tr>
 <tr><td>icemap</td><td>IceMApLayer</td></tr>
 <tr><td>minresolution</td><td>(double)</td><td>-</td><td colspan="2">Minimum resolution of the projection for the layer to be generated at all.</td></tr>
+<tr><td>maxresolution</td><td>(double)</td><td>-</td><td colspan="2">Maximum resolution of the projection for the layer to be generated at all.</td></tr>
+</table>
+
+Notice that the term "resolution" used above might be a little bit misleading in this case, since it refers to the number of kilometers represented by one pixel. Hence the higher the resolution the worse the accuracy of the image actually is. The actual condition to be satisfied is minresolution <= resolution < maxresolution, where one or both of the limits may be missing.
+
+<b>3.1.4.1 BackgroundLayer </b>
+The background layer is used in order to create a background for the current view. So it  is usually the lowest layer in the view. 
+
+The table below shows  a simple example on implementing the background layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer </th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+  "title": "MyLightBlueBackground",
+  "projection":
+   {
+     "xsize": 300,
+      "ysize": 550,
+      "crs": "EPSG:2393",
+      "bboxcrs": "EPSG:4326",
+      "cy": 64.8,
+      "cx": 25.4,
+      "resolution": 2.5
+   },
+   "views": [
+       {  // *** View 1
+       "layers": [
+        { // **** Layer 1 : Light blue background
+           "layer_type": "background",
+           "attributes":
+           {
+               "stroke": "none",
+               "fill": "rgb(190,230,255)"
+           }
+        }
+       ]
+     }
+    ]
+}</sub></code></pre></td><td>[[images/light_blue_background.png]]</td></tr>
+</table>
+
+The background layer has no attributes than the generic Layer or Properties attributes. The layer exists merely to obtain the "xsize" and "ysize" attribute values for a rectangle element so that the background can be filled with a value.
+
+<b>3.1.4.2 MapLayer</b>
+
+The table below shows  a simple example on implementing the  the map layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+   "title": "MyMap",
+   "projection":
+   {
+      "xsize": 300,
+      "ysize": 550,
+      "crs": "EPSG:2393",
+      "bboxcrs": "EPSG:4326",
+      "cy": 64.8,
+      "cx": 25.4,
+      "resolution": 2.5
+   },
+   "views": [
+    {
+     "layers": [
+    {
+       "layer_type": "map",
+       "map":
+       {
+        "schema": "esri",
+        "table": "europe_country_wgs84"
+       },
+       "attributes":
+       {
+        "class": "Europe"
+       }
+    } ]
+  }]
+ }</sub></code></pre></td><td>[[images/map_layer_ex.png]]</td></tr>
+</table>
+
+
+The table below contains a list of attributes that can be defined for the map layer in addition to the common layer attributes.
+
+<b>MapLayer</b>
+
+|Name | Type |Default value| Description|
+|-----|------|-------------|------------|
+|map  |Map   | -           |The Map structure|
+
+
+<b>3.1.4.2 LocationLayer</b>
+
+The table below shows  a simple example on implementing the  the map layer.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+      "title": "MyCities",
+   "projection":
+  {
+      "xsize": 300, "ysize": 550, "crs": "EPSG:2393",
+      "bboxcrs": "EPSG:4326", "cy": 64.8, "cx": 25.4,
+      "resolution": 2.5
+   },
+   "views": [
+     { // *** View 1
+     "attributes": {   "id": "view1" },
+     "layers": [
+    { // *** Layer 1 : Map
+      "layer_type": "map",
+      "map":
+       {
+        "schema": "esri",
+        "table": "europe_country_wgs84"
+       },
+       "attributes":
+       {
+        "class": "Europe"
+       }
+    },
+    { // *** Layer 2: Cities
+      "qid": "cities",
+       "layer_type": "location",
+        "keyword" : "ely_cities",
+           "css": "maps/map.css",
+        "symbols":
+       {
+          "default": [
+         {
+            "hilimit": 1000000,
+            "symbol": "city"
+         },
+         {
+            "lolimit": 1000000,
+            "symbol": "bigcity"
+         }],
+         "PPLC": [
+         {
+            "symbol": "capital"
+         } ]
+        }
+    } ]
+  } ]
+}</sub></code></pre></td><td>[[images/location_layer_ex.png]]</td></tr>
 </table>
