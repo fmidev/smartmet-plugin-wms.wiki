@@ -9,7 +9,7 @@ The table below shows a simple example  on implementing  the tag layer.
 <tr>
 <th>Product configuration file </th>
 <th> Produced image layer</th>
-<tr><td>
+<tr><td rowspan="10">
 <pre><code><sub>
 { // *** Product
    "title": "MyTagDemo",
