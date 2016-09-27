@@ -45,7 +45,7 @@ The table below shows  a simple example on implementing the background layer.
 <th>Product configuration file </th>
 <th> Produced image layer</th>
 <tr><td rowspan="40">
-<pre><code><sub>
+<pre><code><sub><sub>
 { 
 {// ** Product
    "title": "MyCities",
@@ -94,5 +94,5 @@ The table below shows  a simple example on implementing the background layer.
                   	}
 		} ]
       	} ]
-}</sub></code></pre></td><td>[[images/location_layer_ex.png]]</td></tr>
+}</sub></sub></code></pre></td><td>[[images/location_layer_ex.png]]</td></tr>
 </table>
