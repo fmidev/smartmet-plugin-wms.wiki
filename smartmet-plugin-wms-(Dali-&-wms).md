@@ -967,7 +967,7 @@ The table below shows a simple example  on implementing  the legend layer.
     } ]
      } ]
 }</sub></code></pre></td><td>[[images/legend_ex.png]]</td></tr>
-
+</table>
 
 The table below contains a list of attributes that can be defined for the legend layer in addition to the common layer attributes.
 
