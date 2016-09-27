@@ -74,6 +74,5 @@ The table below shows a simple example  on implementing  the tag layer.
 
 </svg>
 </sub></code></pre></td></tr>
-
 </table>
 
