@@ -1522,6 +1522,7 @@ The table below contains a list of attributes that can be defined in the Attribu
         	}
 	]
 
+</code></pre>
 
 <b>EXAMPLE: Selecting a weather symbols and attributes:</b>
 
