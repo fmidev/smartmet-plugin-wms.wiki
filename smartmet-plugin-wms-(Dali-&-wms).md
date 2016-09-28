@@ -1607,6 +1607,8 @@ The table below contains a list of attributes that can be defined in the Attribu
         	...
 	]
 
+</code></pre>
+
 <b>3.1.5.3 Projection structure </b>
 
 The Projection structure can be used to define a projection for a product, views or layers. The "projection" attribute is one of the shared attributes that is inherited from top to down in the product hierarchy. So, if the "projection" attribute is defined on the product level then all the views and the layers are using it, unless they do not override the value of this attribute.
