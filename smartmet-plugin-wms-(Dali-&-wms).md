@@ -313,7 +313,7 @@ The table below contains a list of attributes that can be defined for the map la
 
 <b>3.1.4.3 LocationLayer</b>
 
-The location layer can be used  to point specific locations in the image. For example, we can create an image layer that shows all important cities by using predefined symbols. It is also possible to use different symbolsbased on some information. For example, we can use a red square symbol for  cities with  population  over a million and a red circle symbol for  cities with  population  less than a million, but more than fifty thousand. 
+The location layer can be used  to point specific locations in the image. For example, we can create an image layer that shows all important cities by using predefined symbols. It is also possible to use different symbols based on some information. For example, we can use a red square symbol for  cities with  population  over a million and a red circle symbol for  cities with  population  less than a million, but more than fifty thousand. 
 
 
 The table below shows  a simple example on implementing the  the map layer.
@@ -812,7 +812,7 @@ The table below contains a list of attributes that can be defined for the arrow 
 |symbol|(string)|-|The default symbol for the arrows. May be overridden in the arrows-definitions. The special value "windbarb" has not yet been implemented.|
 |multiplier|(double)|-|Multiplier for the speed parameter|
 |offset|(double)|-|Offset for the speed parameter|
-|southflop|bool|false|Set to true if the arrow symbol should be flipped horizontally in the southern hemisphere (used for wind barbs).|
+|southflop|boolean|false|Set to true if the arrow symbol should be flipped horizontally in the southern hemisphere (used for wind barbs).|
 |positions|_Positions_|-|Arrow position generation definitions.|
 |arrows|_[AttributeSelection]_|-|SVG attribute selection for speed dependent arrows.|
 
@@ -1193,7 +1193,7 @@ The table below contains a list of attributes that can be defined for the transl
 |translations|{string:string}|-|The text to be selected for the active language. The language code is the key, the value is the translation.|
 
 
-<b>3.1.4.13 3.1.4.13 WindRoseLayer</b>
+<b>3.1.4.13 WindRoseLayer</b>
 
 The windrose layer can be used to add "wind roses" into the view. A wind rose shows the average wind speed for different directions over the given time interval.
 
@@ -1722,8 +1722,7 @@ The table below contains a list of attributes used in the Isoline structure.
 |-----|-----|-----------|----------- |
 |qid|string|-|The identifier for the isoline.|
 |value|double|0|The isoline value.|
-|attributes|Attributes| |-|
-|The SVG attributes for the isoline. Often omitted completely, and IsolineLayer level attributes are used instead commonly for all isolines.|
+|attributes|_Attributes_|-|The SVG attributes for the isoline. Often omitted completely, and the _IsolineLayer_ level attributes are used instead commonly for all isolines.|
 
 
 <b>3.1.5.9 LegendLabels structure</b>
@@ -1776,7 +1775,7 @@ The table below contains a list of attributes used in the Map structure.
 |schema|string|""|The database schema.|
 |table|string|""|The database table.|
 |where|string|""|The optional where clause for the PostGIS query. For example "cntryname='Finland'"|
-|lines|bool|false|Should the data be handled as if it would be stroked or filled. This will alter how the data will be clipped to the view - polygons will either be preserved for filling or cut into polylines for stroking.|
+|lines|boolean|false|Should the data be handled as if it would be stroked or filled. This will alter how the data will be clipped to the view - polygons will either be preserved for filling or cut into polylines for stroking.|
 |minarea|double|-|Minimum area for polygons in square kilometers. For Finland useful values are around 10-100.|
 |mindistance|double|-|Feature generalization tolerance in kilometers. For Finland useful values are around 1-4.|
 
@@ -1913,7 +1912,7 @@ The table below contains a list of attributes used in the Connector structure.
 |-----|-----|-----------|----------- |
 |startoffset|int|0|Start offset for the connecting line. Usually zero, unless a symbol is placed at the station.|
 |endoffset|int|0|End offset for the connecting line. Usually matches the radius of the wind rose.|
-|attributes|Attributes|-|The SVG rendering attributes for the connecting line.|
+|attributes|_Attributes_|-|The SVG rendering attributes for the connecting line.|
 
 
 
@@ -1923,6 +1922,9 @@ The table below contains a list of attributes used in the Filter structure.
 
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
+|where|(string)||WHERE condition to be appended to the database query|
+|attributes|_Attributes_||SVG-attributes for geometry|
+|text_attributes|_Attributes_||SVG-attributes for text|
 
 
 <h3>Configuration </h3>
@@ -1978,8 +1980,8 @@ The table below describes the configuration attributes that we can define in thi
 <tr><td colspan="2" >template</td><td>The name of the CTTP template file (without the ".c2t" ending)</td></tr>
 <tr><td colspan="2">wmsurl</td><td>The URL (or actually the URL path) of the WMS interface (for example "/wms")</td></tr>
 <tr><td colspan="2">wmsroot</td><td>The root directory of the WMS product information</td></tr>
-<tr><td colspan="2">wmsversion</td><td>The WMS version number (for example "1.3.0")</td></tr>
-<tr><td colspan="2">wmsmapformats</td><td>The WMS format definition (for example, "image/svg+xml,image/png")</td></tr>
+<tr><td colspan="2">wmsversion</td><td>The WMS version number (e.g., "1.3.0")</td></tr>
+<tr><td colspan="2">wmsmapformats</td><td>The WMS format definition (e.g.,, "image/svg+xml,image/png")</td></tr>
 <tr><td colspan="2">regular_attributes</td><td>The list of the supported SVG attributes</td></tr>
 <tr><td colspan="2">presentation_attributes</td><td>The list of the supported SVG presentation attributes</td></tr>
 <tr><td rowspan="3">cache</td><td>memory_bytes</td><td>The maximum size of the memory cache (in bytes)</td></tr>
