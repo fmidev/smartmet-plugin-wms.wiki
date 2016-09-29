@@ -41,7 +41,8 @@ forecasted temperature for northern Europe:
 http://data.fmi.fi/dali?customer=customerX&product=temperature&time=201605020900&type=png
 </code></pre>
 
-![[images/lampotila.png]]
+[[images/lampotila.png]]
+
 
 The request query starts with a “service location?” (here
 http://data.fmi.fi/dali), and is followed by one or more parameters
@@ -60,11 +61,15 @@ When requesting an image from the Dali plugin we are actually requesting a produ
 
 A product  consists of one or multiple views which are merged into single image. The figure below shows a product called "scandinaviamosaic", which contains four different views (temperature, cloudiness, rain amount, moisture).
 
-![[images/scandinaviamosaic.png]]
+
+[[images/scandinaviamosaic.png]]
+
 
 A product can contain several views that are merged together into a single image / product. A view can contain several graphical layers that are merged together into a single view. The figure below shows how four different layers are merged into a  single view. 
 
-![[images/four_to_one.png]]
+
+[[images/four_to_one.png]]
+
 
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
 
