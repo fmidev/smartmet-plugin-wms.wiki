@@ -1,5 +1,5 @@
 <pre>
-<h4>Caption</h4>
+<b>Caption</b>
 </pre>
 |name |type |
 |-----|-----|
