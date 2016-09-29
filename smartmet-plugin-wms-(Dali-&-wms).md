@@ -72,6 +72,7 @@ The requested product is defined by the "product" parameter in the HTTP request.
 
 There can be thousands of different products defined for the Dali plugin. Each product has its own configuration file, which is used in order to define values for the attributes needed when constructing the final image. 
 The table below shows an example of a product configuration file and the image that is returned when this product is requested. 
+
 <table>
 <tr>
 <th>Product configuration file </th>
@@ -127,6 +128,7 @@ The product configuration files are written in Java Script Object Notation (JSON
 
 
 The attribute description for each attribute  consists of the attribute name, the attribute type, the default value and a short description of the attribute usage. In the attribute description the attribute type can be defined in the following ways:
+
 
 |Type|Description|
 |----|-----------|
