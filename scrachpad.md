@@ -177,7 +177,7 @@ The table below contains a list of attributes that can be defined for the produc
 </pre>
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
-|svg_tmpl|(string)|config:template|The <a href="http://ctpp.havoc.ru/en/">CTPP2</a> template to be used for generating the SVG image.|
+|svgtmpl|(string)|config:template|The <a href="http://ctpp.havoc.ru/en/">CTPP2</a> template to be used for generating the SVG image.|
 |qid|(string)|-|An identifier for the product. Usually this can be left empty.|
 |width|(int)|projection.xsize|The width of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection xsize variable.|
 |height|(int)|projection.ysize|The height of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection ysize variable.|
