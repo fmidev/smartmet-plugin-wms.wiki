@@ -41,7 +41,7 @@ forecasted temperature for northern Europe:
 http://data.fmi.fi/dali?customer=customerX&product=temperature&time=201605020900&type=png
 </code></pre>
 
-[[images/lampotila.png]]
+![[images/lampotila.png]]
 
 The request query starts with a “service location?” (here
 http://data.fmi.fi/dali), and is followed by one or more parameters
@@ -54,15 +54,17 @@ returns an HTTP error message such as “Bad Request”, “Wrong
 parameters”, etc.  to the client.
 
 <h3>2.3 Customer and product</h3>
+
+
 When requesting an image from the Dali plugin we are actually requesting a product defined for a certain customer. The customer is defined by the "customer" parameter in the HTTP request. Usually the value of this parameter refers to a directory where the product configuration files of the current customer are stored.
 
 A product  consists of one or multiple views which are merged into single image. The figure below shows a product called "scandinaviamosaic", which contains four different views (temperature, cloudiness, rain amount, moisture).
 
-[[images/scandinaviamosaic.png]]
+![[images/scandinaviamosaic.png]]
 
 A product can contain several views that are merged together into a single image / product. A view can contain several graphical layers that are merged together into a single view. The figure below shows how four different layers are merged into a  single view. 
 
-[[images/four_to_one.png]]
+![[images/four_to_one.png]]
 
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
 
@@ -120,7 +122,7 @@ The table below shows an example of a product configuration file and the image t
        ]
      }
     ]
-}</font></code></pre></td><td>[[images/product_image_ex1.png]]</td></tr>
+}</sub></code></pre></td><td>[[images/product_image_ex1.png]]</td></tr>
 </table>
 
 
