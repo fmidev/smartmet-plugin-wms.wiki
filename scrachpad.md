@@ -1,5 +1,5 @@
 ````
-**Caption**
+<b>Caption</b>
 ````
 |name |type |
 |-----|-----|
