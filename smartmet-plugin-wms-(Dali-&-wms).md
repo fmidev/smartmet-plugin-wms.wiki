@@ -155,9 +155,7 @@ There are some upper level attributes that can be used also on the lower level i
 
 The table below contains a list of attributes that are shared from the top level to the lower levels. 
 
-<pre>
-<b>Shared attributes </b>
-</pre>
+<pre><b>Shared attributes </b></pre>
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
 |language|(string)|config:language|Language code. The code does not need to follow ISO 639-1 or other similar standards, it is merely a code name.|
@@ -174,9 +172,7 @@ The product level is the highest structural level used in the product configurat
 
 The table below contains a list of attributes that can be defined for the product. 
 
-<pre>
-<b>Product </b>
-</pre>
+<pre><b>Product </b></pre>
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
 |svg_tmpl|(string)|config:template|The <a href="http://ctpp.havoc.ru/en/">CTPP2</a> template to be used for generating the SVG image.|
@@ -195,9 +191,7 @@ A product can contain several views that are merged together into single image /
 
 The table below contains a list of attributes that can be defined in the _View_ structure. 
 
-<pre>
-<b>View</b>
-</pre>
+<pre><b>View</b></pre>
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
 |qid|(string)|-|An identifier for the view. Normally something simple such as "view1" or "v1".|
@@ -212,9 +206,7 @@ The Layer structure is used in order to define layer level properties. The most 
 On the other hand, the layer type tells us which other attributes we should define for the current layer. In other words, if the layer type is for example "isoband" then we should define on this level also all isoband layer related attributes.
 All the layers share some common attributes. In addition, each layer type has its own attributes. The table below contains a list of attributes that are common in all layers.  
 
-<pre>
-<b>Layer</b>
-</pre>
+<pre><b>Layer</b></pre>
 <table>
 <tr>
 <th>Name </th>
@@ -335,9 +327,7 @@ The table below shows  a simple example on the usage of  the  map layer.
 
 The table below contains a list of attributes that can be defined for the map layer in addition to the common layer attributes.
 
-<pre>
-<b>MapLayer</b>
-</pre>
+<pre><b>MapLayer</b></pre>
 |Name | Type |Default value| Description|
 |-----|------|-------------|------------|
 |map  |Map   | -           |The Map structure|
@@ -408,9 +398,7 @@ The table below shows  a simple example on the usage of  the location layer.
 
 The table below contains a list of attributes that can be defined for the location layer in addition to the common layer attributes.
 
-<pre>
-<b>LocationLayer</b>
-</pre>
+<pre><b>LocationLayer</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |keyword|string|-|The geonames keyword.|
@@ -467,9 +455,7 @@ The table below shows a simple example  on the usage of   the isoband layer.
 
 
 The table below contains a list of attributes that can be defined for the isoband layer in addition to the common layer attributes.
-<pre>
-<b>IsobandLayer</b>
-</pre>
+<pre><b>IsobandLayer</b></pre>
 <table>
 <tr>
 <th>Name </th>
@@ -553,9 +539,9 @@ The table below shows a simple example  on the usage of   the isoline layer.
 
 
 The table below contains a list of attributes that can be defined for the isoline layer in addition to the common layer attributes.
-<pre>
-<b>IsolineLayer</b>
-</pre>
+
+
+<pre><b>IsolineLayer</b></pre>
 Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |parameter|(string)|-|The parameter name for the isolines.|
@@ -645,9 +631,7 @@ The table below shows a simple example  on the usage of   the symbol layer.
 
 The table below contains a list of attributes that can be defined for the symbol layer in addition to the common layer attributes.
 
-<pre>
-<b>SymbolLayer </b>
-</pre>
+<pre><b>SymbolLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |parameter|(string)|-|The parameter for the symbols.|
@@ -727,9 +711,7 @@ The table below shows a simple example  on the usage of   the arrow layer.
 
 The table below contains a list of attributes that can be defined for the arrow layer in addition to the common layer attributes. 
 
-<pre>
-<b>ArrowLayer </b>
-</pre>
+<pre><b>ArrowLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |direction|(string)|-|The parameter name for the arrow direction.|
@@ -809,9 +791,7 @@ The table below shows a simple example  on the usage of   the number layer.
 
 The table below contains a list of attributes that can be defined for the number layer in addition to the common layer attributes.
 
-<pre>
-<b>NumberLayer </b>
-</pre>
+<pre><b>NumberLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |parameter|(string)|-|The parameter name for the numbers.|
@@ -902,9 +882,7 @@ The table below shows a simple example  on the usage of   the legend layer.
 
 The table below contains a list of attributes that can be defined for the legend layer in addition to the common layer attributes.
 
-<pre>
-<b>LegendLayer </b>
-</pre>
+<pre><b>LegendLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|-----------|
 |x|int|10|X-coordinate of the first legend symbol.|
@@ -963,9 +941,7 @@ The table below shows a simple example  on the usage of   the time layer.
 
 The table below contains a list of attributes that can be defined for the time layer in addition to the common layer attributes.
 
-<pre>
-<b>TimeLayer </b>
-</pre>
+<pre><b>TimeLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |timezone|(string)|UTC|The time zone for the timestamp.|
@@ -1056,9 +1032,7 @@ The table below shows a simple example  on the usage of   the tag layer.
 
 The table below contains a list of attributes that can be defined for the tag layer in addition to the common layer attributes.
 
-<pre>
-<b>TagLayer </b>
-</pre>
+<pre><b>TagLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |tag|(string)|-|The SVG tag to generate, for example "text" or "g".|
@@ -1126,9 +1100,7 @@ The table below shows a simple example  on the usage of   the translation layer.
 
 The table below contains a list of attributes that can be defined for the translation layer in addition to the common layer attributes.
 
-<pre>
-<b>TranslationLayer </b>
-</pre>
+<pre><b>TranslationLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |tag|string|"text"|The SVG tag to be used.|
@@ -1215,9 +1187,7 @@ The table below shows a simple example  on the usage of   the windrose layer.
 
 The table below contains a list of attributes that can be defined for the windrose layer in addition to the common layer attributes.
 
-<pre>
-<b>WindRoseLayer </b>
-</pre>
+<pre><b>WindRoseLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |timezone|string|"UTC"|The time zone used for the time settings.|
@@ -1290,9 +1260,7 @@ The table below shows a simple example  on the usage of   the PostGIS layer.
 
 The table below contains a list of attributes that can be defined for the PostGIS layer in addition to the common layer attributes.
 
-<pre>
-<b>PostGISLayer </b>
-</pre>
+<pre><b>PostGISLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |pgname|(string)|-|Identifier of PostGIS database. The GIS-engine configuration file defines connection info (host,database,username,password) for pgname.|
@@ -1373,9 +1341,7 @@ The table below shows a simple example  on the usage of  the PostGIS layer.
 
 The table below contains a list of attributes that can be defined for the ice map layer in addition to the common layer attributes.
 
-<pre>
-<b>IceMapLayer </b>
-</pre>
+<pre><b>IceMapLayer </b></pre>
 <table>
 <tr>
 <th>Name </th>
@@ -1444,9 +1410,7 @@ The _AttributeSelection_ structure encapsulates an _Attributes_ structure, a sym
 
 The table below contains a list of attributes that can be defined in the AttributeSelection structure.
 
-<pre>
-<b>AttributeSelection </b>
-</pre>
+<pre><b>AttributeSelection </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |value|(double)|-|The value to be matched.|
@@ -1542,9 +1506,7 @@ The Projection structure can be used to define a projection for a product, views
 
 The table below contains a list of attributes that can be defined in the Projection structure. 
 
-<pre>
-<b>Projection</b>
-</pre>
+<pre><b>Projection</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |crs|(string)|-|The projection description as understood by GDAL, or "data" implying the projection of the selected producer.|
@@ -1593,9 +1555,7 @@ The _Defs_ structure is used  to define header information such as styles, symbo
 
 The table below contains a list of attributes used in this structure.
 
-<pre>
-<b>Defs</b>
-</pre>
+<pre><b>Defs</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |qid|(string)|-|An identifier for the definitions section. Usually this can be left empty, unless the query string is to be used, or some times when path data is generated into the definitions section to avoid conflicting names with the paths in the body section.|
@@ -1609,9 +1569,7 @@ Currently only the  2D Savitzky-Golay filters are supported. The filter is good 
 
 The table below contains a list of attributes used in this structure.
 
-<pre>
-<b>Smoother</b>
-</pre>
+<pre><b>Smoother</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |size|int|-|Size of the filter. Implies 2*N+1 adjacent points are used in the weighted mean.|
@@ -1623,9 +1581,7 @@ The table below contains a list of attributes used in this structure.
 
 The table below contains a list of attributes used in the Isoband structure.
 
-<pre>
-<b>Isoband</b>
-</pre>
+<pre><b>Isoband</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |qid|string|-|The identifier for the isoband.|
@@ -1640,9 +1596,7 @@ If both lolimit and hilimit are omitted, the missing values isoband will be gene
 
 The table below contains a list of attributes used in the Intersection structure.
 
-<pre>
-<b>Intersection</b>
-</pre>
+<pre><b>Intersection</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |lolimit|(double)|-|The low limit value for the intersecting isoband. If omitted, -infinity is implied.|
@@ -1659,9 +1613,7 @@ The table below contains a list of attributes used in the Intersection structure
 
 The table below contains a list of attributes used in the Isoline structure.
 
-<pre>
-<b>Isoline</b>
-</pre>
+<pre><b>Isoline</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |qid|string|-|The identifier for the isoline.|
@@ -1673,9 +1625,7 @@ The table below contains a list of attributes used in the Isoline structure.
 
 The table below contains a list of attributes used in the LegendLabels structure.
 
-<pre>
-<b>LegendLabels</b>
-</pre>
+<pre><b>LegendLabels</b></pre>
 <table>
 <tr>
 <th>Name </th>
@@ -1701,9 +1651,7 @@ The table below contains a list of attributes used in the LegendLabels structure
 
 The table below contains a list of attributes used in the LegendSymbols structure.
 
-<pre>
-<b>LegendSymbols</b>
-</pre>
+<pre><b>LegendSymbols</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |css|(string)|-|External CSS file to be included for the symbols.|
@@ -1719,9 +1667,7 @@ The table below contains a list of attributes used in the LegendSymbols structur
 The table below contains a list of attributes used in the Map structure.
 
 
-<pre>
-<b>Map</b>
-</pre>
+<pre><b>Map</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |schema|string|""|The database schema.|
@@ -1738,9 +1684,7 @@ The Positions structure can be used  to define a list of positions which are nee
 
 The table below contains a list of attributes used in this structure.
 
-<pre>
-<b>Positions</b>
-</pre>
+<pre><b>Positions</b></pre>
 <table>
 <tr>
 <th>Name </th>
@@ -1787,9 +1731,7 @@ Note: The direction is positive for wind. For currents one may use "rotate"=90 o
 The table below contains a list of attributes used in the Label structure.
 
 
-<pre>
-<b>Label</b>
-</pre>
+<pre><b>Label</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |dx|int|0|X-coordinate offset of the number from the actual coordinate.|
@@ -1812,9 +1754,7 @@ Note: signed prefixes are needed in aviation charts where negative temperatures 
 
 The table below contains a list of attributes used in the Location structure.
 
-<pre>
-<b>Location</b>
-</pre>
+<pre><b>Location</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |longitude|double|-|The longitude of the coordinate.|
@@ -1827,9 +1767,7 @@ Note: There are plans to extend this object to enable features similar to the S
 
 The table below contains a list of attributes used in the Observation structure.
 
-<pre>
-<b>Observation</b>
-</pre>
+<pre><b>Observation</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |parameter|string|-|The parameter name of the observation.|
@@ -1843,9 +1781,7 @@ The table below contains a list of attributes used in the Observation structure.
 
 The table below contains a list of attributes used in the Station structure.
 
-<pre>
-<b>Station</b>
-</pre>
+<pre><b>Station</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |fmisid|(int)|-|fmisid of the station.|
@@ -1860,9 +1796,7 @@ The table below contains a list of attributes used in the Station structure.
 
 The table below contains a list of attributes used in the WindRose structure.
 
-<pre>
-<b>WindRose</b>
-</pre>
+<pre><b>WindRose</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |minpercentage|int|0|Required percentage of observations for a sector to be shown. This can be used to prevent very small sectors which are irrelevant.|
@@ -1879,9 +1813,7 @@ The table below contains a list of attributes used in the WindRose structure.
 
 The table below contains a list of attributes used in the Connector structure.
 
-<pre>
-<b>Connector</b>
-</pre>
+<pre><b>Connector</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |startoffset|int|0|Start offset for the connecting line. Usually zero, unless a symbol is placed at the station.|
@@ -1894,9 +1826,7 @@ The table below contains a list of attributes used in the Connector structure.
 
 The table below contains a list of attributes used in the Filter structure.
 
-<pre>
-<b>Filters</b>
-</pre>
+<pre><b>Filters</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |where|(string)||WHERE condition to be appended to the database query|
