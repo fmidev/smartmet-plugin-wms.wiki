@@ -172,34 +172,3 @@ The product level is the highest structural level used in the product configurat
 
 The table below contains a list of attributes that can be defined for the product. 
 
-<pre>
-<b>Product </b>
-</pre>
-|Name|Type|Default value|Description|
-|----|----|-------------|-----------|
-|svgtmpl|(string)|config:template|The <a href="http://ctpp.havoc.ru/en/">CTPP2</a> template to be used for generating the SVG image.|
-|qid|(string)|-|An identifier for the product. Usually this can be left empty.|
-|width|(int)|projection.xsize|The width of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection xsize variable.|
-|height|(int)|projection.ysize|The height of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection ysize variable.|
-|title|(string)|-|The title of the generated SVG image.|
-|attributes|_Attributes_|-|The SVG image attributes for the product level &lt;g&gt;...&lt;/g&gt; group.|
-|defs|_Defs_|-|The SVG image header definitions such as styles, symbols, paths not to be drawn directly etc. This information is defined as the Defs structure, which is described in the next section.|
-|views|_[View]_|-|An array of the View structures used in the SVG image. Usually a product has only one View structure which shares the projection defined on the product level. |
-
-
-<b>3.1.3 Views </b>
-
-A product can contain several views that are merged together into single image / product. The product level attribute "views" are used in order to define an array of the _View_ structures for the product. Each view must have its own _View_ structure in this array. The _View_ structure is used in order to define the view level attributes and the lower level structures (i.e. layers).
-
-The table below contains a list of attributes that can be defined in the _View_ structure. 
-
-<pre>
-<b>View</b>
-</pre>
-|Name|Type|Default value|Description|
-|----|----|-------------|-----------|
-|qid|(string)|-|An identifier for the view. Normally something simple such as "view1" or "v1".|
-|attributes|_Attributes_|-|The SVG attributes for the View level <g>...</g> group.|
-|layers|_[Layer]_|-|An array of the _Layer_ structures needed in order to construct the view.|
-
-
