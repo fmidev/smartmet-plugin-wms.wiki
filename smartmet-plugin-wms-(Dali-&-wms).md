@@ -43,7 +43,7 @@ http://data.fmi.fi/dali?customer=customerX&product=temperature&time=201605020900
 
 [[images/lampotila.png]]
 
-
+<br>
 The request query starts with a “service location?” (here
 http://data.fmi.fi/dali), and is followed by one or more parameters
 given as name-value pairs separated by the ampersand (&)
