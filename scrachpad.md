@@ -153,9 +153,7 @@ There are some upper level attributes that can be used also on the lower level i
 
 The table below contains a list of attributes that are shared from the top level to the lower levels. 
 
-<pre>
-<b>Shared attributes </b>
-</pre>
+
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
 |language|(string)|config:language|Language code. The code does not need to follow ISO 639-1 or other similar standards, it is merely a code name.|
