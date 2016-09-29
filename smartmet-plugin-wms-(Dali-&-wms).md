@@ -1,4 +1,3 @@
-   
 <h2> Smartmet plugin WMS (Dali & WMS)</h2>
  
 
@@ -41,9 +40,9 @@ forecasted temperature for northern Europe:
 http://data.fmi.fi/dali?customer=customerX&product=temperature&time=201605020900&type=png
 </code></pre>
 
-[[images/lampotila.png]]
+![](images/lampotila.png)
 
-<br>
+
 The request query starts with a “service location?” (here
 http://data.fmi.fi/dali), and is followed by one or more parameters
 given as name-value pairs separated by the ampersand (&)
@@ -62,15 +61,17 @@ When requesting an image from the Dali plugin we are actually requesting a produ
 A product  consists of one or multiple views which are merged into single image. The figure below shows a product called "scandinaviamosaic", which contains four different views (temperature, cloudiness, rain amount, moisture).
 
 
-[[images/scandinaviamosaic.png]]
+![](images/scandinaviamosaic.png)
 
 
 A product can contain several views that are merged together into a single image / product. A view can contain several graphical layers that are merged together into a single view. The figure below shows how four different layers are merged into a  single view. 
 
-[[images/four_to_one.png]]
+
+![](images/four_to_one.png)
 
 
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
+
 
 <h2>3. Producer Definition</h2>
 
@@ -144,6 +145,7 @@ The attribute description for each attribute  consists of the attribute name, th
 |[_Structure_]|An array of structures. The type of the structure is defined inside the brackets. For example an attribute which type is [Layer] contains an array of Layer structures.|
 |{string:string}|A map from names to values.|
 |{string:string:string}|A map from principal names to a map of name-value pairs.|
+   
 
 
 <b>3.1.1 Shared attributes </b>
