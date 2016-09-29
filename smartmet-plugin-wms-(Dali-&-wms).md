@@ -41,7 +41,7 @@ forecasted temperature for northern Europe:
 http://data.fmi.fi/dali?customer=customerX&product=temperature&time=201605020900&type=png
 </code></pre>
 
-[[images/lampotila.png]]
+![](images/lampotila.png)
 
 
 The request query starts with a “service location?” (here
@@ -62,13 +62,13 @@ When requesting an image from the Dali plugin we are actually requesting a produ
 A product  consists of one or multiple views which are merged into single image. The figure below shows a product called "scandinaviamosaic", which contains four different views (temperature, cloudiness, rain amount, moisture).
 
 
-[[images/scandinaviamosaic.png]]
+![](images/scandinaviamosaic.png)
 
 
 A product can contain several views that are merged together into a single image / product. A view can contain several graphical layers that are merged together into a single view. The figure below shows how four different layers are merged into a  single view. 
 
 
-[[images/four_to_one.png]]
+![](images/four_to_one.png)
 
 
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
@@ -149,11 +149,14 @@ The attribute description for each attribute  consists of the attribute name, th
 
 <b>3.1.1 Shared attributes </b>
 
+
 There are some upper level attributes that can be used also on the lower level in the hierarchy. For example, some attributes defined on the product level are visible also on the view and layer levels. These levels can directly use these upper level attribute values or override the values with their own values. These attributes can be overridden also by the request parameters. For example, the "language" attribute can be overridden by using the "language" parameter in the request.
 
 The table below contains a list of attributes that are shared from the top level to the lower levels. 
 
-
+<pre>
+<b>Shared attributes </b>
+</pre>
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
 |language|(string)|config:language|Language code. The code does not need to follow ISO 639-1 or other similar standards, it is merely a code name.|
@@ -170,6 +173,9 @@ The product level is the highest structural level used in the product configurat
 
 The table below contains a list of attributes that can be defined for the product. 
 
+<pre>
+<b>Product </b>
+</pre>
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
 |svg_tmpl|(string)|config:template|The <a href="http://ctpp.havoc.ru/en/">CTPP2</a> template to be used for generating the SVG image.|
@@ -188,6 +194,9 @@ A product can contain several views that are merged together into single image /
 
 The table below contains a list of attributes that can be defined in the _View_ structure. 
 
+<pre>
+<b>View</b>
+</pre>
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
 |qid|(string)|-|An identifier for the view. Normally something simple such as "view1" or "v1".|
