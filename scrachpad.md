@@ -137,9 +137,9 @@ The product configuration files are written in Java Script Object Notation (JSON
 
 The attribute description for each attribute  consists of the attribute name, the attribute type, the default value and a short description of the attribute usage. In the attribute description the attribute type can be defined in the following ways:
 
-<pre>
+<pre>>code>
 <b>SharedVariables</b>
-</pre>
+</code></pre>
 
 |Type|Description|
 |----|-----------|
