@@ -1,41 +1,4 @@
 
-Table of Contents
-=================
-
-  * [envirius](#envirius)
-    * [Idea](#idea)
-    * [Features](#features)
-  * [Installation](#installation)
-  * [Uninstallation](#uninstallation)
-  * [Available plugins](#available-plugins)
-  * [Usage](#usage)
-    * [Check available plugins](#check-available-plugins)
-    * [Check available versions for each plugin](#check-available-versions-for-each-plugin)
-    * [Create an environment](#create-an-environment)
-    * [Activate/deactivate environment](#activatedeactivate-environment)
-      * [Activating in a new shell](#activating-in-a-new-shell)
-      * [Activating in the same shell](#activating-in-the-same-shell)
-    * [Get list of environments](#get-list-of-environments)
-    * [Get current activated environment](#get-current-activated-environment)
-    * [Do something in environment without enabling it](#do-something-in-environment-without-enabling-it)
-    * [Get help](#get-help)
-    * [Get help for a command](#get-help-for-a-command)
-  * [How to add a plugin?](#how-to-add-a-plugin)
-    * [Mandatory elements](#mandatory-elements)
-      * [plug_list_versions](#plug_list_versions)
-      * [plug_url_for_download](#plug_url_for_download)
-      * [plug_build](#plug_build)
-    * [Optional elements](#optional-elements)
-      * [Variables](#variables)
-      * [Functions](#functions)
-    * [Examples](#examples)
-  * [Example of the usage](#example-of-the-usage)
-  * [Dependencies](#dependencies)
-  * [Supported OS](#supported-os)
-  * [Tests](#tests)
-  * [Version History](#version-history)
-  * [License](#license)
-  * [README in another language](#readme-in-another-language)
 
 <h2> Smartmet plugin WMS (Dali & WMS)</h2>
  
@@ -63,7 +26,7 @@ href="http://www.opengeospatial.org/standards/wms"> Web Map Server
 specification</a>.  In this document we concentrate on  describing the
 usage of the native interface.
 
- <h3>1.1 Dali Request</h3>
+ <h3>Dali Request</h3>
 
 A typical Dali request contains the following parameters:
 
@@ -92,7 +55,7 @@ If the request processing fails for some reason then the Dali plugin
 returns an HTTP error message such as “Bad Request”, “Wrong
 parameters”, etc.  to the client.
 
-<h3>2.3 Customer and product</h3>
+<h3> Customer and product</h3>
 
 
 When requesting an image from the Dali plugin we are actually requesting a product defined for a certain customer. The customer is defined by the "customer" parameter in the HTTP request. Usually the value of this parameter refers to a directory where the product configuration files of the current customer are stored.
@@ -112,9 +75,9 @@ A product can contain several views that are merged together into a single image
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
 
 
-<h2>3. Producer Definition</h2>
+<h2> Producer Definition</h2>
 
-<h3>3.1 Product Configuration</h3>
+<h3>Product Configuration</h3>
 
 There can be thousands of different products defined for the Dali plugin. Each product has its own configuration file, which is used in order to define values for the attributes needed when constructing the final image. 
 The table below shows an example of a product configuration file and the image that is returned when this product is requested. 
