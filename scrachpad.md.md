@@ -1,5 +1,4 @@
-
-
+# Scratchpad
 <h2> Smartmet plugin WMS (Dali & WMS)</h2>
  
 
