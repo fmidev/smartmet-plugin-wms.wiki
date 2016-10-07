@@ -1,4 +1,57 @@
-<h2> Smartmet plugin WMS (Dali & WMS)</h2>
+Table of Contents
+=================
+
+  * [Introduction](#introduction)
+  * [WMS plugin](#wms-plugin)
+  * [Dali plugin](#dali-plugin)
+    * [Dali request](#dali-request)
+    * [Customer and product](#customer-and-product)
+  * [Producer definition](#producer-definition)
+    * [Product configuration](#product-configuration)
+      * [Shared attributes](#shared-attributes)
+      * [Product level attributes](#product-level-attributes)
+      * [Views](#views)
+      * [Layers](#layers)
+        * [BackgroundLayer](#backgroundlayer)
+        * [MapLayer](#maplayer)
+        * [LocationLayer](#locationlayer)
+        * [IsobandLayer](#isobandlayer)
+        * [IsolineLayer](#isolinelayer)
+        * [SymbolLayer](#symbollayer)
+        * [ArrowLayer](#arrowlayer)
+        * [NumberLayer](#numberlayer)
+        * [LegendLayer](#legendlayer)
+        * [TimeLayer](#timelayer)
+        * [TagLayer](#taglayer)
+        * [TranslationLayer](#translationlayer)
+        * [WindRoseLayer](#windroselayer)
+        * [PostGISLayer](#postgislayer)
+        * [IceMapLayer](#icemaplayer)
+      * [Structure definitions](#structure-definitions)
+        * [Attribute structure](#attribute-structure)
+        * [AttributeSelection structure](#attributeselection-structure)
+        * [Projection structure](#projection-structure)
+        * [Defs structure](#defs-structure)
+        * [Smoother structure](#smoother-structure)
+        * [Isoband structure](#isoband-structure)
+        * [Intersection structure](#intersection-structure)
+        * [Isoline structure](#isoline-structure)
+        * [LegendLabels structure](#legendlabels-structure)
+        * [LegendSymbols structure](#legendsymbols-structure)
+        * [Map structure](#map-structure)
+        * [Positions structure](#positions-structure)
+        * [Label structure](#label-structure)
+        * [Location structure](#location-structure)
+        * [Observation structure](#observation-structure)
+        * [Station structure](#station-structure)
+        * [WindRose structure](#windrose-structure)
+        * [Connector structure](#connector-structure)
+        * [Filters structure](#filters-structure)
+  * [Configuration](#configuration)
+    * [Main configuration file](#main-configuration-file)
+    * [Plugin configuration file](#plugin-configuration-file)
+
+# Introduction
  
 
 A Web Map Service (WMS) is a standard protocol developed by the <a
@@ -16,15 +69,23 @@ Graphics(PNG), etc. The WMS/Dali plugin fetches the image data from
 the Smartmet Server engines such as QEngine, ObsEngine, GeoEngine,
 etc.
 
+
+# WMS plugin 
+
+The <a href="http://docs.geoserver.org/stable/en/user/services/wms/">Web Map
+Service (WMS)</a> specification defines an HTTP interface for
+requesting georeferenced map images from WMS server(s). 
+
+# Dali plugin
 The Dali plugin implements the Web Map Server (WMS) interface
-specified by Open Geospatial Consortium, Inc. In addition, it has own
-native HTTP interface that enables more advanced requests than the WMS
+specified by  the Open Geospatial Consortium. In addition, it has own
+specific HTTP interface that enables more advanced requests than the WMS
 interface. The usage of the WMS interfaces is described in the <a
 href="http://www.opengeospatial.org/standards/wms"> Web Map Server
 specification</a>.  In this document we concentrate on  describing the
-usage of the native interface.
+usage of the Dali specific interface.
 
- <h3>1.1 Dali Request</h3>
+## Dali request
 
 A typical Dali request contains the following parameters:
 
@@ -53,7 +114,7 @@ If the request processing fails for some reason then the Dali plugin
 returns an HTTP error message such as “Bad Request”, “Wrong
 parameters”, etc.  to the client.
 
-<h3>2.3 Customer and product</h3>
+## Customer and product
 
 
 When requesting an image from the Dali plugin we are actually requesting a product defined for a certain customer. The customer is defined by the "customer" parameter in the HTTP request. Usually the value of this parameter refers to a directory where the product configuration files of the current customer are stored.
@@ -73,9 +134,9 @@ A product can contain several views that are merged together into a single image
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
 
 
-<h2>3. Producer Definition</h2>
+# Producer definition
 
-<h3>3.1 Product Configuration</h3>
+## Product configuration
 
 There can be thousands of different products defined for the Dali plugin. Each product has its own configuration file, which is used in order to define values for the attributes needed when constructing the final image. 
 The table below shows an example of a product configuration file and the image that is returned when this product is requested. 
@@ -148,7 +209,7 @@ The attribute description for each attribute  consists of the attribute name, th
    
 
 
-<b>3.1.1 Shared attributes </b>
+### Shared attributes 
 
 
 There are some upper level attributes that can be used also on the lower level in the hierarchy. For example, some attributes defined on the product level are visible also on the view and layer levels. These levels can directly use these upper level attribute values or override the values with their own values. These attributes can be overridden also by the request parameters. For example, the "language" attribute can be overridden by using the "language" parameter in the request.
@@ -166,7 +227,7 @@ The table below contains a list of attributes that are shared from the top level
 |projection|_Projection_| |The Projection structure.|
 
 
-<b>3.1.2 Product level attributes</b>
+### Product level attributes
 
 The product level is the highest structural level used in the product configuration file. The product attributes are used in order to define product level properties for the current product. On the other hand, the product attributes define the substructures related to the current product. 
 
@@ -185,7 +246,7 @@ The table below contains a list of attributes that can be defined for the produc
 |views|_[View]_|-|An array of the View structures used in the SVG image. Usually a product has only one View structure which shares the projection defined on the product level. |
 
 
-<b>3.1.3 Views </b>
+### Views
 
 A product can contain several views that are merged together into single image / product. The product level attribute "views" are used in order to define an array of the _View_ structures for the product. Each view must have its own _View_ structure in this array. The _View_ structure is used in order to define the view level attributes and the lower level structures (i.e. layers).
 
@@ -199,7 +260,7 @@ The table below contains a list of attributes that can be defined in the _View_ 
 |layers|_[Layer]_|-|An array of the _Layer_ structures needed in order to construct the view.|
 
 
-<b>3.1.4 Layers </b>
+### Layers
 
 A view can contain several layers that are merged together into single view. The view level attribute "layers" are used in order to define an array of the Layer structures for the view. Each layer must have its own Layer structure in this array. 
 The Layer structure is used in order to define layer level properties. The most important attribute on the layer level is the "layer_type" attribute, which defines the type of the current layer. At the same time it defines indirectly which layer module the Dali plugin should use  to create an image for the current layer. 
@@ -239,7 +300,7 @@ All the layers share some common attributes. In addition, each layer type has it
 
 Notice that the term "resolution" used above might be a little bit misleading in this case, since it refers to the number of kilometers represented by one pixel. Hence the higher the resolution the worse the accuracy of the image actually is. The actual condition to be satisfied is minresolution <= resolution < maxresolution, where one or both of the limits may be missing.
 
-<b>3.1.4.1 BackgroundLayer </b>
+#### BackgroundLayer
 
 The background layer is used to create a background for the current view. So it  is usually the lowest layer in the view. 
 
@@ -282,7 +343,7 @@ The table below shows  a simple example on the usage of  the background layer.
 
 The background layer has no attributes than the generic Layer or Properties attributes. The layer exists merely to obtain the "xsize" and "ysize" attribute values for a rectangle element so that the background can be filled with a value.
 
-<b>3.1.4.2 MapLayer</b>
+#### MapLayer
 
 The table below shows  a simple example on the usage of  the  map layer.
 
@@ -333,7 +394,7 @@ The table below contains a list of attributes that can be defined for the map la
 |map  |Map   | -           |The Map structure|
 
 
-<b>3.1.4.3 LocationLayer</b>
+#### LocationLayer
 
 The location layer can be used  to point specific locations in the image. For example, we can create an image layer that shows all important cities by using predefined symbols. It is also possible to use different symbols based on some information. For example, we can use a red square symbol for  cities with  population  over a million and a red circle symbol for  cities with  population  less than a million, but more than fifty thousand. 
 
@@ -407,7 +468,7 @@ The table below contains a list of attributes that can be defined for the locati
 |symbol|(string)|-|Default symbol.|
 |symbols|[AttributeSelection] or {string:[AttributeSelection]}|-|Symbol selection based on population, or a map from feature codes to symbol selection.|
 
-<b>3.1.4.4 IsobandLayer</b>
+#### IsobandLayer
 
 The isoband layer can be used  to add filled contours (= isobands) to the view. Isobands can be used for presenting several kinds of data such as  temperatures, rain amounts, cloudiness, ice cover, etc.
 
@@ -480,7 +541,7 @@ The table below contains a list of attributes that can be defined for the isoban
 </table>
 
 
-<b>3.1.4.5 IsolineLayer</b>
+#### IsolineLayer
 
 The isoline layer can be used  to add isolines to the view. Isolines can be used  to present several  kinds of data like pressure variations, altitude variations, etc.
 
@@ -554,7 +615,7 @@ Name|Type|Default value|Description|
 |outside|_Map_|-|Substract map from isoband|
 |intersect|_[Intersect]_ or _Intersect_|-|Alternate isoband(s) with which to intersect.|
 
-<b>3.1.4.6 SymbolLayer</b>
+#### SymbolLayer
 
 The symbol layer can be used to add different kinds of symbols to the view. The symbols are added at  the given locations and the type of the symbol depends on the value of the field defined by the "parameter" attribute. The actual symbol figures are stored in the file systems as SVG images.
 
@@ -566,7 +627,7 @@ The table below shows a simple example  on the usage of   the symbol layer.
 <th> Produced image layer</th>
 <tr><td rowspan="40">
 <pre><code><sub>
-{
+{ // *** Product
     "title": "MyWeatherSymbols",
     "refs":
   {
@@ -643,7 +704,7 @@ The table below contains a list of attributes that can be defined for the symbol
 
 Note that assigning a proper scale for symbols with CSS or SVG attributes alone  is difficult. Using the scale-attribute eases the  scaling of the symbols.
 
-<b>3.1.4.7 ArrowLayer</b>
+#### ArrowLayer
 
 The arrow layer is usually used for showing wind directions on the map. Technically it can be used for showing all kinds of directions. 
 
@@ -730,7 +791,7 @@ The table below contains a list of attributes that can be defined for the arrow 
 Note: A direction parameter is sufficient to draw arrows. An additional speed component may be defined to style the arrows depending on the speed. Both U- and V-components must be specified if used, but these cannot be used simultaneously with the direction and speed parameters.
 
 
-<b>3.1.4.8 NumberLayer</b>
+#### NumberLayer
 
 The number layers is used  to add numerical values for  temperatures, pressures, rain amounts, etc. in  the view. 
 
@@ -743,7 +804,7 @@ The table below shows a simple example  on the usage of   the number layer.
 <th> Produced image layer</th>
 <tr><td rowspan="40">
 <pre><code><sub>
-{
+{ // *** Product
    "title": "Temperature Overlay",
    "refs":
   {
@@ -803,7 +864,7 @@ The table below contains a list of attributes that can be defined for the number
 |offset|(double)|0.0|An offset for valid data for unit conversion purposes.|
 
 
-<b>3.1.4.9 LegendLayer</b>
+#### LegendLayer
 
 
 The legend layer can be used  to define legends for the colors or symbols used in the product. 
@@ -894,7 +955,7 @@ The table below contains a list of attributes that can be defined for the legend
 |isobands|_[Isoband]_|-|An array if _Isobands_ structures from which to generate the legend|
 
 
-<b>3.1.4.10 TimeLayer</b>
+#### TimeLayer
 
 
 The time layer can be used in order to add the date and time information into the view. 
@@ -951,7 +1012,7 @@ The table below contains a list of attributes that can be defined for the time l
 |y|(int)|-|Y-position of the timestamp. If the value is negative then the position is counted from the bottom edge.|
 
 
-<b>3.1.4.11 TagLayer</b>
+#### TagLayer
 
 The tag layer can be used  to add different kinds of SVG elements such as lines, rectangles, circles, text, etc. in  the view.
 
@@ -1039,7 +1100,7 @@ The table below contains a list of attributes that can be defined for the tag la
 |cdata|(string)|-|The CDATA section for the tag. This should not be used if the tag is stand-alone.|
 
 
-<b>3.1.4.12 TranslationLayer</b>
+#### TranslationLayer
 
 The translation layer can be used  to create products that support multiple languages. When a product is requested we can use "language" parameter to define which language to use. In this case the "language" parameter overrides the value of the "language" attribute in the product file.
 
@@ -1051,7 +1112,7 @@ The table below shows a simple example  on the usage of   the translation layer.
 <th> Produced image layer</th>
 <tr><td rowspan="40">
 <pre><code><sub>
-{
+{ // *** Product
    "title": "MyTranslationDemo ",
    "language": "en",
    "projection":
@@ -1107,7 +1168,7 @@ The table below contains a list of attributes that can be defined for the transl
 |translations|{string:string}|-|The text to be selected for the active language. The language code is the key, the value is the translation.|
 
 
-<b>3.1.4.13 WindRoseLayer</b>
+#### WindRoseLayer
 
 The windrose layer can be used to add "wind roses" into the view. A wind rose shows the average wind speed for different directions over the given time interval.
 
@@ -1199,7 +1260,7 @@ The table below contains a list of attributes that can be defined for the windro
 
 
 
-<b>3.1.4.14 PostGISLayer</b>
+#### PostGISLayer
 
 The PostGIS layer can be used  to create image layers based on data queried from the PostGIS database. 
 
@@ -1273,7 +1334,7 @@ The table below contains a list of attributes that can be defined for the PostGI
 
 
 
-<b>3.1.4.15 IceMapLayer </b>
+#### IceMapLayer
 
 IceMapLayer inherits database-related functionality such as PostGISLayer definitions and filters from the PostGISLayer.
 
@@ -1285,7 +1346,7 @@ The table below shows a simple example  on the usage of  the PostGIS layer.
 <th> Produced image layer</th>
 <tr><td rowspan="40">
 <pre><code><sub>
-{
+{ // *** Product
    "title": "Ice map",
    "projection":
    {
@@ -1366,10 +1427,11 @@ The table below contains a list of attributes that can be defined for the ice ma
 </table>
 
 
-<h4>3.1.5 Structure definitions </h4>
+### Structure definitions 
+
 The product, view and layer definitions contain several attributes of type  structure. This section  defines attributes used in these structures.  
 
-<b>3.1.5.1  Attribute structure </b>
+#### Attribute structure 
 
 
 The _Attributes_ structure is used  to define attributes for the current  Scalable Vector Graphics (SVG) element. This structure has quite many elements  such as Product, View,  Layer, etc. In this way we can define the drawing colors or the line widths that are used when the related SVG element is created. 
@@ -1402,7 +1464,7 @@ If the attribute value is a number, it can be given without the quotation marks.
 However, it should be noted that the number will then also be printed as a number into the SVG properties. In this particular case it would be wiser to use the string form, since the number 0.1 is not exactly an IEEE-754 number, and we  actually get something a bit different in the output. Note that the  integers  in general are safe to be used without quotes.
 
 
-<b>3.1.5.2 AttributeSelection structure </b>
+#### AttributeSelection structure 
 
 Sometimes there is a need to use different SVG attributes and symbols according to field values that are used for the image drawing. For example, if there is sunny weather in location X and rainy weather in location Y, we probably want to use different weather symbols and SVG attributes for these locations in our weather map. 
 
@@ -1500,7 +1562,7 @@ The table below contains a list of attributes that can be defined in the Attribu
 
 </code></pre>
 
-<b>3.1.5.3 Projection structure </b>
+####  Projection structure
 
 The Projection structure can be used to define a projection for a product, views or layers. The "projection" attribute is one of the shared attributes that is inherited from top to down in the product hierarchy. So, if the "projection" attribute is defined on the product level then all the views and the layers are using it, unless they do not override the value of this attribute.
 
@@ -1535,7 +1597,7 @@ If "crs" = "data"  is given and the a bounding box coordinates are not given, th
 
 <b>CRS definitions </b>
 
-OGR/GDAL supports numerous ways to define a spatial reference. At the time of writing (2.7.2014) OGRSpatialReference::SetFromUserInput supports the following methods:
+OGR/GDAL supports numerous ways to define a spatial reference. Currently OGRSpatialReference::SetFromUserInput supports the following methods:
 
 1.	Well Known Text definition - passed on to importFromWkt().
 2.	"EPSG:n" - number passed on to importFromEPSG().
@@ -1549,7 +1611,7 @@ OGR/GDAL supports numerous ways to define a spatial reference. At the time of wr
 10.	"IGNF:xxx" - "+init=IGNF:xxx" passed on to importFromProj4().
 
 
-<b>3.1.5.4 Defs structure </b>
+#### Defs structure 
 
 The _Defs_ structure is used  to define header information such as styles, symbols, paths not to be drawn directly, etc.  for the generated SVG image. 
 
@@ -1563,7 +1625,7 @@ The table below contains a list of attributes used in this structure.
 |layers|_[Layer]_|-|An array of Layer structures which generate content to the header only. Many layers change their behavior when defined in the definitions section. For example, normally the IsobandLayer module would generate both path data into the definitions section and a respective use-tag into the body section. In the definitions section no use-tag will be generated.|
 
 
-<b>3.1.5.5 Smoother structure</b>
+#### Smoother structure
 
 Currently only the  2D Savitzky-Golay filters are supported. The filter is good at preserving local minima and maxima  if at least the degree 2 is used. Larger sizes with degree 2 tend to smooth data well while preserving extrema, higher degrees preserve original data better.
 
@@ -1577,7 +1639,7 @@ The table below contains a list of attributes used in this structure.
 
 
 
-<b>3.1.5.6 Isoband structure</b>
+#### Isoband structure
 
 The table below contains a list of attributes used in the Isoband structure.
 
@@ -1592,7 +1654,7 @@ The table below contains a list of attributes used in the Isoband structure.
 
 If both lolimit and hilimit are omitted, the missing values isoband will be generated.
 
-<b>3.1.5.7 Intersection structure</b>
+#### Intersection structure
 
 The table below contains a list of attributes used in the Intersection structure.
 
@@ -1609,7 +1671,7 @@ The table below contains a list of attributes used in the Intersection structure
 |offset|(double)|0.0|An offset for valid data for unit conversion purposes.|
 
 
-<b>3.1.5.8 Isoline structure</b>
+#### Isoline structure
 
 The table below contains a list of attributes used in the Isoline structure.
 
@@ -1621,7 +1683,7 @@ The table below contains a list of attributes used in the Isoline structure.
 |attributes|_Attributes_|-|The SVG attributes for the isoline. Often omitted completely, and the _IsolineLayer_ level attributes are used instead commonly for all isolines.|
 
 
-<b>3.1.5.9 LegendLabels structure</b>
+#### LegendLabels structure
 
 The table below contains a list of attributes used in the LegendLabels structure.
 
@@ -1647,7 +1709,7 @@ The table below contains a list of attributes used in the LegendLabels structure
 </table>
 
 
-<b>3.1.5.10 LegendSymbols structure</b>
+#### LegendSymbols structure
 
 The table below contains a list of attributes used in the LegendSymbols structure.
 
@@ -1662,7 +1724,7 @@ The table below contains a list of attributes used in the LegendSymbols structur
 |attributes|Attributes|-|The extra SVG attributes for the symbol beyond the ones defined in the isoband.|
 
 
-<b>3.1.5.11 Map structure</b>
+#### Map structure
 
 The table below contains a list of attributes used in the Map structure.
 
@@ -1678,7 +1740,7 @@ The table below contains a list of attributes used in the Map structure.
 |mindistance|double|-|Feature generalization tolerance in kilometers. For Finland useful values are around 1-4.|
 
 
-<b>3.1.5.12 Positions structure </b>
+#### Positions structure 
 
 The Positions structure can be used  to define a list of positions which are needed in quite many layers. For example, in the NumberLayer this structure defines positions for the printed number, in the SymbolLayer it defines positions for the symbols and in the ArrowLayer it defines positions for the arrows. 
 
@@ -1723,10 +1785,10 @@ The table below contains a list of attributes used in this structure.
 </table>
 
 
-The coordinates are to be  required to be inside and outside of two different shapes simultaneously.
+
 Note: The direction is positive for wind. For currents one may use "rotate"=90 or a negative "directionoffset". If an extra rotation is desired, it is recommended to use a negative offset.
 
-<b>3.1.5.13 Label structure </b>
+#### Label structure 
 
 The table below contains a list of attributes used in the Label structure.
 
@@ -1750,7 +1812,7 @@ The table below contains a list of attributes used in the Label structure.
 
 Note: signed prefixes are needed in aviation charts where negative temperatures are typically shown without a sign. In the exceptional case where positive numbers are actually needed, they are displayed using a plus sign or a "PS"-prefix.
 
-<b>3.1.5.14 Location structure</b>
+#### Location structure
 
 The table below contains a list of attributes used in the Location structure.
 
@@ -1761,9 +1823,8 @@ The table below contains a list of attributes used in the Location structure.
 |latitude|double|-|The latitude of the coordinate.|
 
 
-Note: There are plans to extend this object to enable features similar to the Station object (symbol, title) plus defining coordinates in other means.
 
-<b>3.1.5.15 Observation structure</b>
+#### Observation structure
 
 The table below contains a list of attributes used in the Observation structure.
 
@@ -1777,7 +1838,7 @@ The table below contains a list of attributes used in the Observation structure.
 
 
 
-<b>3.1.5.16 Station structure</b>
+#### Station structure
 
 The table below contains a list of attributes used in the Station structure.
 
@@ -1792,7 +1853,7 @@ The table below contains a list of attributes used in the Station structure.
 |title|Title|-|The title for the wind rose.|
 
 
-<b>3.1.5.17 WindRose structure</b>
+#### WindRose structure
 
 The table below contains a list of attributes used in the WindRose structure.
 
@@ -1809,7 +1870,7 @@ The table below contains a list of attributes used in the WindRose structure.
 |limits|_AttributeSelection_|-|SVG styling based on the average wind speed in the sector.|
 
 
-<b>3.1.5.18 Connector structure</b>
+#### Connector structure
 
 The table below contains a list of attributes used in the Connector structure.
 
@@ -1822,7 +1883,7 @@ The table below contains a list of attributes used in the Connector structure.
 
 
 
-<b>3.1.5.19 Filters structure</b>
+#### Filters structure
 
 The table below contains a list of attributes used in the Filter structure.
 
@@ -1834,11 +1895,11 @@ The table below contains a list of attributes used in the Filter structure.
 |text_attributes|_Attributes_||SVG-attributes for text|
 
 
-<h3>4. Configuration </h3>
+# Configuration 
 In order to use the Dali plugin you need to edit two configuration files. These files are the main configuration file of the Smartmet Server environment and the Dali plugin specific configuration file.
 
 
-<h4>4.1 Main configuration file</h4>
+## Main configuration file
 
 The main configuration file is named as "brainstorm.conf". The main purpose of this configuration file is to define which plugins and engines need to be loaded when the server is started. In addition, it defines which configuration files these plugins and engines are using.
 
@@ -1870,7 +1931,7 @@ In order to use the Dali plugin you need to do the following steps:
 </code></pre>
 
 
-<h4> 4.2 Plugin configuration file </h4>
+## Plugin configuration file
  As described in the previous section, the filename and the location of the Dali configuration file was defined in the main configuration file. 
 
 The table below describes the configuration attributes that we can define in this file.
