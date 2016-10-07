@@ -6,7 +6,7 @@ Table of Contents
   * [Dali plugin](#dali-plugin)
     * [Dali request](#dali-request)
     * [Customer and product](#customer-and-product)
-  * [Producer definition](#producer-definition)
+  * [Product definition](#producer-definition)
     * [Product configuration](#product-configuration)
       * [Shared attributes](#shared-attributes)
       * [Product level attributes](#product-level-attributes)
@@ -134,7 +134,7 @@ A product can contain several views that are merged together into a single image
 The requested product is defined by the "product" parameter in the HTTP request. Usually the value of this parameter refers to a product file stored into the customer product directory.
 
 
-# Producer definition
+# Product definition
 
 ## Product configuration
 
