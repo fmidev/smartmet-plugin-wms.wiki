@@ -1,12 +1,13 @@
 Table of Contents
 =================
 
+  * [Table of Contents](#table-of-contents)
   * [Introduction](#introduction)
   * [WMS plugin](#wms-plugin)
   * [Dali plugin](#dali-plugin)
     * [Dali request](#dali-request)
     * [Customer and product](#customer-and-product)
-  * [Product definition](#producer-definition)
+  * [Product definition](#product-definition)
     * [Product configuration](#product-configuration)
       * [Shared attributes](#shared-attributes)
       * [Product level attributes](#product-level-attributes)
