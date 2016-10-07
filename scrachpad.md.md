@@ -1,3 +1,17 @@
+Table of Contents
+=================
+
+    * [Smartmet plugin WMS (Dali &amp; WMS)](#-smartmet-plugin-wms-dali--wms)
+      * [1.1 Dali Request](#11-dali-request)
+      * [2.3 Customer and product](#23-customer-and-product)
+    * [3. Producer Definition](#3-producer-definition)
+      * [3.1 Product Configuration](#31-product-configuration)
+        * [3.1.5 Structure definitions](#315-structure-definitions-)
+      * [4. Configuration](#4-configuration-)
+        * [4.1 Main configuration file](#41-main-configuration-file)
+        * [4.2 Plugin configuration file](#-42-plugin-configuration-file-)
+
+
 # Scratchpad
 <h2> Smartmet plugin WMS (Dali & WMS)</h2>
  
