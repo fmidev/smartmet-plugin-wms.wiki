@@ -66,24 +66,44 @@ The WMS/Dali plugin offers a convenient way to fetch the
 meteorological, climatological and geographical images over the Web
 using the HTTP protocol. These images can be delivered in several
 formats such as Scalable Vector Graphics(SVG), Portable Network
-Graphics(PNG), etc. The WMS/Dali plugin fetches the image data from
-the Smartmet Server engines such as QEngine, ObsEngine, GeoEngine,
-etc.
+Graphics(PNG), jpeg, tiff etc. The WMS/Dali plugin fetches the image
+data from the Smartmet Server engines such as QEngine, ObsEngine,
+GeoEngine, etc.
+
+
 
 
 # WMS plugin 
 
-The <a href="http://docs.geoserver.org/stable/en/user/services/wms/">Web Map
+The <a
+href="http://docs.geoserver.org/stable/en/user/services/wms/">Web Map
 Service (WMS)</a> specification defines an HTTP interface for
-requesting georeferenced map images from WMS server(s). 
-
-# Dali plugin
-The Dali plugin implements the Web Map Server (WMS) interface
-specified by  the Open Geospatial Consortium. In addition, it has own
-specific HTTP interface that enables more advanced requests than the WMS
-interface. The usage of the WMS interfaces is described in the <a
+requesting georeferenced map images from WMS server(s).The usage of
+the WMS interfaces is described in the <a
 href="http://www.opengeospatial.org/standards/wms"> Web Map Server
-specification</a>.  In this document we concentrate on  describing the
+specification</a>.  This plugin supports all proj.4 projections and
+also supports time and other custom dimensions. The WMS plugin
+provides meteorologically specific visualizations such as wind barbs,
+wind arrows, fronts, jets etc.  The user can also state some selection
+criteria for the images based on thresholds. For example, draw
+images where the temperature is between -2 and 2 degree Celsius. It
+also provides the possibility to mask content based on other
+parameters, for example, draw precipitation areas where wind gusts are
+over 8 m/s.  It has very efficient cache and is able to handle 3000
+requests/second.
+
+# Dali plugin The Dali plugin implements the Web Map Server (WMS)
+interface specified by the Open Geospatial Consortium. In addition, it
+has own specific HTTP interface that enables more advanced requests
+than the WMS interface.  Dali plugin has a richer but non-standard API
+than WMS plugin.  It supports several views in one image, for example,
+with Dali plugin, we can have several images of an area at different
+times side by side. It supports all SVG effects. With Dali plugin it
+is possible to specify a center location based on a location name, for
+example, a user can request an image centered at Helsinki within a
+radius of 200 kms.
+
+In this document we concentrate on  describing the
 usage of the Dali specific interface.
 
 ## Dali request
