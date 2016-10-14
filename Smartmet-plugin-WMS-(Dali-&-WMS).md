@@ -92,7 +92,9 @@ parameters, for example, draw precipitation areas where wind gusts are
 over 8 m/s.  It has very efficient cache and is able to handle 3000
 requests/second.
 
-# Dali plugin The Dali plugin implements the Web Map Server (WMS)
+# Dali plugin 
+
+The Dali plugin implements the Web Map Server (WMS)
 interface specified by the Open Geospatial Consortium. In addition, it
 has own specific HTTP interface that enables more advanced requests
 than the WMS interface.  Dali plugin has a richer but non-standard API
