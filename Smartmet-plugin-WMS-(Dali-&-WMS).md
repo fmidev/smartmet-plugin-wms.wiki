@@ -89,8 +89,7 @@ criteria for the images based on thresholds. For example, draw
 images where the temperature is between -2 and 2 degree Celsius. It
 also provides the possibility to mask content based on other
 parameters, for example, draw precipitation areas where wind gusts are
-over 8 m/s.  It has very efficient cache and is able to handle 3000
-requests/second.
+over 8 m/s.
 
 # Dali plugin 
 
