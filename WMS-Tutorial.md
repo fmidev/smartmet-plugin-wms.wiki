@@ -52,9 +52,11 @@ The example cache uses 4 GB of system memory and 2 GB of file cache at `/var/sma
 
 ```
 
-## Configuration directory structure
+## Layer configuration and directory structure
 
-The configuration directory tree looks like the following with one configured parameter layer:
+The layer configuration uses JSON and CSS to define the appearance and properties of the layer. See the [full reference manual](https://github.com/fmidev/smartmet-plugin-wms/wiki/Smartmet-plugin-WMS-(Dali-&-WMS)) for all supported configuration options.
+
+The example configuration directory tree is arranged as follows. The root directory is the same which was defined in the plugin configuration earlier, i.e. `/etc/smartmet/wms`.
 
 ```
 .
@@ -73,3 +75,101 @@ The configuration directory tree looks like the following with one configured pa
         │       └── temperature.json
         └── symbols
 ```
+
+A very simple example layer configuration (`customers/ecmwf/products/era15/temperature.json`) is:
+```
+{
+    "title" : "Temperature",
+    "abstract" : "Temperature from ECMWF ERA-15",
+    "projection": {},
+    "producer": "ecmwf_era15",
+    "views": [{
+        "layers": [{
+            "qid": "l",
+            "layer_type": "isoband",
+            "isobands": "json:era15/temperature/isobands/Temperature.json",
+            "css": "era15/temperature/isobands/Temperature.css",
+            "parameter": "Temperature",
+            "attributes": {
+                "shape-rendering": "crispEdges"
+            }
+        }]
+    }]
+}
+
+To keep the example straightforward, we are using only one view and layer which are defined in the product JSON in the `views->layers` section. Refer [the manual](https://github.com/fmidev/smartmet-plugin-wms/wiki/Smartmet-plugin-WMS-(Dali-&-WMS)#views) to see all options for views. In our example we are using [isoband layer](https://github.com/fmidev/smartmet-plugin-wms/wiki/Smartmet-plugin-WMS-(Dali-&-WMS)#isobandlayer) to draw temperature contours from the data.
+
+The temperature contour limits are defined in the JSON file defined by `isobands` keyword in the configuration file. Note that all paths in the layer configuration are relative to `customers/ecmwf/layers`. The contour limits are in the form
+
+```
+[
+    {
+        "attributes": {
+            "class": "Temperature_-50"
+        },
+        "hilimit": -50,
+        "qid": "Temperature_-50"
+    },
+    {
+        "attributes": {
+            "class": "Temperature_-50_-48"
+        },
+        "hilimit": -48,
+        "lolimit": -50,
+        "qid": "Temperature_-50_-48"
+    },
+    ...
+
+```
+and the corresponding CSS file looks like
+```
+.Temperature_-50	{ stroke: none; fill: rgba(154,8,117,1.00); }
+.Temperature_-50_-48	{ stroke: none; fill: rgba(198,26,155,1.00); }
+...
+
+```
+When the temperature values are contoured by the server, the temperature isoband which values are between `hilimit` and `lolimit` are assigned the matching CSS class. The CSS file is then used to for example fill the isoband in question by a certain color.
+
+One can always use WMS plugin's GetCapabilities request to check which layers are available. The request is GetCapabilities request URL is `/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities`. Our example temperature layer in the resulting XML contains the following information:
+```
+ <Layer queryable="0" opaque="1">
+   <Name>ecmwf:era15:temperature</Name>
+   <Title>Temperature</Title>
+   <Abstract>Temperature from ECMWF ERA-15 model</Abstract>
+   <CRS>EPSG:2393</CRS>
+   <CRS>EPSG:3035</CRS>
+   <CRS>EPSG:3047</CRS>
+   <CRS>EPSG:3067</CRS>
+   <CRS>EPSG:3857</CRS>
+   <CRS>EPSG:4258</CRS>
+   <CRS>EPSG:4326</CRS>
+   <EX_GeographicBoundingBox>
+	<westBoundLongitude>-180</westBoundLongitude>
+	<eastBoundLongitude>179</eastBoundLongitude>
+	<southBoundLatitude>-90</southBoundLatitude>
+	<northBoundLatitude>90</northBoundLatitude>
+   </EX_GeographicBoundingBox>
+   <BoundingBox CRS="EPSG:4326" minx="-90" miny="-180" maxx="90" maxy="179" />
+   <BoundingBox CRS="EPSG:2393" minx="3064557.214841" miny="6651895.287250" maxx="3674549.990250" maxy="7785726.697176" />
+   <BoundingBox CRS="EPSG:3035" minx="1896628.617934" miny="1507846.054415" maxx="4656644.569976" maxy="6827128.019856" />
+   <BoundingBox CRS="EPSG:3047" minx="330890.119264" miny="6615141.393455" maxx="534936.546571" maxy="9330120.055635" />
+   <BoundingBox CRS="EPSG:3067" minx="43547.789322" miny="6549298.622001" maxx="674306.988933" maxy="7782478.683829" />
+   <BoundingBox CRS="EPSG:3857" minx="-20037508.342789" miny="-20048966.104015" maxx="19926188.851996" maxy="20048966.104015" />
+   <BoundingBox CRS="EPSG:4258" minx="-90.000000" miny="-180.000000" maxx="90.000000" maxy="179.000000" />
+   <Dimension name="time" units="ISO8601"  multipleValues="0"  nearestValue="0"  current="1">1987-01-01T12:00:00Z/1987-01-02T12:00:00Z/PT24H</Dimension>
+ </Layer>
+
+```
+
+By comparing the directory tree, the configuration file and the resulting `Layer` element in the GetCapabilities response, we can see that the configuration defines
+* The `name` of the layer
+* The `title` of the layer
+* The `abstract` of the layer
+
+On the other hand, the projection and time dimension information are parsed from the data by the server.
+
+Finally we can make the actual WMS request to the server:
+
+`/wms?&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=ecmwf:era15:temperature&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=true&HEIGHT=1000&WIDTH=2000&TIME=1987-01-01T12%3A00%3A00Z&CRS=EPSG%3A4326&BBOX=-90,-180,90,179`
+
+We are using WMS request *GetMap* for the layer `ecmwf:era15:temperature` which we just defined. We want to get the output as PNG image and we use bounding box for the whole data. We also must request a time which is valid in the data and define the image's pixel dimensions. The result is illustrated below.
