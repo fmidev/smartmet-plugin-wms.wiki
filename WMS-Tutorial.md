@@ -8,10 +8,10 @@ This tutorial explains how to generate various image products using SmartMet Ser
 
 `http://localhost:8088/admin?what=qengine&format=json`
 
-```
+```javascript
 [
    {
-      "MinTime" : "1985-01-01 12:00:00",
+      "MinTime": "1985-01-01 12:00:00",
       "Parameters" : "Temperature",
       "MaxTime" : "1985-01-02 12:00:00",
       "RI" : 30,
@@ -76,7 +76,7 @@ The example configuration directory tree is arranged as follows. The root direct
 ```
 
 A very simple example layer configuration (`customers/ecmwf/products/era15/temperature.json`) is:
-```
+```javascript
 {
     "title" : "Temperature",
     "abstract" : "Temperature from ECMWF ERA-15",
@@ -101,7 +101,7 @@ To keep the example straightforward, we are using only one view and layer which 
 
 The temperature contour limits are defined in the JSON file defined by `isobands` keyword in the configuration file. Note that all paths in the layer configuration are relative to `customers/ecmwf/layers`. The contour limits are in the form
 
-```
+```javascript
 [
     {
         "attributes": {
@@ -121,7 +121,7 @@ The temperature contour limits are defined in the JSON file defined by `isobands
     ...
 ```
 and the corresponding CSS file looks like
-```
+```css
 .Temperature_-50	{ stroke: none; fill: rgba(154,8,117,1.00); }
 .Temperature_-50_-48	{ stroke: none; fill: rgba(198,26,155,1.00); }
 ...
@@ -129,7 +129,7 @@ and the corresponding CSS file looks like
 When the temperature values are contoured by the server, the temperature isoband which values are between `hilimit` and `lolimit` are assigned the matching CSS class. The CSS file is then used to for example fill the isoband in question by a certain color.
 
 One can always use WMS plugin's *GetCapabilities* request to check which layers are available. The URL for the *GetCapabilities* request is `/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities`. Our example temperature layer in the resulting XML contains the following information:
-```
+```xml
  <Layer queryable="0" opaque="1">
    <Name>ecmwf:era15:temperature</Name>
    <Title>Temperature</Title>
