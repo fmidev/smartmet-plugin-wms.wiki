@@ -133,7 +133,7 @@ and the corresponding CSS file looks like
 ```
 When the temperature values are contoured by the server, the temperature isoband which values are between `hilimit` and `lolimit` are assigned the matching CSS class. The CSS file is then used to for example fill the isoband in question by a certain color.
 
-One can always use WMS plugin's GetCapabilities request to check which layers are available. The request is GetCapabilities request URL is `/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities`. Our example temperature layer in the resulting XML contains the following information:
+One can always use WMS plugin's *GetCapabilities* request to check which layers are available. The URL for the *GetCapabilities* request is `/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetCapabilities`. Our example temperature layer in the resulting XML contains the following information:
 ```
  <Layer queryable="0" opaque="1">
    <Name>ecmwf:era15:temperature</Name>
