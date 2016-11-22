@@ -2,9 +2,9 @@
 
 This tutorial explains how to generate various image products using SmartMet Server WMS plugin. The tutorial assumes that we have set up the following:
 
-* A data producer configured and some data provided to  [SmartMet Server Querydata Engine]( https://github.com/fmidev/smartmet-engine-querydata/wiki/Smartmet-engine-querydata#configuration). One can verify data existence and necessary parameter information by using [SmartMet Server Admin Plugin](https://github.com/fmidev/smartmet-plugin-admin/wiki/Smartmet-plugin-admin). An example query  could look like (assuming the server is running in localhost's port 8088):
+* A data producer configured and some data provided to  [SmartMet Server Querydata Engine]( https://github.com/fmidev/smartmet-engine-querydata/wiki/Smartmet-engine-querydata#configuration). One can verify data existence and necessary parameter information by using [SmartMet Server Admin Plugin](https://github.com/fmidev/smartmet-plugin-admin/wiki/Smartmet-plugin-admin). An example query could look like (assuming the server is running in localhost's port 8088):
 
-http://localhost:8088/admin?what=qengine&format=json
+`http://localhost:8088/admin?what=qengine&format=json`
 
 ```
 [
