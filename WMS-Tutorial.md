@@ -172,3 +172,68 @@ Finally we can make the actual WMS request to the server:
 We are using WMS request *GetMap* for the layer `ecmwf:era15:temperature` which we just defined. We want to get the output as PNG image and we use bounding box for the whole data. We also must request a time which is valid in the data and define the image's pixel dimensions. The result is illustrated below.
 
 ![](images/world-without-borders.png)
+
+## Map layers
+
+WMS plugin is able to use shapefiles stored in a PostGIS database to draw for example country borders over an isoband layer. For database layers usage we need to have
+* The PostGIS database which has the shape information.
+* The database configured to the server's gis engine.
+
+The layer configuration file looks like this when added the map layer configuration:
+```javascript
+{
+   "title" : "Temperature",
+   "abstract" : "Temperature from ECMWF ERA-15 model",
+   "producer" : "ecmwf_era15",
+   "views" : [
+      {
+         "layers" : [
+            {
+               "isobands" : "json:era15/temperature/isobands/Temperature.json",
+               "css" : "era15/temperature/isobands/Temperature.css",
+               "attributes" : {
+                  "shape-rendering" : "crispEdges"
+               },
+               "parameter" : 167,
+               "layer_type" : "isoband",
+               "qid" : "l"
+            },
+            {
+               "layer_type" : "map",
+               "attributes" : {
+                  "stroke" : "black",
+                  "fill" : "none"
+               },
+               "qid" : "borders",
+               "map" : {
+                  "schema" : "natural_earth",
+                  "table" : "admin_0_countries",
+                  "lines" : true
+               }
+            }
+         ]
+      }
+   ],
+   "projection" : {}
+}
+
+```
+
+The added map layer 
+```javascript
+            {
+               "layer_type" : "map",
+               "attributes" : {
+                  "stroke" : "black",
+                  "fill" : "none"
+               },
+               "qid" : "borders",
+               "map" : {
+                  "schema" : "natural_earth",
+                  "table" : "admin_0_countries",
+                  "lines" : true
+               }
+            }
+```
+is using `natural_earth` schema from gis engine's gis database. The country lines are drawn from the data in table `admin_0_countries`. The resulting image looks like
+![](images/world-with-borders.png)
