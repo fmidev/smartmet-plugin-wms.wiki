@@ -22,7 +22,6 @@ This tutorial explains how to generate various image products using SmartMet Ser
       "Producer" : "ecmwf_test"
    }
 ]
-
 ```
 
 ## Plugin configuration
@@ -37,7 +36,6 @@ wms:
    versions     = "1.3.0";
    mapformats   = "image/svg+xml,image/png";
 };
-
 ```
 In `wms` block we define that SmartMet Server responds WMS queries at endpoint `/wms`. It also defines the root directory for WMS configuration at `/etc/smartmet/wms`. The directory structure is discussed at 
 
@@ -121,14 +119,12 @@ The temperature contour limits are defined in the JSON file defined by `isobands
         "qid": "Temperature_-50_-48"
     },
     ...
-
 ```
 and the corresponding CSS file looks like
 ```
 .Temperature_-50	{ stroke: none; fill: rgba(154,8,117,1.00); }
 .Temperature_-50_-48	{ stroke: none; fill: rgba(198,26,155,1.00); }
 ...
-
 ```
 When the temperature values are contoured by the server, the temperature isoband which values are between `hilimit` and `lolimit` are assigned the matching CSS class. The CSS file is then used to for example fill the isoband in question by a certain color.
 
@@ -160,7 +156,6 @@ One can always use WMS plugin's *GetCapabilities* request to check which layers 
    <BoundingBox CRS="EPSG:4258" minx="-90.000000" miny="-180.000000" maxx="90.000000" maxy="179.000000" />
    <Dimension name="time" units="ISO8601"  multipleValues="0"  nearestValue="0"  current="1">1987-01-01T12:00:00Z/1987-01-02T12:00:00Z/PT24H</Dimension>
  </Layer>
-
 ```
 
 By comparing the directory tree, the configuration file and the resulting `Layer` element in the GetCapabilities response, we can see that the configuration defines
