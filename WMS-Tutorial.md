@@ -96,6 +96,7 @@ A very simple example layer configuration (`customers/ecmwf/products/era15/tempe
         }]
     }]
 }
+```
 
 To keep the example straightforward, we are using only one view and layer which are defined in the product JSON in the `views->layers` section. Refer [the manual](https://github.com/fmidev/smartmet-plugin-wms/wiki/Smartmet-plugin-WMS-(Dali-&-WMS)#views) to see all options for views. In our example we are using [isoband layer](https://github.com/fmidev/smartmet-plugin-wms/wiki/Smartmet-plugin-WMS-(Dali-&-WMS)#isobandlayer) to draw temperature contours from the data.
 
