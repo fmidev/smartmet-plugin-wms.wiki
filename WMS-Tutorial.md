@@ -49,10 +49,9 @@ cache =
   filesystem_bytes        = 2147483648L; # 2 GB
   directory               = "/var/smartmet/imagecache";
 };
+```
 
 The example cache uses 4 GB of system memory and 2 GB of file cache at `/var/smartmet/imagecache`.
-
-```
 
 ## Layer configuration and directory structure
 
