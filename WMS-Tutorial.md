@@ -54,7 +54,7 @@ The example cache uses 4 GB of system memory and 2 GB of file cache at `/var/sma
 
 ## Configuration directory structure
 
-The configuration directory tree looks like the following with one configured parameter layerB:
+The configuration directory tree looks like the following with one configured parameter layer:
 
 ```
 .
