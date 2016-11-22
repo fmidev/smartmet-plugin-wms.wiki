@@ -176,3 +176,5 @@ Finally we can make the actual WMS request to the server:
 `/wms?&SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=ecmwf:era15:temperature&STYLES=&FORMAT=image%2Fpng&TRANSPARENT=true&HEIGHT=1000&WIDTH=2000&TIME=1987-01-01T12%3A00%3A00Z&CRS=EPSG%3A4326&BBOX=-90,-180,90,179`
 
 We are using WMS request *GetMap* for the layer `ecmwf:era15:temperature` which we just defined. We want to get the output as PNG image and we use bounding box for the whole data. We also must request a time which is valid in the data and define the image's pixel dimensions. The result is illustrated below.
+
+![](images/world-without-borders.png)
