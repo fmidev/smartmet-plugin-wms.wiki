@@ -67,7 +67,7 @@ meteorological, climatological and geographical images over the Web
 using the HTTP protocol. These images can be delivered in several
 formats such as Scalable Vector Graphics(SVG), Portable Network
 Graphics(PNG), jpeg, tiff etc. The WMS/Dali plugin fetches the image
-data from the Smartmet Server engines such as QEngine, ObsEngine,
+data from the SmartMet Server engines such as QEngine, ObsEngine,
 GeoEngine, etc.
 
 
@@ -1918,7 +1918,7 @@ The table below contains a list of attributes used in the Filter structure.
 
 
 # Configuration 
-In order to use the Dali plugin you need to edit two configuration files. These files are the main configuration file of the Smartmet Server environment and the Dali plugin specific configuration file.
+In order to use the Dali plugin you need to edit two configuration files. These files are the main configuration file of the SmartMet Server environment and the Dali plugin specific configuration file.
 
 
 ## Main configuration file
