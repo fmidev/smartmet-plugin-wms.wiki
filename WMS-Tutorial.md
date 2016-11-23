@@ -16,13 +16,19 @@ This tutorial explains how to generate various image products using SmartMet Ser
       "MaxTime" : "1985-01-02 12:00:00",
       "RI" : 30,
       "Projection" : "latlon:-180,-90,179,90",
-      "Path" : "/smartmet/data/ecmwf_test/2016-11-07T11:55:37_era15.sqd",
+      "Path" : "/smartmet/data/ecmwf_era15/2016-11-07T11:55:37_era15.sqd",
       "Aliases" : null,
       "OriginTime" : "1985-01-01 12:00:00",
-      "Producer" : "ecmwf_test"
+      "Producer" : "ecmwf_era15"
    }
 ]
 ```
+This tells us that we have data which
+* Covers time interval between `1985-01-01 12:00:00` and `1985-01-02 12:00:00`
+* Has latlon projection which covers almost the whole world (bottom left coordinates `-180,-90`,  top right coordinates `179,90`)
+* Has one parameter, `Temperature`
+
+This tutorial show how to configure the WMS plugin to visualize the given data.
 
 ## Plugin configuration
 
