@@ -803,6 +803,7 @@ The table below contains a list of attributes that can be defined for the arrow 
 |v|(string)|-|The parameter name for the V-component of the speed vector.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |symbol|(string)|-|The default symbol for the arrows. May be overridden in the arrows-definitions. The special value "windbarb" has not yet been implemented.|
+|scale|(double)|-|Scale factor for the symbols|
 |multiplier|(double)|-|Multiplier for the speed parameter|
 |offset|(double)|-|Offset for the speed parameter|
 |southflop|boolean|false|Set to true if the arrow symbol should be flipped horizontally in the southern hemisphere (used for wind barbs).|
