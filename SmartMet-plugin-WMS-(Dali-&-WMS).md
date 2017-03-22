@@ -24,6 +24,7 @@ Table of Contents
         * [LegendLayer](#legendlayer)
         * [TimeLayer](#timelayer)
         * [TagLayer](#taglayer)
+        * [WKTLayer](#wktlayer)
         * [TranslationLayer](#translationlayer)
         * [WindRoseLayer](#windroselayer)
         * [PostGISLayer](#postgislayer)
@@ -246,8 +247,24 @@ The table below contains a list of attributes that are shared from the top level
 |producer|(string)|config:model|The producer name to be used when querying data from QEngine.|
 |time|(string)| |The time in any string format recognized by the MacGyver time parser (ISO-format, SQL, timestamps, epoch times, offsets from current time).|
 |time_offset|(int)| |The time offset in minutes to be added to the time. The principal time is usually set at the top most level (Product), and a time_offset is then used to modify it for different views of data.|
+|interval_start|(int)| |Time in minutes backward from time+time_offset. Used for selecting an interval of observations.|
+|interval_end|(int)| |Time in minutes forward from time+time_offset. Used for selecting an interval of observations.|
 |projection|_Projection_| |The Projection structure.|
+|xmargin|int|0|X-margin in pixels for clipping out features.|
+|ymargin|int|0|Y-margin in pixels for clipping out features.|
+|clip|bool|false|Whether each layer should be placed into a rectangular clipPath.|
 
+#### Time intervals
+
+Normally the "valid time" for the data is time + time_offset. If a time interval is defined, it is producer dependent how the settings are interpreted. Most layers ignore the settings, and the settings are ignored for all forecasts. For lightning data the interval is true, all flashes in the interval are picked. For other observations only the latest one in the time interval will be selected. For this reason interval_end is usually not needed for observations either.
+
+#### Clipping and margins
+
+Normally any point strictly outside the layer rectangle will be omitted. However, if the image will be tiled, this may produce images where symbols or text appear only in one tile, and the rest of the symbol is cut off from the adjacent tile. The layer effective bounding box may be expanded using the setting "margin", which sets both the x-margin and y-margin, or directly by setting "xmargin" and/or "ymargin".
+
+For observations any point inside the expanded area will be included. Typically one would expand the layer by half the size of any symbol needed in the image, be it a symbol, a number or whatever. The marging has an effect also on geometries. For example if one wishes to draw isolines with a line a few pixels wide, the margings should be expanded accordingly.
+
+For tiled images expanding the area has no discernible effect, since the clipping will be automatic since the rendered image is still the expected size and does not include the margins. However, if one has multiple views in a single image, one should set "clip" to true to make sure none of the layers leak outside their respective areas. Using a clipPath slows rendering down a little, hence it is not on by default.
 
 ### Product level attributes
 
@@ -258,7 +275,7 @@ The table below contains a list of attributes that can be defined for the produc
 <pre><b>Product </b></pre>
 |Name|Type|Default value|Description|
 |----|----|-------------|-----------|
-|svg_tmpl|(string)|config:template|The <a href="http://ctpp.havoc.ru/en/">CTPP2</a> template to be used for generating the SVG image.|
+|svg_tmpl|(string)|config:templates|The <a href="http://ctpp.havoc.ru/en/">CTPP2</a> template to be used for generating the SVG image. The default template is selected automatically based on the selected image format.|
 |qid|(string)|-|An identifier for the product. Usually this can be left empty.|
 |width|(int)|projection.xsize|The width of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection xsize variable.|
 |height|(int)|projection.ysize|The height of the SVG image. If the product contains only one view with no transformations, the default value will be taken from the Product projection ysize variable.|
@@ -720,6 +737,7 @@ The table below contains a list of attributes that can be defined for the symbol
 |parameter|(string)|-|The parameter for the symbols.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |positions|_Positions_|-|The positions for the symbols.|
+|maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |scale|(double)|-|Scale factor for the symbols.|
 |symbol|(string)|-|The default symbol. This is mostly useful for marking all the positions with a single symbol.|
 |symbols|_[AttributeSelection]_|-|The symbols for different data values.|
@@ -808,6 +826,7 @@ The table below contains a list of attributes that can be defined for the arrow 
 |offset|(double)|-|Offset for the speed parameter|
 |southflop|boolean|false|Set to true if the arrow symbol should be flipped horizontally in the southern hemisphere (used for wind barbs).|
 |positions|_Positions_|-|Arrow position generation definitions.|
+|maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |arrows|_[AttributeSelection]_|-|SVG attribute selection for speed dependent arrows.|
 
 
@@ -881,6 +900,7 @@ The table below contains a list of attributes that can be defined for the number
 |parameter|(string)|-|The parameter name for the numbers.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |positions|_Positions_|-|The positions for the numbers.|
+|maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |label|_Label_|-|Label definitions.|
 |numbers|_[AttributeSelection]_|-|SVG attribute selection based on the value of the label.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
@@ -1122,6 +1142,103 @@ The table below contains a list of attributes that can be defined for the tag la
 |tag|(string)|-|The SVG tag to generate, for example "text" or "g".|
 |cdata|(string)|-|The CDATA section for the tag. This should not be used if the tag is stand-alone.|
 
+#### TKTLayer
+
+The WKT layer can be used insert an arbitrary geometry into the image in the Well Known Text format.
+
+The table below shows a simple example  on the usage of   the WKT layer.
+
+<pre><code><sub>
+{
+    "title": "WKT data",
+
+    "projection":
+    {
+        "xsize": 500,
+        "ysize": 500,
+        "crs": "EPSG:3035",
+        "bboxcrs": "WGS84",
+        "cx": 25,
+        "cy": 60,
+        "resolution": 10
+    },
+    "views": [
+        {
+            "qid": "v1",
+            "layers": [
+                {
+                    "qid": "mymap",
+                    "layer_type": "map",
+                    "map":
+                    {
+                        "lines": true,
+                        "schema": "natural_earth",
+                        "minarea": 50,
+                        "table": "admin_0_countries"
+                    },
+                    "attributes":
+                    {
+                        "id": "europe",
+                        "stroke": "#333",
+                        "stroke-width": "0.5px",
+                        "fill": "none"
+                    }
+                },
+                {
+                    "layer_type": "wkt",
+                    "qid": "test1",
+                    // non segmented box around Finland
+                    "wkt": "POLYGON((30 60, 30 70, 20 70, 20 60, 30 60))",
+                    "attributes":
+                    {
+                        "fill": "none",
+                        "stroke": "black",
+                        "stroke-width": 1
+                    }
+                },
+                {
+                    "layer_type": "wkt",
+                    "qid": "test2",
+                    // a bit bigger box with segmentation to 100 km resolution
+                    "wkt": "POLYGON((40 50, 40 75, 10 75, 10 50, 40 50))",
+                    "resolution": 100,
+                    "attributes":
+                    {
+                        "fill": "none",
+                        "stroke": "red",
+                        "stroke-width": 1
+                    }
+                },
+                {
+                    "layer_type": "wkt",
+                    "qid": "test3",
+                    // biggest box with segmentation to 20 pixel resolution
+                    "wkt": "POLYGON((50 40, 50 80, 0 80, 0 40, 50 40))",
+                    "relativeresolution": 20,
+                    "attributes":
+                    {
+                        "fill": "none",
+                        "stroke": "green",
+                        "stroke-width": 1
+                    }
+                }
+            ]
+        }
+    ]
+}
+</sub></code></pre>
+
+
+The table below contains a list of attributes that can be defined for the WKT layer in addition to the common layer attributes.
+
+<pre><b>WKTLayer </b></pre>
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|wkt|(string)|-|The Well Known Text for the geometry.|
+|resolution|(double)|-|The segmentation resolution in kilometers.|
+|relativeresolution|(double)|-|The segmentation resolution in pixels.|
+
+By default the WKT is not segmented into smaller linesegments. However, if the CRS of the image is not geographic, long straight lines in the WKT will not curve as expected unless the WKT is segmented into multiple parts in a resolution suitable for the output image. In the example above the black WKT is not segmented at all, the red one is segmented to 200 km resolution, and the green one to 20 pixel resolution.
 
 #### TranslationLayer
 
@@ -1693,6 +1810,7 @@ The table below contains a list of attributes used in the Intersection structure
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
 |offset|(double)|0.0|An offset for valid data for unit conversion purposes.|
 
+Note: Intersections work also for observation data. Instead of logical geometry operations the values are merely compared to the limits. For example, one may choose to render observed wind speed only when temperature is below zero.
 
 #### Isoline structure
 
@@ -1779,7 +1897,7 @@ The table below contains a list of attributes used in this structure.
 <tr><td rowspan="8">layout</td><td rowspan="8">(string)</td><td rowspan="8">grid</td><td colspan="2">Layout type. If can have one of the following values:</td></tr>
 <tr><td><b>Value</b></td><td><b>Description</b></td></tr>
 <tr><td>grid</td><td>This layout places symbols in a fixed step pixel grid. Sometimes not the best choice for arrow-layers, experts prefer graticule-layouts.</td></tr>
-<tr><td>data</td><td>This layout places symbols at the coordinates defined by the used querydata.</td></tr>
+<tr><td>data</td><td>This layout places symbols at the coordinates defined by the used querydata or the stations themselves if observations are used.</td></tr>
 <tr><td>keyword</td><td>This layout places symbols at the coordinates of the locations associated with the given database keyword.</td></tr>
 <tr><td>latlon</td><td>This layout places symbols at the locations listed by the user.</td></tr>
 <tr><td>graticule</td><td>This layout places symbols along the edges of a NxN graticule grid with a fixed step size in degrees.</td></tr>
@@ -1807,9 +1925,9 @@ The table below contains a list of attributes used in this structure.
 <tr><td>intersect</td><td><i>[Intersection]</i> or <i>Intersection</i></td><td>-</td><td colspan="2">Isobands in which the positions must be</td></tr>
 </table>
 
-
-
 Note: The direction is positive for wind. For currents one may use "rotate"=90 or a negative "directionoffset". If an extra rotation is desired, it is recommended to use a negative offset.
+
+If the layout is not "data" and the producer refers to observations, the generated candidate locations will be snapped to the nearest stations if the "maxdistance" condition set for the layer is satisfied. This way one may for example place candidate points into a grid and get an evenly distributed sample of the full set of stations.
 
 #### Label structure 
 
