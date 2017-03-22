@@ -67,9 +67,7 @@ The WMS/Dali plugin offers a convenient way to fetch the
 meteorological, climatological and geographical images over the Web
 using the HTTP protocol. These images can be delivered in several
 formats such as Scalable Vector Graphics(SVG), Portable Network
-Graphics(PNG), jpeg, tiff etc. The WMS/Dali plugin fetches the image
-data from the SmartMet Server engines such as QEngine, ObsEngine,
-GeoEngine, etc.
+Graphics(PNG) and JPEG. As special cases GeoJSON and KML can be requested too, in which case all parts of the generated image apart from the actual geometries will be dropped from the response. The WMS/Dali plugin fetches the image data from the SmartMet Server engines such as QEngine, ObsEngine, GeoEngine, etc.
 
 
 
