@@ -1142,7 +1142,7 @@ The table below contains a list of attributes that can be defined for the tag la
 |tag|(string)|-|The SVG tag to generate, for example "text" or "g".|
 |cdata|(string)|-|The CDATA section for the tag. This should not be used if the tag is stand-alone.|
 
-#### TKTLayer
+#### WKTLayer
 
 The WKT layer can be used insert an arbitrary geometry into the image in the Well Known Text format.
 
@@ -1228,6 +1228,7 @@ The table below shows a simple example  on the usage of   the WKT layer.
 }
 </sub></code></pre>
 
+[[images/wkt_ex.png]]
 
 The table below contains a list of attributes that can be defined for the WKT layer in addition to the common layer attributes.
 
