@@ -1239,7 +1239,7 @@ The table below contains a list of attributes that can be defined for the WKT la
 |resolution|(double)|-|The segmentation resolution in kilometers.|
 |relativeresolution|(double)|-|The segmentation resolution in pixels.|
 
-By default the WKT is not segmented into smaller linesegments. However, if the CRS of the image is not geographic, long straight lines in the WKT will not curve as expected unless the WKT is segmented into multiple parts in a resolution suitable for the output image. In the example above the black WKT is not segmented at all, the red one is segmented to 200 km resolution, and the green one to 20 pixel resolution.
+By default the WKT is not segmented into smaller linesegments. However, if the CRS of the image is not geographic, long straight lines in the WKT will not curve as expected unless the WKT is segmented into multiple parts in a resolution suitable for the output image. In the example above the black WKT is not segmented at all, the red one is segmented to 100 km resolution, and the green one to 20 pixel resolution.
 
 #### TranslationLayer
 
