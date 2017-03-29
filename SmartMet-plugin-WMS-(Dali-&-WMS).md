@@ -1427,6 +1427,7 @@ The table below shows a simple example  on the usage of   the PostGIS layer.
      "layers": [
     { // *** Layer 1: Ice map
        "layer_type": "postgis",
+       "lines": false,
        "pgname": "icemap",
        "schema": "icemap",
        "table": "seaice",
@@ -1463,6 +1464,7 @@ The table below contains a list of attributes that can be defined for the PostGI
 <pre><b>PostGISLayer </b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
+|lines|boolean|false|Should the data be handled as if it would be stroked or filled. This will alter how the data will be clipped to the view - polygons will either be preserved for filling or cut into polylines for stroking.|
 |pgname|(string)|-|Identifier of PostGIS database. The GIS-engine configuration file defines connection info (host,database,username,password) for pgname.|
 |schema|(string)|-|The database schema used in the database query.|
 |table|(string)|-|The database table used in the database query.|
