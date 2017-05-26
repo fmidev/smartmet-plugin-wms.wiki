@@ -2043,7 +2043,7 @@ In order to use the Dali plugin you need to edit two configuration files. These 
 
 ## Main configuration file
 
-The main configuration file is named as "brainstorm.conf". The main purpose of this configuration file is to define which plugins and engines need to be loaded when the server is started. In addition, it defines which configuration files these plugins and engines are using.
+The main configuration file is named as "smartmet.conf". The main purpose of this configuration file is to define which plugins and engines need to be loaded when the server is started. In addition, it defines which configuration files these plugins and engines are using.
 
 In order to use the Dali plugin you need to do the following steps:
 
@@ -2067,7 +2067,7 @@ In order to use the Dali plugin you need to do the following steps:
 		dali:
 		{
 			disabled = false;
-			configfile = "/etc/brainstorm/plugins/dali.conf"
+			configfile = "/etc/smartmet/plugins/dali.conf"
 		}
 
 </code></pre>
