@@ -1047,11 +1047,16 @@ The table below contains a list of attributes that can be defined for the time l
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |timezone|(string)|UTC|The time zone for the timestamp.|
-|timestamp|(string)| |Type of the timestamp. Valid values are "validtime", "origintime" and "wallclock". "now" is an alias for "wallclock".|
-|format|(string)|"%Y-%m-%d %H:%M"|Format of the timestamp. See Boost time formatting flags.|
+|prefix|(string)|-|Prefix for the full string to be printed.|
+|suffix|(string)|-|Suffix for the full string to be printed.|
+|timestamp|(string) or [string]| |Type of the timestamp. Valid values are "validtime", "origintime", "starttime", "endtime" and "wallclock". "now" is an alias for "wallclock". A duration can be shown instead by selecting one of "time_offset", "interval_start", "interval_end", "leadtime", "leadhour", an ISO time duration string or a signed integer with a time indicator suffix|
+|format|(string) or [string]|"%Y-%m-%d %H:%M"|Format of the timestamp. See Boost time formatting flags.|
 |x|(int)|-|X-position of the timestamp. If the value is negative then the position is counted from the right edge.|
 |y|(int)|-|Y-position of the timestamp. If the value is negative then the position is counted from the bottom edge.|
 
+Both timestamp and format may be arrays, in which case their lengths should match. The formatted strings will be concatenated to the prefix and the suffix will be appended to the result. This feature can be used to print strings such as origintime + leadtime, starttime - endtime etc.
+
+Times and time durations are formatted according to Boost.Date_time time formatter flag specifications.
 
 #### TagLayer
 
