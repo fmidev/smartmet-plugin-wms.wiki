@@ -1049,7 +1049,7 @@ The table below contains a list of attributes that can be defined for the time l
 |timezone|(string)|UTC|The time zone for the timestamp.|
 |prefix|(string)|-|Prefix for the full string to be printed.|
 |suffix|(string)|-|Suffix for the full string to be printed.|
-|timestamp|(string) or [string]| |Type of the timestamp. Valid values are "validtime", "origintime", "starttime", "endtime" and "wallclock". "now" is an alias for "wallclock". A duration can be shown instead by selecting one of "time_offset", "interval_start", "interval_end", "leadtime", "leadhour", an ISO time duration string or a signed integer with a time indicator suffix|
+|timestamp|(string) or [string]|validtime|Type of the timestamp. Valid values are "validtime", "origintime", "starttime", "endtime" and "wallclock". "now" is an alias for "wallclock". A duration can be shown instead by selecting one of "time_offset", "interval_start", "interval_end", "leadtime", "leadhour", an ISO time duration string or a signed integer with a time indicator suffix|
 |format|(string) or [string]|"%Y-%m-%d %H:%M"|Format of the timestamp. See Boost time formatting flags.|
 |x|(int)|-|X-position of the timestamp. If the value is negative then the position is counted from the right edge.|
 |y|(int)|-|Y-position of the timestamp. If the value is negative then the position is counted from the bottom edge.|
