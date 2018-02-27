@@ -1968,7 +1968,8 @@ The table below contains a list of attributes used in the Location structure.
 |-----|-----|-----------|----------- |
 |longitude|double|-|The longitude of the coordinate.|
 |latitude|double|-|The latitude of the coordinate.|
-
+|dx|int|-|X-coordinate adjustment for the location.|
+|dy|int|-|Y-coordinate adjustment for the location.|
 
 
 #### Observation structure
