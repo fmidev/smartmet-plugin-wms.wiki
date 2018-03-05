@@ -736,6 +736,8 @@ The table below contains a list of attributes that can be defined for the symbol
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |positions|_Positions_|-|The positions for the symbols.|
 |maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
+|dx|(int)|-|Common positional adjustment for all symbols.|
+|dy|(int)|-|Common positional adjustment for all symbols.|
 |scale|(double)|-|Scale factor for the symbols.|
 |symbol|(string)|-|The default symbol. This is mostly useful for marking all the positions with a single symbol.|
 |symbols|_[AttributeSelection]_|-|The symbols for different data values.|
@@ -822,6 +824,8 @@ The table below contains a list of attributes that can be defined for the arrow 
 |scale|(double)|-|Scale factor for the symbols|
 |multiplier|(double)|-|Multiplier for the speed parameter|
 |offset|(double)|-|Offset for the speed parameter|
+|dx|(int)|-|Common positional adjustment for all arrows.|
+|dy|(int)|-|Common positional adjustment for all arrows.|
 |southflop|boolean|false|Set to true if the arrow symbol should be flipped horizontally in the southern hemisphere (used for wind barbs).|
 |positions|_Positions_|-|Arrow position generation definitions.|
 |maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
