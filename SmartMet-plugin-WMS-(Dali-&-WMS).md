@@ -1905,6 +1905,7 @@ The table below contains a list of attributes used in this structure.
 <tr><td>grid</td><td>This layout places symbols in a fixed step pixel grid. Sometimes not the best choice for arrow-layers, experts prefer graticule-layouts.</td></tr>
 <tr><td>data</td><td>This layout places symbols at the coordinates defined by the used querydata or the stations themselves if observations are used.</td></tr>
 <tr><td>keyword</td><td>This layout places symbols at the coordinates of the locations associated with the given database keyword.</td></tr>
+<tr><td>station</td><td>This layout places symbols at the stations listed by the user.</td></tr>
 <tr><td>latlon</td><td>This layout places symbols at the locations listed by the user.</td></tr>
 <tr><td>graticule</td><td>This layout places symbols along the edges of a NxN graticule grid with a fixed step size in degrees.</td></tr>
 <tr><td>graticulefill</td><td>This layout places symbols along the edges of a NxN graticule grid plus inside the graticule cell while satisfying the set minimum distance condition. This layout is recommended for arrow-layers.</td></tr>
@@ -1920,6 +1921,7 @@ The table below contains a list of attributes used in this structure.
 <tr><td>step</td><td>uint>/td><td>1</td><td colspan="2">Graticule layout: step size for the graticule in degrees</td></tr>
 <tr><td>mindistance</td><td>double</td><td>50</td><td colspan="2">GraticuleFill layout: minimum distance between parallel and meridian symbols in pixels</td></tr>
 <tr><td>keyword</td><td>string</td><td>-</td><td colspan="2">Keyword layout: the database keyword</td></tr>
+<tr><td>stations</td><td>XXXXX</td><td>-</td><td colspan="2">Station layout: the user listed stations</td></tr>
 <tr><td>locations</td><td>XXXXX</td><td>-</td><td colspan="2">LatLon layout: the user listed locations</td></tr>
 <tr><td>direction</td><td>string</td><td>-</td><td colspan="2">Direction parameter. Specify a direction parameter or both "u" and "v" attributes</td></tr>
 <tr><td>u</td><td>string</td><td>-</td><td colspan="2">U-component of the direction parameter</td></tr>
