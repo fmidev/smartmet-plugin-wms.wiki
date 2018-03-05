@@ -1996,11 +1996,16 @@ The table below contains a list of attributes used in the Station structure.
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |fmisid|(int)|-|fmisid of the station.|
+|wmo|(int)|-|wmo-number of the station.|
+|lpnn|(int)|-|LPNN-number of the station (Finland only)|
+|geoid|(int)|-|geonames database identifier for the station|
 |longitude|(double)|-|The longitude for the location of the wind rose. Default is to place the wind rose at the station coordinates.|
 |latitude|(double)|-|The latitude for the location of the wind rose. Default is to place the wind rose at the station coordinates.|
 |symbol|(string)|-|An optional symbol to be placed at the station.|
 |attributes|Attributes|-|The SVG rendering attributes for the symbol|
 |title|Title|-|The title for the wind rose.|
+|dx|(int)|-|Station specific positional adjustment for the symbol attached to the station.|
+|dy|(int)|-|Station specific positional adjustment for the symbol attached to the station.|
 
 
 #### WindRose structure
