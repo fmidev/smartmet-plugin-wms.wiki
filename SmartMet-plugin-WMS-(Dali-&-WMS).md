@@ -824,6 +824,7 @@ The table below contains a list of attributes that can be defined for the arrow 
 |scale|(double)|-|Scale factor for the symbols|
 |multiplier|(double)|-|Multiplier for the speed parameter|
 |offset|(double)|-|Offset for the speed parameter|
+|minrotationspeed|(double)|-|Minimum required speed for the arrow to be rotated at all|
 |dx|(int)|-|Common positional adjustment for all arrows.|
 |dy|(int)|-|Common positional adjustment for all arrows.|
 |southflop|boolean|false|Set to true if the arrow symbol should be flipped horizontally in the southern hemisphere (used for wind barbs).|
