@@ -573,6 +573,7 @@ The table below contains a list of attributes that can be defined for the isoban
 <tr><td>multiplier</td><td>(double)</td><td>-</td><td colspan="2">A multiplier for valid data values for unit conversion purposes./td></tr>
 <tr><td>offset</td><td>(double)</td><td>0.0</td><td colspan="2">An offset for valid data values for unit conversion purposes.</td></tr>
 <tr><td>smoother</td><td><i>Smoother</i></td><td>-</td><td colspan="2">Smoother settings for the 2D grid data.</tr>
+<tr><td>heatmap</td><td><i>Heatmap</i></td><td>-</td><td colspan="2">Heatmap settings.</tr>
 <tr><td>inside</td><td><i>Map</i></td><td>-</td><td colspan="2">Intersect isoband with the map</tr>
 <tr><td>outsider</td><td><i>Map</i></td><td>-</td><td colspan="2">Substract map from isoband.</tr>
 <tr><td>intersect</td><td><i>[Intersection]</i> or <i>Intersection</i></td><td>-</td><td colspan="2">Alternate isoband(s) with which to intersect.</td></tr>
@@ -1802,7 +1803,7 @@ The table below contains a list of attributes used in this structure.
 |resolution|int|-|Heatmap resolution.|
 |radius|int|-|Stamp radius.|
 |kernel|(string)|exp|Stamp generation: linear, sqrt or exp (standard deviation).|
-|deviation|(double)|exp|Deviation for exp.|
+|deviation|(double)|10.0|Deviation for exp.|
 
 
 #### Isoband structure
