@@ -508,7 +508,7 @@ The table below contains a list of attributes that can be defined for the locati
 
 #### IsobandLayer
 
-The isoband layer can be used  to add filled contours (= isobands) to the view. Isobands can be used for presenting several kinds of data such as  temperatures, rain amounts, cloudiness, ice cover, etc.
+The isoband layer can be used  to add filled contours (= isobands) to the view. Isobands can be used for presenting several kinds of data such as  temperatures, rain amounts, cloudiness, ice cover, flash heatmap etc.
 
 
 The tables below show simple examples  on the usage of   the isoband layer.
@@ -610,7 +610,7 @@ The tables below show simple examples  on the usage of   the isoband layer.
             }
         ]
     }]
-}</sub></code></pre></td><td>[[images/isoband_ex.png]]</td></tr>
+}</sub></code></pre></td><td>[[images/isoband_ex_hm.png]]</td></tr>
 </table>
 
 
