@@ -35,6 +35,7 @@ Table of Contents
         * [Projection structure](#projection-structure)
         * [Defs structure](#defs-structure)
         * [Smoother structure](#smoother-structure)
+        * [Heatmap structure](#heatmap-structure)
         * [Isoband structure](#isoband-structure)
         * [Intersection structure](#intersection-structure)
         * [Isoline structure](#isoline-structure)
