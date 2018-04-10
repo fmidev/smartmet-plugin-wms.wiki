@@ -511,7 +511,7 @@ The table below contains a list of attributes that can be defined for the locati
 The isoband layer can be used  to add filled contours (= isobands) to the view. Isobands can be used for presenting several kinds of data such as  temperatures, rain amounts, cloudiness, ice cover, etc.
 
 
-The table below shows a simple example  on the usage of   the isoband layer.
+The tables below show simple examples  on the usage of   the isoband layer.
 
 <table>
 <tr>
@@ -549,6 +549,67 @@ The table below shows a simple example  on the usage of   the isoband layer.
        ]
      }
     ]
+}</sub></code></pre></td><td>[[images/isoband_ex.png]]</td></tr>
+</table>
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{ // *** Product
+    "title" : "Lightning heatmap for 15 minute period",
+    "abstract" :  "Lightning heatmap for 15 minute period",
+    "interval_start": 15,
+    "interval_end": 15,
+    "projection":
+    {
+        "crs": "EPSG:4326",
+        "cx" : 25,
+        "cy" : 65,
+        "resolution" : 5,
+        "xsize": 500,
+        "ysize": 500
+    },
+    "producer": "flash",
+    "views": [{
+        "layers": [
+            {
+                "qid": "l",
+                "layer_type": "isoband",
+                "parameter": "peak_current",
+                "isobands": "json:ilmailu/t2m/isobands/heatmapv.json",
+                "css": "ilmailu/t2m/isobands//heatmapv.css",
+                "attributes": {
+                    "shape-rendering": "crispEdges"
+                },
+                "heatmap" : {
+                    "resolution" : 10,
+                    "radius" : 10,
+                    "kernel" : "exp",
+                    "deviation" : 10.0
+                }
+            },
+            {
+                "qid": "l1",
+                "layer_type": "map",
+                "map":
+                {
+                    "schema": "natural_earth",
+                    "table": "admin_0_countries",
+                    "minarea": 100
+                },
+                "attributes":
+                {
+                    "id": "europe_country_lines",
+                    "fill": "none",
+                    "stroke": "#222",
+                    "stroke-width": "0.3px"
+                }
+            }
+        ]
+    }]
 }</sub></code></pre></td><td>[[images/isoband_ex.png]]</td></tr>
 </table>
 
