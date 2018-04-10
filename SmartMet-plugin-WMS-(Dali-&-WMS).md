@@ -1790,6 +1790,20 @@ The table below contains a list of attributes used in this structure.
 |degree|int|-|Degree of the polynomial to fit to the data.|
 
 
+#### Heatmap structure
+
+Heatmap settings for "flash" producer's data. Currently parameter's (e.g. peak power) values are not used when building heatmap (they could be used for weighting). Heatmap library (https://github.com/lucasb-eyer/heatmap) supports use of custom kernels for stamp generation. Currently three kernels are implemented.
+
+The table below contains a list of attributes used in this structure.
+
+<pre><b>Heatmap</b></pre>
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|resolution|int|-|Heatmap resolution.|
+|radius|int|-|Stamp radius.|
+|kernel|(string)|exp|Stamp generation: linear, sqrt or exp (standard deviation).|
+|deviation|(double)|exp|Deviation for exp.|
+
 
 #### Isoband structure
 
