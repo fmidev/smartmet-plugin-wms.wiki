@@ -579,8 +579,8 @@ The tables below show simple examples  on the usage of   the isoband layer.
                 "qid": "l",
                 "layer_type": "isoband",
                 "parameter": "peak_current",
-                "isobands": "json:ilmailu/t2m/isobands/heatmapv.json",
-                "css": "ilmailu/t2m/isobands//heatmapv.css",
+                "isobands": "json:isobands/heatmap.json",
+                "css": "isobands/heatmap.css",
                 "attributes": {
                     "shape-rendering": "crispEdges"
                 },
