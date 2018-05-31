@@ -248,6 +248,7 @@ The table below contains a list of attributes that are shared from the top level
 |time_offset|(int)| |The time offset in minutes to be added to the time. The principal time is usually set at the top most level (Product), and a time_offset is then used to modify it for different views of data.|
 |interval_start|(int)| |Time in minutes backward from time+time_offset. Used for selecting an interval of observations.|
 |interval_end|(int)| |Time in minutes forward from time+time_offset. Used for selecting an interval of observations.|
+|origintime|(string)| |The querydata origintime in any string format recognized by the MacGyver time parser (ISO-format, SQL, timestamps, epoch times, offsets from current time).|
 |projection|_Projection_| |The Projection structure.|
 |xmargin|int|0|X-margin in pixels for clipping out features.|
 |ymargin|int|0|Y-margin in pixels for clipping out features.|
