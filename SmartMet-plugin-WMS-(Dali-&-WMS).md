@@ -431,6 +431,7 @@ The table below contains a list of attributes that can be defined for the map la
 |Name | Type |Default value| Description|
 |-----|------|-------------|------------|
 |map  |Map   | -           |The Map structure|
+|precision|double  | 1.0   |Precision of SVG coordinates|
 
 
 #### LocationLayer
@@ -632,6 +633,7 @@ The table below contains a list of attributes that can be defined for the isoban
 <tr><td>discrete</td><td>Nearest point value is used, but corners are made smoother for more visual appeal.</td></tr>
 <tr><td>loglinear</td><td>Logarithmic interpolation. Useful mostly for logarithmic parameters such as precipitation rate, which may have sharp peaks near strong showers.</td></tr>
 <tr><td>isobands</td><td><i>[Isoband]</i></td><td>-</td><td colspan="2">An array if <i>Isoband</i> structures./td></tr>
+<tr><td>precision</td><td>(double)</td><td>1.0</td><td colspan="2">Precision of SVG coordinates./td></tr>
 <tr><td>multiplier</td><td>(double)</td><td>-</td><td colspan="2">A multiplier for valid data values for unit conversion purposes./td></tr>
 <tr><td>offset</td><td>(double)</td><td>0.0</td><td colspan="2">An offset for valid data values for unit conversion purposes.</td></tr>
 <tr><td>smoother</td><td><i>Smoother</i></td><td>-</td><td colspan="2">Smoother settings for the 2D grid data.</tr>
@@ -709,6 +711,7 @@ Name|Type|Default value|Description|
 |parameter|(string)|-|The parameter name for the isolines.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |isolines|[Isoline]|-|An array of Isoline structures.|
+|precision|(double)|1.0|Precision of SVG coordinates.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
 |offset|(double)|0.0|An offset for valid data values for unit conversion purposes.|
 |smoother|_Smoother_|-|Smoother settings for the 2D grid data.|
@@ -1308,6 +1311,7 @@ The table below contains a list of attributes that can be defined for the WKT la
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |wkt|(string)|-|The Well Known Text for the geometry.|
+|precision|(double)|1.0|Precision of printed SVG coordinates.|
 |resolution|(double)|-|The segmentation resolution in kilometers.|
 |relativeresolution|(double)|-|The segmentation resolution in pixels.|
 
@@ -1546,6 +1550,7 @@ The table below contains a list of attributes that can be defined for the PostGI
 |time_column|string|-|The name of the time column in the specified schema.table.|
 |time_truncate|string|-||
 |filters|_Filters_|-||
+|precision|(double)|1.0|Precision of printed SVG coordinates.|
 
 
 
@@ -1639,6 +1644,7 @@ The table below contains a list of attributes that can be defined for the ice ma
 <tr><td>temperature_isotherm_label</td><td>Same as *label except that position (fetched from database) of label is modified a bit.</td></tr>
 <tr><td>symbol</td><td>string</td><td>-</td><td colspan="2">Name of file containing the symbol-definition in SVG-format. This is needed only if value of layer_subtype-property is 'symbol'. The requested geometry determines the position of the symbol.</td></tr>
 <tr><td>pattern</td><td>string</td><td>0.0</td><td colspan="2">Name of the file containing the pattern definition in SVG-format. The pattern is applied on the requested geometry, for example diagonal hatching on polygonal area.</td></tr>
+<tr><td>precision</td><td>(double)</td><td>1.0</td><td colspan="2">Precision of printed SVG coordinates.</td></tr>
 </table>
 
 
