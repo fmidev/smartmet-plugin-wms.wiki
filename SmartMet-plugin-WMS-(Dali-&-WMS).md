@@ -433,7 +433,7 @@ The table below contains a list of attributes that can be defined for the map la
 |-----|------|-------------|------------|
 |map  |Map   | -           |The Map structure|
 |precision|double  | 1.0   |Precision of SVG coordinates|
-
+|styles|[MapStyles]|-|Optional regional styling based on forecast values|
 
 #### LocationLayer
 
@@ -1976,6 +1976,36 @@ The table below contains a list of attributes used in the Map structure.
 |minarea|double|-|Minimum area for polygons in square kilometers. For Finland useful values are around 10-100.|
 |mindistance|double|-|Feature generalization tolerance in kilometers. For Finland useful values are around 1-4.|
 
+#### MapStyles structure
+
+Individual map features can be styled based on a forecast value assigned for the area. For example, one can colour regions based on the forecast warning level for the area.
+
+The table below contains a list of attributes used in the MapStyles structure.
+
+<pre><b>MapStyles</b></pre>
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|field|string|""|The database field used to identify the region (region number or name).|
+|parameter|string|""|The forecast parameter name.|
+|features|[FeatureMapping]|-|Optional mapping from field names to station numbers. If omitted, database field must be a region number|
+|attributes|AttributeSelection|-|Mapping from forecast value to presentation attributes|
+
+Note: Optional FeatureMapping attributes override common MapLayer attributes, and attributes based on the actual data value override both.
+
+#### FeatureMapping structure
+
+Feature mappings are used to make database shape names to region numbers to be picked from forecast data. Feature mappings are not needed if the database contains region numbers directly. However, feature mappings can also be used to style individual regions.
+
+The table below contains a list of attributes used in the FeatureMapping structure.
+
+<pre><b>FeatureMapping</b></pre>
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|value|string|-|The value of the database field to be mapped to a region number, typically the name of the region|
+|number|int|-|The region number to be picked from the forecast.|
+|attributes|[Attributes]|-|Region specific presentation attributes|
+
+Note: Optional FeatureMapping attributes override common MapLayer attributes, and attributes based on the actual data value override both.
 
 #### Positions structure 
 
