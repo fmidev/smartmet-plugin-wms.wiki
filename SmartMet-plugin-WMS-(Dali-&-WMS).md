@@ -42,6 +42,8 @@ Table of Contents
         * [LegendLabels structure](#legendlabels-structure)
         * [LegendSymbols structure](#legendsymbols-structure)
         * [Map structure](#map-structure)
+        * [MapStyles structure](#mapstyles-structure)
+        * [MapFeature structure](#mapfeature-structure)
         * [Positions structure](#positions-structure)
         * [Label structure](#label-structure)
         * [Location structure](#location-structure)
@@ -1987,18 +1989,18 @@ The table below contains a list of attributes used in the MapStyles structure.
 |-----|-----|-----------|----------- |
 |field|string|""|The database field used to identify the region (region number or name).|
 |parameter|string|""|The forecast parameter name.|
-|features|[FeatureMapping]|-|Optional mapping from field names to station numbers. If omitted, database field must be a region number|
+|features|[MapFeature]|-|Optional mapping from field names to station numbers. If omitted, database field must be a region number|
 |attributes|AttributeSelection|-|Mapping from forecast value to presentation attributes|
 
 Note: Optional FeatureMapping attributes override common MapLayer attributes, and attributes based on the actual data value override both.
 
-#### FeatureMapping structure
+#### MapFeature structure
 
 Feature mappings are used to make database shape names to region numbers to be picked from forecast data. Feature mappings are not needed if the database contains region numbers directly. However, feature mappings can also be used to style individual regions.
 
-The table below contains a list of attributes used in the FeatureMapping structure.
+The table below contains a list of attributes used in the MapFeature structure.
 
-<pre><b>FeatureMapping</b></pre>
+<pre><b>MapFeature</b></pre>
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |value|string|-|The value of the database field to be mapped to a region number, typically the name of the region|
