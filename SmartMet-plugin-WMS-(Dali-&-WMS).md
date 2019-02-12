@@ -719,7 +719,7 @@ Name|Type|Default value|Description|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
 |offset|(double)|0.0|An offset for valid data values for unit conversion purposes.|
 |smoother|_Smoother_|-|Smoother settings for the 2D grid data.|
-|extrapolation|int|00|How many grid cells to extrapolate data into regions with unknown values.|
+|extrapolation|int|0|How many grid cells to extrapolate data into regions with unknown values.|
 |inside|_Map_|-|Intersect isoband with a map|
 |outside|_Map_|-|Substract map from isoband|
 |intersect|_[Intersect]_ or _Intersect_|-|Alternate isoband(s) with which to intersect.|
