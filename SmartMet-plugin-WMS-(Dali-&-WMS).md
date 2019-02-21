@@ -1964,6 +1964,16 @@ The table below contains a list of attributes used in the LegendSymbols structur
 |missing|(string)|-|The optional symbol to be used for missing values. If not defined, no symbol will be generated for the isoband nor the respective label, meaning no translation will be necessary for the "MISSING" label.|
 |attributes|Attributes|-|The extra SVG attributes for the symbol beyond the ones defined in the isoband.|
 
+#### Text structure
+
+The text structure is used to define translatable strings with optional styling attributes. The structure may for example be used to define fixed labels for isobands.
+
+<pre><b>Text</b></pre>
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|(any string)|string|-|Translation for specific language|
+|default|(string)|-|The default translation|
+|attributes|Attributes|-|The extra SVG attributes for the translation|
 
 #### Map structure
 
