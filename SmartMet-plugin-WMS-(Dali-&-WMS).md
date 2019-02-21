@@ -41,6 +41,7 @@ Table of Contents
         * [Isoline structure](#isoline-structure)
         * [LegendLabels structure](#legendlabels-structure)
         * [LegendSymbols structure](#legendsymbols-structure)
+        * [Text structure](#text-structure)
         * [Map structure](#map-structure)
         * [MapStyles structure](#mapstyles-structure)
         * [MapFeature structure](#mapfeature-structure)
@@ -1890,7 +1891,7 @@ The table below contains a list of attributes used in the Isoband structure.
 |lolimit|(double)|-|The low limit value for the isoband. If omitted, -infinity is implied.|
 |hilimit|(double)|-|The high limit value for the isoband. If omitted, +infinity is implied.|
 |attributes|_Attributes_|-|The SVG attributes for the isoband. Usually only a class is given.|
-
+|label|(_Text_)|-|Translatable label for the isoband.|
 
 If both lolimit and hilimit are omitted, the missing values isoband will be generated.
 
@@ -1921,7 +1922,8 @@ The table below contains a list of attributes used in the Isoline structure.
 |-----|-----|-----------|----------- |
 |qid|string|-|The identifier for the isoline.|
 |value|double|0|The isoline value.|
-|attributes|_Attributes_|-|The SVG attributes for the isoline. Often omitted completely, and the _IsolineLayer_ level attributes are used instead commonly for all isolines.|
+|attributes|_Attributes_|-|The SVG attributes for the isoline. Often omitted completely, and the _IsolineLayer_ |label|(_Text_)|-|Translatable label for the isoline.|
+level attributes are used instead commonly for all isolines.|
 
 
 #### LegendLabels structure
