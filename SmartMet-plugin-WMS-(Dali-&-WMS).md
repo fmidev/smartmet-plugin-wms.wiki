@@ -2252,6 +2252,7 @@ The table below describes the configuration attributes that we can define in thi
 <tr><td colspan="2">wmsroot</td><td>The root directory of the WMS product information</td></tr>
 <tr><td colspan="2">wmsversion</td><td>The WMS version number (e.g., "1.3.0")</td></tr>
 <tr><td colspan="2">wmsmapformats</td><td>The WMS format definition (e.g.,, "image/svg+xml,image/png")</td></tr>
+<tr><td colspan="2">unit_conversion</td><td>Map of unit conversion names to multiplier/offset values</td></tr>
 <tr><td colspan="2">regular_attributes</td><td>The list of the supported SVG attributes</td></tr>
 <tr><td colspan="2">presentation_attributes</td><td>The list of the supported SVG presentation attributes</td></tr>
 <tr><td rowspan="3">cache</td><td>memory_bytes</td><td>The maximum size of the memory cache (in bytes)</td></tr>
