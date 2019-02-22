@@ -903,6 +903,8 @@ The table below contains a list of attributes that can be defined for the arrow 
 |dx|(int)|-|Common positional adjustment for all arrows.|
 |dy|(int)|-|Common positional adjustment for all arrows.|
 |southflop|boolean|false|Set to true if the arrow symbol should be flipped horizontally in the southern hemisphere (used for wind barbs).|
+|northflop|boolean|false|Set to true if the arrow symbol should be flipped horizontally in the northern hemisphere.|
+|flip|boolean|false|Set to true if the arrow symbol should always be flipped vertically.|
 |positions|_Positions_|-|Arrow position generation definitions.|
 |maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |arrows|_[AttributeSelection]_|-|SVG attribute selection for speed dependent arrows.|
