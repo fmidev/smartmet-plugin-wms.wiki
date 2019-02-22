@@ -638,7 +638,8 @@ The table below contains a list of attributes that can be defined for the isoban
 <tr><td>loglinear</td><td>Logarithmic interpolation. Useful mostly for logarithmic parameters such as precipitation rate, which may have sharp peaks near strong showers.</td></tr>
 <tr><td>isobands</td><td><i>[Isoband]</i></td><td>-</td><td colspan="2">An array if <i>Isoband</i> structures./td></tr>
 <tr><td>precision</td><td>(double)</td><td>1.0</td><td colspan="2">Precision of SVG coordinates./td></tr>
-<tr><td>multiplier</td><td>(double)</td><td>-</td><td colspan="2">A multiplier for valid data values for unit conversion purposes./td></tr>
+<tr><td>unit_conversion</td><td>(string)</td><td>-</td><td colspan="2">Name of desired unit conversion defined in the configuration file.</td></tr>
+<tr><td>multiplier</td><td>(double)</td><td>-</td><td colspan="2">A multiplier for valid data values for unit conversion purposes.</td></tr>
 <tr><td>offset</td><td>(double)</td><td>0.0</td><td colspan="2">An offset for valid data values for unit conversion purposes.</td></tr>
 <tr><td>smoother</td><td><i>Smoother</i></td><td>-</td><td colspan="2">Smoother settings for the 2D grid data.</tr>
 <tr><td>extrapolation</td><td><i>int</i></td><td>0</td><td colspan="2">How many grid cells to extrapolate data into regions with unknown values</tr>
@@ -718,6 +719,7 @@ Name|Type|Default value|Description|
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |isolines|[Isoline]|-|An array of Isoline structures.|
 |precision|(double)|1.0|Precision of SVG coordinates.|
+|unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
 |offset|(double)|0.0|An offset for valid data values for unit conversion purposes.|
 |smoother|_Smoother_|-|Smoother settings for the 2D grid data.|
@@ -897,6 +899,7 @@ The table below contains a list of attributes that can be defined for the arrow 
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |symbol|(string)|-|The default symbol for the arrows. May be overridden in the arrows-definitions. The special value "windbarb" has not yet been implemented.|
 |scale|(double)|-|Scale factor for the symbols|
+|unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|(double)|-|Multiplier for the speed parameter|
 |offset|(double)|-|Offset for the speed parameter|
 |minrotationspeed|(double)|-|Minimum required speed for the arrow to be rotated at all|
@@ -983,6 +986,7 @@ The table below contains a list of attributes that can be defined for the number
 |maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |label|_Label_|-|Label definitions.|
 |numbers|_[AttributeSelection]_|-|SVG attribute selection based on the value of the label.|
+|unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
 |offset|(double)|0.0|An offset for valid data for unit conversion purposes.|
 
@@ -1912,6 +1916,7 @@ The table below contains a list of attributes used in the Intersection structure
 |producer|(string)|-|The model from which to take the isoband, if not the same model as in the isoband itself.|
 |parameter|string|-|The parameter whose isoband is used to intersect the actual isoband.|
 |smoother|(Smoother)|-|How to smoothen the intersecting isoband.|
+|unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
 |offset|(double)|0.0|An offset for valid data for unit conversion purposes.|
 
@@ -2087,6 +2092,7 @@ The table below contains a list of attributes used in the Label structure.
 |-----|-----|-----------|----------- |
 |dx|int|0|X-coordinate offset of the number from the actual coordinate.|
 |dy|int|0|Y-coordinate offset of the number from the actual coordinate.|
+|unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|double|1|Multiplier for the number for unit conversion purposes.|
 |offset|double|0|Offset for the number for unit conversion purposes.|
 |format|string|"%.0f"|Printf format for the number. DOES NOT WORK IN RHEL6!|
