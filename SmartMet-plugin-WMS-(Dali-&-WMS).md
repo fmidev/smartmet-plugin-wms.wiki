@@ -53,6 +53,7 @@ Table of Contents
         * [WindRose structure](#windrose-structure)
         * [Connector structure](#connector-structure)
         * [Filters structure](#filters-structure)
+  * [Generic querystring options](#querystring-definition)
   * [Configuration](#configuration)
     * [Main configuration file](#main-configuration-file)
     * [Plugin configuration file](#plugin-configuration-file)
@@ -2195,6 +2196,15 @@ The table below contains a list of attributes used in the Filter structure.
 |attributes|_Attributes_||SVG-attributes for geometry|
 |text_attributes|_Attributes_||SVG-attributes for text|
 
+# Generic querystring options
+
+* `format=svg|png|pdf|ps|xml|geojson|kml image/png|image/svg+xml|text/xml` - output format for Dali or WMS
+* `quiet=1` - do not print stack traces on errors
+* `debug=1` - debug mode
+* `printjson=1` - print fully expanded JSON to the terminal
+* `printhash=1` - print generated CTPP2 object to the terminal
+* `optimizesize=1` - optimize output for size
+** remove `display=none` layers and views from the SVG output
 
 # Configuration 
 In order to use the Dali plugin you need to edit two configuration files. These files are the main configuration file of the SmartMet Server environment and the Dali plugin specific configuration file.
