@@ -813,6 +813,7 @@ The table below contains a list of attributes that can be defined for the symbol
 |parameter|(string)|-|The parameter for the symbols.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |positions|_Positions_|-|The positions for the symbols.|
+|minvalues|int|0|Minimum required number of valid values (or return error response)|
 |maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |dx|(int)|-|Common positional adjustment for all symbols.|
 |dy|(int)|-|Common positional adjustment for all symbols.|
@@ -910,6 +911,7 @@ The table below contains a list of attributes that can be defined for the arrow 
 |northflop|boolean|false|Set to true if the arrow symbol should be flipped horizontally in the northern hemisphere.|
 |flip|boolean|false|Set to true if the arrow symbol should always be flipped vertically.|
 |positions|_Positions_|-|Arrow position generation definitions.|
+|minvalues|int|0|Minimum required number of valid values (or return error response)|
 |maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |arrows|_[AttributeSelection]_|-|SVG attribute selection for speed dependent arrows.|
 
@@ -984,6 +986,7 @@ The table below contains a list of attributes that can be defined for the number
 |parameter|(string)|-|The parameter name for the numbers.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |positions|_Positions_|-|The positions for the numbers.|
+|minvalues|int|0|Minimum required number of valid values (or return error response)|
 |maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |label|_Label_|-|Label definitions.|
 |numbers|_[AttributeSelection]_|-|SVG attribute selection based on the value of the label.|
