@@ -2107,7 +2107,7 @@ The table below contains a list of attributes used in the Label structure.
 |suffix|string|""|Suffix for the number, usually for units.|
 |plusprefix|string|""|Prefix replacing the sign for non-negative numbers.|
 |minusprefix|string|""|Prefix replacing the sign for negative numbers.|
-
+|orientation|string|"horizontal"|Horizontal or auto. Currently used only by IsolabelLayer|
 
 Note: signed prefixes are needed in aviation charts where negative temperatures are typically shown without a sign. In the exceptional case where positive numbers are actually needed, they are displayed using a plus sign or a "PS"-prefix.
 
