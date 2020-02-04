@@ -749,9 +749,9 @@ Name|Type|Default value|Description|
 |min_distance_same|double|200|Minimum distance to labels on the same isoline segment|
 |max_curvature|double|90|Maximum local curvature change at the label position|
 |stencil_size|int|5|Search N adjacent points when looking for extrema and calculating the local curvature.|
-|isovalues|[double]|Array of isovalue to be used.|
-|isobands|[Isoband]|Array of isoband structures. All potential values will be extracted and inserted to the isovalues array.|
-|isolines|[Isoline]|Array of isoline structures. All values will be extracted and inserted to the isovalues array.|
+|isovalues|[double]|-|Array of isovalue to be used.|
+|isobands|[Isoband]|-|Array of isoband structures. All potential values will be extracted and inserted to the isovalues array.|
+|isolines|[Isoline]|-|Array of isoline structures. All values will be extracted and inserted to the isovalues array.|
 
 The isovalues parameter may also be a JSON object with start, stop and step (default=1) doubles.
 
