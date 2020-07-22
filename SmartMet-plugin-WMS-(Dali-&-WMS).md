@@ -272,6 +272,17 @@ For observations any point inside the expanded area will be included. Typically 
 
 For tiled images expanding the area has no discernible effect, since the clipping will be automatic since the rendered image is still the expected size and does not include the margins. However, if one has multiple views in a single image, one should set "clip" to true to make sure none of the layers leak outside their respective areas. Using a clipPath slows rendering down a little, hence it is not on by default.
 
+#### Output formatting
+
+PNG output formatting can be tuned using the following settings inside a top level "png" tag:
+
+|Name|Type|Default value|Description|
+|-----|-----|-----------|----------- |
+|quality|(double)|10|The PNG compression level. 10=good, 20=poor|
+|errorfactor|(double)|2.0|Tuning parameter for color reduction. Must be greater than 1.0|
+|maxcolors|(int)|0|Desired maximum number of colors in the palette. Zero implies no maximum, and palette fitting will be fully adaptive|
+|truecolor|(bool)|false|Set to avoid color reduction completely|
+
 ### Product level attributes
 
 The product level is the highest structural level used in the product configuration file. The product attributes are used in order to define product level properties for the current product. On the other hand, the product attributes define the substructures related to the current product. 
