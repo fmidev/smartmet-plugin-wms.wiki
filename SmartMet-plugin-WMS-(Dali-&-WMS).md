@@ -2135,7 +2135,6 @@ The table below contains a list of attributes used in the Label structure.
 |unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|double|1|Multiplier for the number for unit conversion purposes.|
 |offset|double|0|Offset for the number for unit conversion purposes.|
-|format|string|"%.0f"|Printf format for the number. DOES NOT WORK IN RHEL6!|
 |missing|string|"-"|Label for missing values. No text is output if the value is empty.|
 |precision|int|0|Number of decimals.|
 |locale|string|-|Locale for printing the number, for example fi_FI.|
