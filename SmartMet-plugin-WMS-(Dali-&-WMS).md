@@ -18,6 +18,7 @@ Table of Contents
         * [LocationLayer](#locationlayer)
         * [IsobandLayer](#isobandlayer)
         * [IsolineLayer](#isolinelayer)
+          * [isolines-attribute](#isolines-attribute)
         * [IsolabelLayer](#isolabellayer)
         * [SymbolLayer](#symbollayer)
         * [ArrowLayer](#arrowlayer)
