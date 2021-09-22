@@ -731,7 +731,7 @@ Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |parameter|(string)|-|The parameter name for the isolines.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
-|isolines|[Isoline]|-|An array of Isoline structures or set of parameters which define how array of Isoline structures are generated (see. isoline-attribute below)|
+|isolines|[Isoline]|-|An array of Isoline structures or set of parameters which define how array of Isoline structures are generated (see. isolines-attribute below)|
 |precision|(double)|1.0|Precision of SVG coordinates.|
 |unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
