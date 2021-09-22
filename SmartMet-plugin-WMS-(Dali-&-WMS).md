@@ -126,7 +126,7 @@ forecasted temperature for northern Europe:
 
 <pre><code>
 http://data.fmi.fi/dali?customer=customerX&product=temperature&time=201605020900&type=png
-</code></pre>
+</code></pre>f
 
 ![](images/lampotila.png)
 
@@ -722,7 +722,6 @@ The table below shows a simple example  on the usage of   the isoline layer.
 }</sub></code></pre></td><td>[[images/isoline_ex.png]]</td></tr>
 </table>
 
-
 The table below contains a list of attributes that can be defined for the isoline layer in addition to the common layer attributes.
 
 
@@ -731,7 +730,7 @@ Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |parameter|(string)|-|The parameter name for the isolines.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
-|isolines|[Isoline]|-|An array of Isoline structures.|
+|isolines|[Isoline]|-|An array of Isoline structures or set of parameters which define how array of Isoline structures is generated (see. isoline-attribute below)|
 |precision|(double)|1.0|Precision of SVG coordinates.|
 |unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
@@ -742,6 +741,109 @@ Name|Type|Default value|Description|
 |inside|_Map_|-|Intersect isoband with a map|
 |outside|_Map_|-|Substract map from isoband|
 |intersect|_[Intersect]_ or _Intersect_|-|Alternate isoband(s) with which to intersect.|
+
+##### isolines-attribute
+
+Isolines are defined by using isolines-attribute. There are two alternative ways to define the attribute
+
+1) Define explicitly array of Isoline structures
+
+Example:
+
+<pre><code>
+[
+    {
+        "qid": "pressure_950",
+        "value": 950,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_960",
+        "value": 960,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_970",
+        "value": 970,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_980",
+        "value": 980,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_990",
+        "value": 990,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_1000",
+        "value": 1000,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_1010",
+        "value": 1010,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_1020",
+        "value": 1020,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_1030",
+        "value": 1030,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_1040",
+        "value": 1040,
+	"attributes": {}
+    },
+    {
+        "qid": "pressure_1050",
+        "value": 1050,
+	"attributes": {}
+    },
+]
+</code></pre>
+
+2) Define set of parameters which are used to generate  Isoline structures. The following parameters must be defined:
+
+Name|Type|Description|Note|Example|
+|-----|-----|----------- |------|-------|
+|startvalue|int/double|Value for first Isoline.||startvalue=900|
+|endvalue|int/double|Value for last Isoline||endvalue=1100|
+|interval|int/double|The interval between two successive Isolines.||interval=10|
+|except|(array of)int/double|The interval is not shown if it is divisible by except value (modulo-operator)|optional|except=5 or except=[3,5]|
+
+Example:
+
+<pre><code>
+                {
+		    "qid": "l5",
+                    "layer_type": "isoline",
+                    "isolines": 
+		    {  
+			"startvalue": 900, 
+			"endvalue": 1100,
+			"interval": 2,
+			"except": 5
+		    },
+                    "css": "isolines/pressure.css",
+                    "parameter": "Pressure",
+		    "attributes":
+		    {
+			"id": "pressure_isolines_sub",
+			"fill": "none",
+			"stroke": "red",
+			"stroke-dasharray": "10,5",
+			"stroke-width": "1.0px"
+		    }
+		}
+</code></pre>
 
 #### IsolabelLayer
 
@@ -768,7 +870,7 @@ The isovalues parameter may also be a JSON object with start, stop and step (def
 
 #### SymbolLayer
 
-The symbol layer can be used to add different kinds of symbols to the view. The symbols are added at  the given locations and the type of the symbol depends on the value of the field defined by the "parameter" attribute. The actual symbol figures are stored in the file systems as SVG images.
+The symbol layer can be used to add different kinds of symbols to the view. The symbols are added at  the given locations and the type of the symbol depends on the value of the field defined by the "parameter" attribute. The actual symbol figures are stored in the file systems s SVG images.
 
 The table below shows a simple example  on the usage of   the symbol layer.
 
