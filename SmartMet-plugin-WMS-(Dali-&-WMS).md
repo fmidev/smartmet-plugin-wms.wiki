@@ -730,7 +730,7 @@ Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |parameter|(string)|-|The parameter name for the isolines.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
-|isolines|[Isoline]|-|An array of Isoline structures or set of parameters which define how array of Isoline structures is generated (see. isoline-attribute below)|
+|isolines|[Isoline]|-|An array of Isoline structures or set of parameters which define how array of Isoline structures are generated (see. isoline-attribute below)|
 |precision|(double)|1.0|Precision of SVG coordinates.|
 |unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
@@ -810,18 +810,37 @@ Example:
 ]
 </code></pre>
 
-2) Define set of parameters which are used to generate  Isoline structures. The following parameters must be defined:
+2) Define set of parameters which are used to generate Isoline structures. The following parameters must be defined:
 
 Name|Type|Description|Note|Example|
 |-----|-----|----------- |------|-------|
-|startvalue|int/double|Value for first Isoline.||startvalue=900|
-|endvalue|int/double|Value for last Isoline||endvalue=1100|
+|startvalue|int/double|Value of first Isoline.||startvalue=900|
+|endvalue|int/double|Value of last Isoline||endvalue=1100|
 |interval|int/double|The interval between two successive Isolines.||interval=10|
-|except|(array of)int/double|The interval is not shown if it is divisible by except value (modulo-operator)|optional|except=5 or except=[3,5]|
+|except|int/double or array of ints/doubles|The interval is not shown if it is divisible by except value(s) (modulo-operator)|optional|except=5 or except=[3,5]|
 
 Example:
 
 <pre><code>
+                {
+		    "qid": "l4",
+                    "layer_type": "isoline",
+                     "isolines": 
+		    {  
+			"startvalue": 900, 
+			"endvalue": 1100,
+			"interval": 5
+		    },
+                    "css": "isolines/pressure.css",
+                    "parameter": "Pressure",
+		    "attributes":
+		    {
+			"id": "pressure_isolines_main",
+			"fill": "none",
+			"stroke": "#333",
+			"stroke-width": "1.5px"
+		    }
+                },
                 {
 		    "qid": "l5",
                     "layer_type": "isoline",
