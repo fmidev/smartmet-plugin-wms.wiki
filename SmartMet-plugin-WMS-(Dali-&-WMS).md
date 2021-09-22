@@ -752,6 +752,8 @@ Isolines are defined by using isolines-attribute. There are two alternative ways
 Example:
 
 <pre><code>
+"isolines":
+{
 [
     {
         "qid": "pressure_950",
@@ -809,6 +811,7 @@ Example:
 	"attributes": {}
     },
 ]
+}
 </code></pre>
 
 2) Define set of parameters which are used to generate Isoline structures. The following parameters must be defined:
