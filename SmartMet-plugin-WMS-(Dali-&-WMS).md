@@ -818,6 +818,7 @@ Example:
 
 Name|Type|Description|Note|Example|
 |-----|-----|----------- |------|-------|
+|qidprefix|string|Prefix of isoline layer id.|optional, default value is 'isoline_'|qidprefix="pressure_isoline_"|
 |startvalue|int/double|Value of first Isoline.||startvalue=900|
 |endvalue|int/double|Value of last Isoline||endvalue=1100|
 |interval|int/double|The interval between two successive Isolines.||interval=10|
@@ -831,6 +832,7 @@ Example:
                     "layer_type": "isoline",
                      "isolines": 
 		    {  
+			"qidprefix": "isoline_main_", 
 			"startvalue": 900, 
 			"endvalue": 1100,
 			"interval": 5
@@ -839,7 +841,6 @@ Example:
                     "parameter": "Pressure",
 		    "attributes":
 		    {
-			"id": "pressure_isolines_main",
 			"fill": "none",
 			"stroke": "#333",
 			"stroke-width": "1.5px"
@@ -850,6 +851,7 @@ Example:
                     "layer_type": "isoline",
                     "isolines": 
 		    {  
+			"qidprefix": "isoline_sub_", 
 			"startvalue": 900, 
 			"endvalue": 1100,
 			"interval": 2,
@@ -859,7 +861,6 @@ Example:
                     "parameter": "Pressure",
 		    "attributes":
 		    {
-			"id": "pressure_isolines_sub",
 			"fill": "none",
 			"stroke": "red",
 			"stroke-dasharray": "10,5",
