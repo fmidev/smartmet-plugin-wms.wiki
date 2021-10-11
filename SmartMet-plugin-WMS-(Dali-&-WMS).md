@@ -32,6 +32,7 @@ Table of Contents
         * [PostGISLayer](#postgislayer)
         * [IceMapLayer](#icemaplayer)
         * [FinnishRoadObservationLayer](#finnishroadobservationlayer)
+          * [Algorithm to deduce weather condition symbol](#algorithm-to-deduce-weather-condition-symbol)
       * [Structure definitions](#structure-definitions)
         * [Attribute structure](#attribute-structure)
         * [AttributeSelection structure](#attributeselection-structure)
@@ -1947,11 +1948,11 @@ The table below contains a list of attributes that can be defined for finnish ro
 
 ##### Algorithm to deduce weather condition symbol
 
-Step 1)  Get the following observations:
+Step 1)  Get the following parameters at requested timestep:
 
-1) Mean air temperature (ILMA) of the observations from previous 24 hours of the requested timestep
-2) Precipitation type (SADE) of the nearest observation, maximum 20 minutes away from requested timestep
-3) Precipitation form (RST) of the nearest observation, maximum 20 minutes away from requested timestep
+1) Mean air temperature (ILMA) of the observations from previous 24 hours
+2) Precipitation type (SADE) of the nearest observation, maximum 20 minutes away
+3) Precipitation form (RST) of the nearest observation, maximum 20 minutes away
 
 Step 2) Get symbol for each station by using the following function, where 'r' is precipitation type and 'rform' is precipitation form:
 
