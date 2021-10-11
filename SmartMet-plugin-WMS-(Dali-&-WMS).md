@@ -1832,6 +1832,8 @@ The table below contains a list of attributes that can be defined for the ice ma
 
 FinnishRoadObservationLayer can be used to show weather conditions at road weather stations all over Finland.
 
+The table below shows a simple example on the usage of FinnishRoadObservationLayer layer.
+
 <table>
 <tr>
 <th>Product configuration file </th>
@@ -1924,6 +1926,18 @@ FinnishRoadObservationLayer can be used to show weather conditions at road weath
     ]
 }
 </sub></code></pre></td><td>[[images/finnish_road_observations.png]]</td></tr>
+</table>
+
+The table below contains a list of attributes that can be defined for the ice map layer in addition to the common layer attributes.
+
+<pre><b>FinnishRoadObservationLayer</b></pre>
+<table>
+<tr>
+<th>Name </th>
+<th>Type </th>
+<th>Default Value </th>
+<th colspan="2"> Description </th></tr>
+</td></tr>
 </table>
 
 ### Structure definitions 
