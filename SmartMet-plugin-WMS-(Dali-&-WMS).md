@@ -1936,7 +1936,7 @@ The table below contains a list of attributes that can be defined for finnish ro
 <th>Name </th>
 <th>Type </th>
 <th>Default Value </th>
-<th>Wxample </th>
+<th>Example </th>
 <th colspan="2"> Description </th></tr>
 <tr><td>producer</td><td>string</td><td>-</td><td>"road"</td><td>Name of the prodcer for road observations</td></tr>
 <tr><td>timestep</td><td>int</td><td>-</td><td>15</td><td>Timestep in minutes</td></tr>
@@ -1944,6 +1944,16 @@ The table below contains a list of attributes that can be defined for finnish ro
 <tr><td>keyword</td><td>string</td><td>-</td><td>"road_weather_stations_master"</td><td>Either keyword or fmisid must be defined for stations</td></tr>
 <tr><td>fmisid</td><td>string or array of string</td><td>-</td><td>"126863" or ["126863","100456",...]</td><td>Either keyword or fmisid must be defined for stations</td></tr>
 </table>
+
+##### Algorithm to deduce weather condition symbol
+
+Get the following observations:
+
+1) Mean air temperature (ILMA) of the observations from previous 24 hours of the requested timestep
+2) Precipitation type (SADE) of the nearest observation, maximum 20 minutes away from requested timestep
+3) Precipitation form (RST) of the nearest observation, maximum 20 minutes away from requested timestep
+
+.....
 
 ### Structure definitions 
 
