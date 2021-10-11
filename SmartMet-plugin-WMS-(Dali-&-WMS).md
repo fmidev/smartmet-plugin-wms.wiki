@@ -31,6 +31,7 @@ Table of Contents
         * [WindRoseLayer](#windroselayer)
         * [PostGISLayer](#postgislayer)
         * [IceMapLayer](#icemaplayer)
+        * [FinnishRoadObservationLayer](#finnishroadobservationlayer)
       * [Structure definitions](#structure-definitions)
         * [Attribute structure](#attribute-structure)
         * [AttributeSelection structure](#attributeselection-structure)
@@ -88,7 +89,7 @@ requesting georeferenced map images from WMS server(s).The usage of
 the WMS interfaces is described in the <a
 href="http://www.opengeospatial.org/standards/wms"> Web Map Server
 specification</a>.  This plugin supports all proj.4 projections and
-also supports time and other custom dimensions. The WMS plugin
+also supports time and other custom dimensions. The WMS pluginf
 provides meteorologically specific visualizations such as wind barbs,
 wind arrows, fronts, jets etc.  The user can also state some selection
 criteria for the images based on thresholds. For example, draw
@@ -1827,6 +1828,7 @@ The table below contains a list of attributes that can be defined for the ice ma
 <tr><td>precision</td><td>(double)</td><td>1.0</td><td colspan="2">Precision of printed SVG coordinates.</td></tr>
 </table>
 
+#### FinnishRoadObservationLayer
 
 ### Structure definitions 
 
