@@ -1832,7 +1832,7 @@ The table below contains a list of attributes that can be defined for the ice ma
 
 FinnishRoadObservationLayer can be used to show weather conditions at road weather stations all over Finland.
 
-The table below shows a simple example on the usage of FinnishRoadObservationLayer layer.
+The table below shows a simple example on the usage of FinnishRoadObservationLayer layer. Note! synop-font must be used to show the weather symbols correctly.
 
 <table>
 <tr>
@@ -1937,7 +1937,7 @@ The table below contains a list of attributes that can be defined for the ice ma
 <th>Type </th>
 <th>Default Value </th>
 <th colspan="2"> Description </th></tr>
-</td></tr>
+<tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>
 </table>
 
 ### Structure definitions 
