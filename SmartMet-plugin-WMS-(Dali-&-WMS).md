@@ -217,7 +217,7 @@ The table below shows an example of a product configuration file and the image t
        ]
      }
     ]
-}</sub></code></pre></td><td>[[images/product_image_ex1.png]]</td></tr>
+}</sub></code></pre></td><td>f</td></tr>
 </table>
 
 
@@ -1923,7 +1923,7 @@ FinnishRoadObservationLayer can be used to show weather conditions at road weath
         }
     ]
 }
-</sub></code></pre></td><td>[[images/icemap_ex.png]]</td></tr>
+</sub></code></pre></td><td>[[images/finnish_road_observations.png]]</td></tr>
 </table>
 
 ### Structure definitions 
