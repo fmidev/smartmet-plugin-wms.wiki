@@ -1928,7 +1928,7 @@ The table below shows a simple example on the usage of FinnishRoadObservationLay
 </sub></code></pre></td><td>[[images/finnish_road_observations.png]]</td></tr>
 </table>
 
-The table below contains a list of attributes that can be defined for the ice map layer in addition to the common layer attributes.
+The table below contains a list of attributes that can be defined for finnish road observation layer.
 
 <pre><b>FinnishRoadObservationLayer</b></pre>
 <table>
@@ -1936,8 +1936,13 @@ The table below contains a list of attributes that can be defined for the ice ma
 <th>Name </th>
 <th>Type </th>
 <th>Default Value </th>
+<th>Wxample </th>
 <th colspan="2"> Description </th></tr>
-<tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+<tr><td>producer</td><td>string</td><td>-</td><td>"road"</td><td>Name of the prodcer for road observations</td></tr>
+<tr><td>timestep</td><td>int</td><td>-</td><td>15</td><td>Timestep in minutes</td></tr>
+<tr><td>mindistance</td><td>int</td><td>0</td><td>20</td><td>Minimum distance of stations on map</td></tr>
+<tr><td>keyword</td><td>string</td><td>-</td><td>"road_weather_stations_master"</td><td>Either keyword or fmisid must be defined for stations</td></tr>
+<tr><td>fmisid</td><td>string or array of string</td><td>-</td><td>"126863" or ["126863","100456",...]</td><td>Either keyword or fmisid must be defined for stations</td></tr>
 </table>
 
 ### Structure definitions 
