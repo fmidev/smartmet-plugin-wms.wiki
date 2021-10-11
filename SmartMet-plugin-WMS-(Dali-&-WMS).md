@@ -1830,6 +1830,102 @@ The table below contains a list of attributes that can be defined for the ice ma
 
 #### FinnishRoadObservationLayer
 
+FinnishRoadObservationLayer can be used to show weather conditions at road weather stations all over Finland.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{
+    "title": "Road observations",
+    "producer": "road",
+    "timestep": 15,
+    "language": "fi",
+    "projection":
+    {
+    },
+    "views": [
+        {
+	    "qid": "v1",
+	    "attributes":
+	    {
+		"id": "view1"
+	    },
+            "layers": [
+		{
+		    "qid": "finland",
+		    "layer_type": "map",
+		    "map":
+		    {
+			"schema": "natural_earth",
+			"table": "admin_0_countries",
+			"where": "iso_a2 IN ('FI','AX')"
+		    },
+		    "attributes":
+		    {
+			"id": "finland_country",
+			"fill": "rgb(255, 255, 204)"
+		    }
+		},
+                {
+                    "qid": "finland-roads",
+                    "layer_type": "map",
+                    "map": {
+                        "schema": "esri",
+                        "table": "europe_roads_eureffin",
+                        "where": "cntryname='Finland'",
+                        "lines": true
+                    },
+                    "attributes": {
+			"fill": "none",
+			"stroke": "rgb(150,150,150)",
+			"stroke-width": "0.6px"
+                    }
+                },
+		{
+		    "tag": "g",
+		    "layers": [
+			{
+			    "qid": "l4",
+			    "layer_type": "map",
+			    "map":
+			    {
+				"schema": "natural_earth",
+				"table": "admin_0_countries",
+				"minarea": 100
+			    },
+			    "attributes":
+			    {
+				"id": "europe_country_lines",
+				"fill": "none",
+				"stroke": "#222",
+				"stroke-width": "0.3px"
+			    }
+			},
+			{
+			    "qid": "road_weather_stations_observations",
+			    "layer_type": "finnish_road_observation",
+			    "keyword": "road_weather_stations_master",
+			    "mindistance": 20,
+			    "attributes":
+			    {
+				"font-family": "synop",
+				"font-style": "normal",
+				"font-weight": "normal",
+				"font-size": 48
+			    }
+			}
+		    ]
+		}
+            ]
+        }
+    ]
+}
+</sub></code></pre></td><td>[[images/icemap_ex.png]]</td></tr>
+</table>
+
 ### Structure definitions 
 
 The product, view and layer definitions contain several attributes of type  structure. This section  defines attributes used in these structures.  
