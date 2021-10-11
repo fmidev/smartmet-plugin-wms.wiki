@@ -1947,13 +1947,181 @@ The table below contains a list of attributes that can be defined for finnish ro
 
 ##### Algorithm to deduce weather condition symbol
 
-Get the following observations:
+Step 1)  Get the following observations:
 
 1) Mean air temperature (ILMA) of the observations from previous 24 hours of the requested timestep
 2) Precipitation type (SADE) of the nearest observation, maximum 20 minutes away from requested timestep
 3) Precipitation form (RST) of the nearest observation, maximum 20 minutes away from requested timestep
 
-.....
+Step 2) Get symbol for each station by using the following function, where 'r' is precipitation type and 'rform' is precipitation form:
+
+<pre>if (r == 1)
+    {
+      if (rform == 9) return 51;         // drizzle, not freezing, intermittent, slight
+      if (rform == 10) return 52;        // rain, not freezing, intermittent, slight
+      if (rform == 11) return 53;        // intermittent fall of snowflakes, slight
+      if (rform == 18) return 213;       // drizzle, freezing, slight
+      if (rform == 19) return 223;       // rain, freezing, slight
+    }
+  if (r == 2)
+    {
+      if (rform == 9) return 209;        // drizzle, not freezing, intermittent, moderate
+      if (rform == 10) return 219;       // rain, not freezing, intermittent, moderate
+      if (rform == 11) return 229;       // intermittent fall of snowflakes, moderate
+      if (rform == 18) return 214;       // drizzle, freezing, moderate or heavy
+      if (rform == 19) return 224;       // rain, freezing, moderate or heavy
+    }
+  if (r == 3)
+    {
+      if (rform == 9) return 212;       // drizzle, not freezing, continous, heavy
+      if (rform == 10) return 222;      // rain, not freezing, continous, heavy
+      if (rform == 11) return 232;      // continous flall of snowflakes, heavy
+      if (rform == 18) return 214;      // drizzle, freezing, moderate or heavy
+      if (rform == 19) return 224;      // rain, freezing, moderate or heavy
+    }
+  if (rform == 13) return 225;          // rain or drizzle and snow, slight
+  if (rform == 14) return 244;          // shower(s) of snow pellets or snow hail
+  if (rform == 15) return 233;          // ice needles (with or without fog) 
+  if (rform == 16) return 234;          // snow grains (with or without fog)
+  if (rform == 17) return 236;          // ice pellets (sleet)
+
+  // r 4,5,6 are redundant but re-check in case there is no match in the the cases above
+  if (r == 4) return 53;        // intermittent fall of snowflakes, slight
+  if (r == 5) return 229;       // intermittent fall of snowflakes, moderate
+  if (r == 6) return 232;      // continous flall of snowflakes, heavy
+</pre>
+
+Step 3) Get priority for each station by using the following function, where symbol is the symbol of the station and t2m is mean temperature of the station:
+
+<pre>
+ if(t2m <= 0)
+	{
+	  // WINTER: t2m < 0
+	  switch (symbol)
+		{
+		case 106:
+		  return 0;
+		  break;
+		case 53:
+		case 229:
+		  return 1; 
+		  break;
+		case 232:
+		case 233:
+		case 234:
+		case 236:
+		case 244:
+		  return 2; 
+		  break;
+		case 225:
+		  return 5;
+		  break;
+		case 51:
+		case 213:
+		  return 6;
+		  break;
+		case 209:
+		  return 7;
+		  break;
+		case 52:
+		case 212:
+		case 214:
+		case 223:
+		  return 8;
+		  break;
+		case 219:
+		  return 9;
+		  break;
+		case 222:
+		case 224:
+		  return 10;
+		  break;
+		}
+
+	}
+  else if(t2m < 10)
+	{
+	  // SPRING OR AUTUMN: 0 > t2m < 10
+	  switch (symbol)
+		{
+		case 106:
+		  return 0;
+		  break;
+		case 51:
+		case 52:
+		case 53:
+		case 213:
+		case 223:
+		case 225:
+		  return 1;        // slight
+		  break;
+		case 209:
+		case 219:
+		case 229:
+		case 233:
+		case 234:
+		case 236:
+		case 244:
+		  return 2;     // moderate
+		  break;
+		case 212:
+		case 214:
+		case 222:
+		case 224:
+		case 232:
+		  return 4;      // heavy
+		  break;
+		}
+	}
+  else
+	{
+	  // SUMMER: t2m >= 10
+	  switch (symbol)
+		{
+		case 51:
+		case 52:
+		case 106:
+		  return 0;
+		  break;
+		case 209:
+		case 219:
+		  return 1;
+		  break;
+		case 212:
+		case 222:
+		  return 2;
+		  break;
+		case 213:
+		  return 3;
+		  break;
+		case 214:
+		  return 4;
+		  break;
+		case 225:
+		  return 5;
+		  break;
+		case 53:
+		case 223:
+		  return 6;
+		  break;
+		case 224:
+		case 229:
+		  return 7;
+		  break;
+		case 232:
+		  return 8;
+		  break;
+		case 233:
+		case 234:
+		case 236:
+		case 244:
+		  return 9;
+		  break;
+		}
+	}
+</pre> 
+
+Step 4) Show stations on the map starting from the highest priority. If there already is a station nearby on the map (maxdistance parameter), don't show the station.
 
 ### Structure definitions 
 
