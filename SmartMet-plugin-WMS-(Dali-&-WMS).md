@@ -984,6 +984,8 @@ The table below contains a list of attributes that can be defined for the symbol
 |scale|(double)|-|Scale factor for the symbols.|
 |symbol|(string)|-|The default symbol. This is mostly useful for marking all the positions with a single symbol.|
 |symbols|_[AttributeSelection]_|-|The symbols for different data values.|
+|mindistnce|int|-|Minimum distance in pixels between symbols.|
+|priority|string or integer array|-|Priority order of symbols.|
 
 Note that assigning a proper scale for symbols with CSS or SVG attributes alone  is difficult. Using the scale-attribute eases the  scaling of the symbols.
 
@@ -1078,7 +1080,8 @@ The table below contains a list of attributes that can be defined for the arrow 
 |minvalues|int|0|Minimum required number of valid values (or return error response)|
 |maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |arrows|_[AttributeSelection]_|-|SVG attribute selection for speed dependent arrows.|
-
+|mindistnce|int|-|Minimum distance in pixels between arrows.|
+|priority|string or integer array|-|Priority order of arrows.|
 
 Note: A direction parameter is sufficient to draw arrows. An additional speed component may be defined to style the arrows depending on the speed. Both U- and V-components must be specified if used, but these cannot be used simultaneously with the direction and speed parameters.
 
@@ -1157,7 +1160,8 @@ The table below contains a list of attributes that can be defined for the number
 |unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
 |offset|(double)|0.0|An offset for valid data for unit conversion purposes.|
-
+|mindistnce|int|-|Minimum distance in pixels between numbers.|
+|priority|string or integer array|-|Priority order of numbers.|
 
 #### LegendLayer
 
