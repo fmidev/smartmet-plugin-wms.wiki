@@ -21,6 +21,7 @@ Table of Contents
           * [isolines-attribute](#isolines-attribute)
         * [IsolabelLayer](#isolabellayer)
         * [SymbolLayer](#symbollayer)
+          * [mindistance and priority](#isolines-attribute)
         * [ArrowLayer](#arrowlayer)
         * [NumberLayer](#numberlayer)
         * [LegendLayer](#legendlayer)
