@@ -21,7 +21,7 @@ Table of Contents
           * [isolines-attribute](#isolines-attribute)
         * [IsolabelLayer](#isolabellayer)
         * [SymbolLayer](#symbollayer)
-          * [mindistance and priority](#isolines-attribute)
+          * [mindistance and priority](#mindistance and priority)
         * [ArrowLayer](#arrowlayer)
         * [NumberLayer](#numberlayer)
         * [LegendLayer](#legendlayer)
@@ -990,7 +990,7 @@ The table below contains a list of attributes that can be defined for the symbol
 
 Note that assigning a proper scale for symbols with CSS or SVG attributes alone  is difficult. Using the scale-attribute eases the  scaling of the symbols.
 
-##### Mindistance and priority
+##### mindistance and priority
 
 <pre><b>Allowed priority values</b></pre>
 |Value|Description|
@@ -1003,7 +1003,7 @@ Note that assigning a proper scale for symbols with CSS or SVG attributes alone 
 
 Priority
 
-Symbols are drawn on the map starting from the highest priority. If there already is a symbol nearby on the map (maxdistance parameter), the symbol is not shown. Regarding mindistnce and priority parameters the same logic is applied in Arrow- and NumberLayers.
+Symbols are drawn on the map starting from the highest priority. If there already is a symbol nearby on the map (mindistance parameter), the symbol is not shown. Regarding mindistance and priority parameters the same logic is applied in Arrow- and NumberLayers.
 
 #### ArrowLayer
 
@@ -2142,7 +2142,7 @@ Step 3) Get priority for each station by using the following function, where sym
 	}
 </pre> 
 
-Step 4) Show stations on the map starting from the highest priority. If there already is a station nearby on the map (maxdistance parameter), don't show the station.
+Step 4) Show stations on the map starting from the highest priority. If there already is a station nearby on the map (mindistance parameter), don't show the station.
 
 ### Structure definitions 
 
