@@ -222,7 +222,7 @@ The table below shows an example of a product configuration file and the image t
 </table>
 
 
-The product configuration files are written in Java Script Object Notation (JSON). In order to create your own product configuration files you just need to know what attributes are used on different configuration levels, i.e.,  what attributes can be given on the product level, on the view level and on the layer level. These attributes are described later in this chapter. 
+The product configuration files are written in Java Script Object Notation (JSON). In order to create your own product configuration files you just need to know what attributes are used on different configuration levels, i.e.,  what attributes can be given on the product level, on the view level and on the layer level. These attributes are described flater in this chapter. 
 
 
 The attribute description for each attribute  consists of the attribute name, the attribute type, the default value and a short description of the attribute usage. In the attribute description the attribute type can be defined in the following ways:
@@ -984,10 +984,25 @@ The table below contains a list of attributes that can be defined for the symbol
 |scale|(double)|-|Scale factor for the symbols.|
 |symbol|(string)|-|The default symbol. This is mostly useful for marking all the positions with a single symbol.|
 |symbols|_[AttributeSelection]_|-|The symbols for different data values.|
-|mindistnce|int|-|Minimum distance in pixels between symbols.|
+|mindistance|int|-|Minimum distance in pixels between symbols.|
 |priority|string or integer array|-|Priority order of symbols.|
 
 Note that assigning a proper scale for symbols with CSS or SVG attributes alone  is difficult. Using the scale-attribute eases the  scaling of the symbols.
+
+##### Mindistance and priority
+
+<pre><b>Allowed priority values</b></pre>
+|Value|Description|
+|-----|----------- |
+|min|Symbols with smallest value are drawn first.|
+|max|Symbols with biggest value are drawn first.|
+|extrema|Symbols with biggest mean deviation drawn first.|
+|none|Symbols are treated equally, there is no priority order.|
+|[83,82,81]|Symbols with values 83,82,81 are drawn first, the rest have no priority order.|
+
+Priority
+
+Symbols are drawn on the map starting from the highest priority. If there already is a symbol nearby on the map (maxdistance parameter), the symbol is not shown. Regarding mindistnce and priority parameters the same logic is applied in Arrow- and NumberLayers.
 
 #### ArrowLayer
 
@@ -1080,7 +1095,7 @@ The table below contains a list of attributes that can be defined for the arrow 
 |minvalues|int|0|Minimum required number of valid values (or return error response)|
 |maxdistance|double|5|Maximum distance for a station to be accepted close enough to the position.|
 |arrows|_[AttributeSelection]_|-|SVG attribute selection for speed dependent arrows.|
-|mindistnce|int|-|Minimum distance in pixels between arrows.|
+|mindistance|int|-|Minimum distance in pixels between arrows.|
 |priority|string or integer array|-|Priority order of arrows.|
 
 Note: A direction parameter is sufficient to draw arrows. An additional speed component may be defined to style the arrows depending on the speed. Both U- and V-components must be specified if used, but these cannot be used simultaneously with the direction and speed parameters.
@@ -1160,7 +1175,7 @@ The table below contains a list of attributes that can be defined for the number
 |unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
 |multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
 |offset|(double)|0.0|An offset for valid data for unit conversion purposes.|
-|mindistnce|int|-|Minimum distance in pixels between numbers.|
+|mindistance|int|-|Minimum distance in pixels between numbers.|
 |priority|string or integer array|-|Priority order of numbers.|
 
 #### LegendLayer
