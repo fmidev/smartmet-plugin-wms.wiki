@@ -3,7 +3,7 @@ Table of Contents
 
   * [Table of Contents](#table-of-contents)
   * [Introduction](#introduction)
-  * [WMS plugin](#wms-plugin)
+  * [WMS plugin](#wms-plugin)symbollayer
   * [Dali plugin](#dali-plugin)
     * [Dali request](#dali-request)
     * [Customer and product](#customer-and-product)
@@ -54,7 +54,7 @@ Table of Contents
         * [Label structure](#label-structure)
         * [Location structure](#location-structure)
         * [Observation structure](#observation-structure)
-        * [Station structure](#station-structure)
+        * [Station structure](#station-structusymbore)
         * [WindRose structure](#windrose-structure)
         * [Connector structure](#connector-structure)
         * [Filters structure](#filters-structure)
@@ -976,6 +976,9 @@ The table below contains a list of attributes that can be defined for the symbol
 |Name|Type|Default value|Description|
 |-----|-----|-----------|----------- |
 |parameter|(string)|-|The parameter for the symbols.|
+|unit_conversion|(string)|-|Name of desired unit conversion. Unit conversions are listed in the configuration file.|
+|multiplier|(double)|1.0|A multiplier for valid data values for unit conversion purposes.|
+|offset|(double)|0.0|An offset for valid data for unit conversion purposes.|
 |level|(double)|-|The querydata level value. By default the first level is used.|
 |positions|_Positions_|-|The positions for the symbols.|
 |minvalues|int|0|Minimum required number of valid values (or return error response)|
