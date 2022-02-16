@@ -34,7 +34,9 @@ Table of Contents
         * [IceMapLayer](#icemaplayer)
         * [FinnishRoadObservationLayer](#finnishroadobservationlayer)
           * [Algorithm to deduce weather condition symbol](#algorithm-to-deduce-weather-condition-symbol)
-      * [Structure definitions](#structure-definitions)
+        * [PresentWeatherObservationLayer](#presentweatherobservationlayer)
+          * [Algorithm to deduce present weather symbol](#algorithm-to-deduce-present-weather-symbol)
+      	* [Structure definitions](#structure-definitions)
         * [Attribute structure](#attribute-structure)
         * [AttributeSelection structure](#attributeselection-structure)
         * [Projection structure](#projection-structure)
@@ -2144,6 +2146,166 @@ Step 3) Get priority for each station by using the following function, where sym
 </pre> 
 
 Step 4) Show stations on the map starting from the highest priority. If there already is a station nearby on the map (mindistance parameter), don't show the station.
+
+
+#### PresentWeatherObservationLayer
+
+PresentWeatherObservationLayer can be used to show present weather conditions at Automatic Weather Stations (AWS).
+
+The table below shows a simple example on the usage of PresentWeatherObservationLayer layer. Note! synop-font must be used to show the weather symbols correctly.
+
+<table>
+<tr>
+<th>Product configuration file </th>
+<th> Produced image layer</th>
+<tr><td rowspan="40">
+<pre><code><sub>
+{
+    "title": "Present weather observations",
+    "producer": "opendata",
+    "timestep": 10,
+    "language": "fi",
+    "projection":
+    {
+    },
+    "views": [
+        {
+	    "qid": "v1",
+	    "attributes":
+	    {
+		"id": "view1"
+	    },
+            "layers": [
+		{
+		    "qid": "finland",
+		    "layer_type": "map",
+		    "map":
+		    {
+			"schema": "natural_earth",
+			"table": "admin_0_countries",
+			"where": "iso_a2 IN ('FI','AX')"
+		    },
+		    "attributes":
+		    {
+			"id": "finland_country",
+			"fill": "rgb(255, 255, 204)"
+		    }
+		},
+                {
+                    "qid": "finland-roads",
+                    "layer_type": "map",
+                    "map": {
+                        "schema": "esri",
+                        "table": "europe_roads_eureffin",
+                        "where": "cntryname='Finland'",
+                        "lines": true
+                    },
+                    "attributes": {
+			"fill": "none",
+			"stroke": "rgb(150,150,150)",
+			"stroke-width": "0.6px"
+                    }
+                },
+		{
+		    "tag": "g",
+		    "layers": [
+			{
+			    "qid": "l4",
+			    "layer_type": "map",
+			    "map":
+			    {
+				"schema": "natural_earth",
+				"table": "admin_0_countries",
+				"minarea": 100
+			    },
+			    "attributes":
+			    {
+				"id": "europe_country_lines",
+				"fill": "none",
+				"stroke": "#222",
+				"stroke-width": "0.3px"
+			    }
+			},
+			{
+			    "qid": "wawa_observations",
+			    "layer_type": "present_weather_observation",
+			    "keyword": "synop_fi",
+			    "paramater": "WW_AWS",
+			    "mindistance": 20,
+			    "attributes":
+			    {
+				"font-family": "synop",
+				"font-style": "normal",
+				"font-weight": "normal",
+				"font-size": 48
+			    }
+			}
+		    ]
+		}
+            ]
+        }
+    ]
+}
+</sub></code></pre></td><td>[[images/present_weather_observations.png]]</td></tr>
+</table>
+
+The table below contains a list of attributes that can be defined for present weather observation layer.
+
+<pre><b>PresentWeatherObservationLayer</b></pre>
+<table>
+<tr>
+<th>Name </th>
+<th>Type </th>
+<th>Default Value </th>
+<th>Example </th>
+<th colspan="2"> Description </th></tr>
+<tr><td>producer</td><td>string</td><td>-</td><td>"opendata"</td><td>Name of the prodcer for present weather</td></tr>
+<tr><td>timestep</td><td>int</td><td>-</td><td>10</td><td>Timestep in minutes</td></tr>
+<tr><td>mindistance</td><td>int</td><td>0</td><td>20</td><td>Minimum distance of stations on map</td></tr>
+<tr><td>keyword</td><td>string</td><td>-</td><td>"synop_fi"</td><td>Either keyword or fmisid must be defined for stations</td></tr>
+<tr><td>fmisid</td><td>string or array of string</td><td>-</td><td>"126863" or ["126863","100456",...]</td><td>Either keyword or fmisid must be defined for stations</td></tr>
+</table>
+
+##### Algorithm to deduce present weather symbol
+
+Step 1) Get WaWa code (ww_aws) for the desired timestep
+
+Step 2) Get symbol for each station by using the following get_symbol(float wawa-code) function:
+
+<pre>
+float convert_possible_wawa_2_ww(float theValue)
+{
+    static const float wwCodeArray[100] =   
+{0, 1, 2, 3, 4, 5, 0, 0, 0, 0,
+ 10, 0,13, 0, 0, 0, 0, 0,18, 0,
+ 28,21,20,21,22,24,29, 0, 0, 0,
+ 42,41,43,45,47,48, 0, 0, 0, 0,
+ 61,63,65,61,65,71,75,66,67, 0,
+ 50,51,53,55,56,57,57,58,59, 0,
+ 60,61,63,65,66,67,67,68,69, 0,
+ 70,71,73,75,79,79,79,77,78, 0,
+ 80,80,81,81,82,85,86,86, 0,89,
+ 92,17,93,96,17,97,99, 0, 0, 8};
+
+    if(theValue >= 100 && theValue <= 199)
+        return wwCodeArray[static_cast<int>(theValue-100)];
+    return theValue;
+}
+
+int get_symbol(float wawa)
+{
+  float value = convert_possible_wawa_2_ww(wawa);
+  if(value != kFloatMissing && value > 3)
+	{
+	  if(value == 99)
+		return 48; // synop fontin viimeinen arvo 255 osuu synop arvolle 98, onneksi myös 99 löytyy fontista, mutta sen sijainti on vain 48
+	  else
+		return (157 + value);
+	}
+  return 106; // Missing symbol 'Z'
+}
+</pre>
+
 
 ### Structure definitions 
 
